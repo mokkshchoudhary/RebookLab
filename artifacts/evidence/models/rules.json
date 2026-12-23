@@ -1,0 +1,33 @@
+{
+  "model_id": "rules",
+  "kind": "rules",
+  "profile": "any",
+  "variant": "main",
+  "seed": 0,
+  "architecture": {
+    "family": "ordered-rules"
+  },
+  "parameters": 0,
+  "size_bytes": 0,
+  "files": {},
+  "dataset_fingerprint": "",
+  "split_fingerprints": {},
+  "train_examples": 0,
+  "selection_metric": "whole_change_set_exact_match",
+  "best_validation": null,
+  "thresholds": {},
+  "label_maps": {},
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": null,
+    "sklearn": null,
+    "device": "cpu",
+    "gpu": null,
+    "code_version": "ff419644221688f050b3c0069ccc37451f2c05f25be112b75408bf3932a19874"
+  },
+  "train_seconds": 0.0,
+  "peak_memory_bytes": null,
+  "truncated_contexts": 0,
+  "notes": []
+}

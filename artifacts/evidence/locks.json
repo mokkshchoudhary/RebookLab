@@ -1,0 +1,34 @@
+[
+  {
+    "run_id": "full-locked-b630fc79",
+    "dataset_fingerprint": "0592d2c4bf7268940c46fc9869fe2be9658cf373156223bcad09697a718851c6",
+    "models": [
+      "linear-full-main-s17",
+      "neural-full-main-s17",
+      "neural-full-main-s29",
+      "neural-full-main-s43",
+      "neural-full-no_counterfactual-s17",
+      "neural-full-no_history-s17",
+      "neural-full-size_matched-s17",
+      "pretrained-full-main-s17",
+      "rules"
+    ],
+    "protocol_sha256": "a3a7524202af75aed6fddca1ae742cdeaebf7385958795cff66049d800b5adf7",
+    "opened_at": "2026-12-22T11:26:03+00:00",
+    "reopened": false,
+    "reopen_reason": null
+  },
+  {
+    "run_id": "smoke-locked-803cf6ad",
+    "dataset_fingerprint": "ef7542f21ff10ed86fb56b04d27c833273455099a8338c1118a90588f55a9575",
+    "models": [
+      "linear-smoke-main-s17",
+      "neural-smoke-main-s17",
+      "rules"
+    ],
+    "protocol_sha256": "171cb3f202784030e99cd421c3a68b3329d0c352985e68211374dc0629f71ab6",
+    "opened_at": "2026-12-22T07:17:19+00:00",
+    "reopened": false,
+    "reopen_reason": null
+  }
+]

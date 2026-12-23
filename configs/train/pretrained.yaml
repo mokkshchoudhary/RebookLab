@@ -1,0 +1,16 @@
+profile: smoke
+seed: 17
+epochs_stage1: 4
+epochs_stage2: 4
+batch_size: 32
+heads_learning_rate: 0.001
+encoder_learning_rate: 0.00003
+weight_decay: 0.01
+warmup_fraction: 0.1
+patience: 2
+max_tokens: 256
+unfreeze_layers: 2
+dropout: 0.1
+device: auto
+resume: false
+encoder_dir: null

@@ -1,0 +1,156 @@
+name: rebooklab
+
+x-hardening: &hardening
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  networks: [private]
+
+services:
+  db:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    user: "70:70"
+    environment:
+      POSTGRES_DB: rebooklab
+      POSTGRES_USER: rebooklab
+      POSTGRES_PASSWORD: ${REBOOKLAB_DB_PASSWORD:-local-rebooklab-only}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "127.0.0.1:${REBOOKLAB_DB_PORT:-5644}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    tmpfs:
+      - /tmp
+      - /var/run/postgresql
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U rebooklab -d rebooklab"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    <<: *hardening
+
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: rebooklab-api:local
+    command: [python, -m, rebooklab.simulator_api.migrate]
+    environment:
+      REBOOKLAB_DATABASE_URL: postgresql://rebooklab:${REBOOKLAB_DB_PASSWORD:-local-rebooklab-only}@db:5432/rebooklab
+      HF_HUB_OFFLINE: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [private]
+    tmpfs: [/tmp]
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  simulator:
+    image: rebooklab-api:local
+    command: [python, -m, rebooklab.simulator_api.app]
+    environment:
+      REBOOKLAB_DATABASE_URL: postgresql://rebooklab:${REBOOKLAB_DB_PASSWORD:-local-rebooklab-only}@db:5432/rebooklab
+      REBOOKLAB_HOST: 0.0.0.0
+      REBOOKLAB_PORT: 8210
+      REBOOKLAB_MIGRATIONS: /app/migrations
+      HF_HUB_OFFLINE: "1"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    expose: [8210]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8210/health/ready', timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    tmpfs: [/tmp]
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    <<: *hardening
+
+  api:
+    image: rebooklab-api:local
+    command: [python, -m, rebooklab.serving]
+    environment:
+      REBOOKLAB_HOST: 0.0.0.0
+      REBOOKLAB_PORT: 8200
+      REBOOKLAB_WEB_ORIGIN: http://127.0.0.1:${REBOOKLAB_WEB_PORT:-3200}
+      REBOOKLAB_WORLD_BACKEND: http
+      REBOOKLAB_DATABASE_URL: postgresql://rebooklab:${REBOOKLAB_DB_PASSWORD:-local-rebooklab-only}@db:5432/rebooklab
+      REBOOKLAB_SIMULATOR_URL: http://simulator:8210
+      REBOOKLAB_MODEL_DIR: /app/artifacts/models
+      REBOOKLAB_RUNS_DIR: /app/artifacts/runs
+      REBOOKLAB_PROMOTED_FILE: /app/artifacts/promoted.json
+      REBOOKLAB_FIXTURES: /app/fixtures
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      simulator:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${REBOOKLAB_API_PORT:-8200}:8200"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    tmpfs:
+      - /app/artifacts/data
+      - /app/artifacts/locks
+      - /tmp
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8200/health/ready', timeout=2).read()"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    <<: *hardening
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    image: rebooklab-web:local
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${REBOOKLAB_WEB_PORT:-3200}:3200"
+    tmpfs: [/tmp]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3200').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    <<: *hardening
+
+volumes:
+  pgdata:
+
+networks:
+  # The app uses this bridge for internal service traffic; no runtime component calls external hosts.
+  private: {}

@@ -1,0 +1,96 @@
+{
+  "architecture": {
+    "basis_count": 3,
+    "char_channels": 32,
+    "char_dim": 24,
+    "char_vocab_size": 49,
+    "comparison_count": 2,
+    "decision_count": 5,
+    "dropout": 0.2,
+    "hidden": 192,
+    "intent_count": 10,
+    "max_chars": 16,
+    "modality_count": 2,
+    "op_count": 4,
+    "role_count": 9,
+    "slot_count": 8,
+    "vocab_size": 4458,
+    "word_dim": 128
+  },
+  "best_validation": 0.950193856248136,
+  "dataset_fingerprint": "9b7e666729967fa4310a56babee8e15782096ad14238ce7a4867b7c5f6838d70",
+  "environment": {
+    "code_version": "ff419644221688f050b3c0069ccc37451f2c05f25be112b75408bf3932a19874",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "sklearn": null,
+    "torch": "2.14.1+cu126"
+  },
+  "files": {
+    "architecture.json": "d9ad76ead73c1cc39914fe34544e8bdbaa64632e2d4d656a170d542688949c28",
+    "vocabulary.json": "ad071feaeca8b4b37e34bf35a8a0e4b9ba300aa19b232f347340fbe6f92bc3ef",
+    "weights.safetensors": "6f61e372f2412b07f896b7515ad51ae160edf40e8737dc611b6ce22a48fda5ee"
+  },
+  "kind": "neural",
+  "label_maps": {
+    "decision": [
+      "none",
+      "approve",
+      "reject",
+      "conditional",
+      "ambiguous"
+    ],
+    "intent": [
+      "request",
+      "revise",
+      "correct",
+      "confirm",
+      "reject",
+      "question",
+      "withdraw",
+      "handoff",
+      "ambiguous",
+      "other"
+    ],
+    "operation": [
+      "set",
+      "keep",
+      "clear",
+      "ambiguous"
+    ],
+    "role": [
+      "none",
+      "origin",
+      "destination",
+      "party_size",
+      "earliest_departure",
+      "arrival_deadline",
+      "max_extra_minor",
+      "max_stops",
+      "option_ref"
+    ]
+  },
+  "model_id": "neural-full-no_history-s17",
+  "notes": [
+    "best_epoch=14",
+    "portable PyTorch model",
+    "CUDA deterministic algorithms used warn_only; some CUDA operations may be nondeterministic"
+  ],
+  "parameters": 1042597,
+  "peak_memory_bytes": 231366144,
+  "profile": "full",
+  "seed": 17,
+  "selection_metric": "whole_change_set_exact_match",
+  "size_bytes": 4246089,
+  "split_fingerprints": {
+    "train": "0dacc1e5a1cca0d6e847a9597b5bf48fb5c1f82f13c3f6c88a04be264ce8c463",
+    "validation": "8ab4d8c740d0afed8563bb2f7d84006fe9501ff25d8b42738b247c0b71a6abf9"
+  },
+  "thresholds": {},
+  "train_examples": 26235,
+  "train_seconds": 1168.1864273999818,
+  "truncated_contexts": 0,
+  "variant": "no_history"
+}

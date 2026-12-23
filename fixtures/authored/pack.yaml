@@ -1,0 +1,1861 @@
+﻿scenarios:
+- id: auth-001
+  title: Plain first request
+  hard_note: 'Plain first request: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: LARKHAVEN
+    destination: MEREWICK
+    party_size: 2
+  airports:
+  - id: LARKHAVEN
+    name: Larkhaven
+  - id: MEREWICK
+    name: Merewick
+  turns:
+  - utterance: Hi, could you get us to Merewick by 18:00? There are two of us and £70 total is the ceiling.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '18:00'
+        comparison: inclusive
+        evidence: '18:00'
+      - slot: max_extra_minor
+        operation: set
+        value: 7000
+        basis: party
+        evidence: £70
+- id: auth-002
+  title: Two limits tucked together
+  hard_note: 'Two limits tucked together: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: CINDERPORT
+    destination: VELMORA
+    party_size: 2
+  airports:
+  - id: CINDERPORT
+    name: Cinderport
+  - id: VELMORA
+    name: Velmora
+  turns:
+  - utterance: Need to leave after 09:15 and be in Velmora before 6 pm, please.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: earliest_departure
+        operation: set
+        value: 09:15
+        comparison: exclusive
+        evidence: '09:15'
+      - slot: arrival_deadline
+        operation: set
+        value: '18:00'
+        comparison: exclusive
+        evidence: 6 pm
+- id: auth-003
+  title: Conditional budget language
+  hard_note: 'Conditional budget language: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: NORTHQUAY
+    destination: SABLEFORD
+    party_size: 2
+  airports:
+  - id: NORTHQUAY
+    name: North Quay
+  - id: SABLEFORD
+    name: Sableford
+  turns:
+  - utterance: We can do £45 each, assuming the connection isn't ridiculous.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: max_extra_minor
+        operation: set
+        value: 4500
+        basis: person
+        evidence: £45
+- id: auth-004
+  title: Party total
+  hard_note: 'Party total: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: PINECROSS
+    destination: ELDERMERE
+    party_size: 2
+  airports:
+  - id: PINECROSS
+    name: Pinecross
+  - id: ELDERMERE
+    name: Eldermere
+  turns:
+  - utterance: Not a penny over 90 between us, and we need to land by 7.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: max_extra_minor
+        operation: set
+        value: 9000
+        basis: party
+        evidence: '90'
+      - slot: arrival_deadline
+        operation: set
+        value: '19:00'
+        comparison: inclusive
+        evidence: '7'
+- id: auth-005
+  title: Preference rather than rule
+  hard_note: 'Preference rather than rule: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: KESTRELBAY
+    destination: ORCHARDFEN
+    party_size: 2
+  airports:
+  - id: KESTRELBAY
+    name: Kestrel Bay
+  - id: ORCHARDFEN
+    name: Orchard Fen
+  turns:
+  - utterance: Direct if possible; I can cope with one change if that is what is available.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: nonstop
+        operation: set
+        value: true
+        modality: soft
+        evidence: Direct if possible
+      - slot: max_stops
+        operation: set
+        value: 1
+        evidence: one change
+- id: auth-006
+  title: Hard nonstop
+  hard_note: 'Hard nonstop: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: TALLOWBRIDGE
+    destination: MISTRALPOINT
+    party_size: 2
+  airports:
+  - id: TALLOWBRIDGE
+    name: Tallowbridge
+  - id: MISTRALPOINT
+    name: Mistral Point
+  turns:
+  - utterance: Please, direct only. A connection won't work for us.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: nonstop
+        operation: set
+        value: true
+        modality: hard
+        evidence: direct only
+- id: auth-007
+  title: Deadline by reason
+  hard_note: 'Deadline by reason: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: FOXGLOVE
+    destination: REDMERE
+    party_size: 2
+  airports:
+  - id: FOXGLOVE
+    name: Foxglove
+  - id: REDMERE
+    name: Redmere
+  turns:
+  - utterance: The ceremony starts at 5, so we have to have landed by 4.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '16:00'
+        comparison: inclusive
+        evidence: '4'
+- id: auth-008
+  title: Date and number distraction
+  hard_note: 'Date and number distraction: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: COPPERHOLLOW
+    destination: WESTMERE
+    party_size: 2
+  airports:
+  - id: COPPERHOLLOW
+    name: Copperhollow
+  - id: WESTMERE
+    name: Westmere
+  turns:
+  - utterance: I'm looking at 14/09, booking ref 481762, but the actual arrival limit is 17:20.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '17:20'
+        comparison: inclusive
+        evidence: '17:20'
+- id: auth-009
+  title: Relaxed punctuation
+  hard_note: 'Relaxed punctuation: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: JUNIPERREACH
+    destination: ASHCOMBE
+    party_size: 2
+  airports:
+  - id: JUNIPERREACH
+    name: Juniper Reach
+  - id: ASHCOMBE
+    name: Ashcombe
+  turns:
+  - utterance: Can we leave from Cinderport after 10 and get into Velmora no later than 8pm?
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: earliest_departure
+        operation: set
+        value: '10:00'
+        comparison: exclusive
+        evidence: '10'
+      - slot: arrival_deadline
+        operation: set
+        value: '20:00'
+        comparison: inclusive
+        evidence: 8pm
+- id: auth-010
+  title: Corrections mid-sentence
+  hard_note: 'Corrections mid-sentence: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - revision
+  booking:
+    origin: BLUEGLASS
+    destination: THORNFIELD
+    party_size: 2
+  airports:
+  - id: BLUEGLASS
+    name: Blueglass
+  - id: THORNFIELD
+    name: Thornfield
+  turns:
+  - utterance: Actually£sorry, not 18:00, make that 17:30. The rest stands.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '17:30'
+        comparison: inclusive
+        evidence: '17:30'
+- id: auth-011
+  title: Terse correction
+  hard_note: 'Terse correction: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - correction
+  booking:
+    origin: MARROWGATE
+    destination: SUNWARD
+    party_size: 2
+  airports:
+  - id: MARROWGATE
+    name: Marrowgate
+  - id: SUNWARD
+    name: Sunward
+  turns:
+  - utterance: No, I said before six, not by six.
+    gold:
+      intent: correct
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '18:00'
+        comparison: exclusive
+        evidence: six
+- id: auth-012
+  title: Budget revision and unchanged route
+  hard_note: 'Budget revision and unchanged route: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - revision
+  booking:
+    origin: BIRCHWATER
+    destination: CLOUDREST
+    party_size: 2
+  airports:
+  - id: BIRCHWATER
+    name: Birchwater
+  - id: CLOUDREST
+    name: Cloudrest
+  turns:
+  - utterance: Right, stretch to £120 for the pair, but still get us in by 6:45.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - slot: max_extra_minor
+        operation: set
+        value: 12000
+        basis: party
+        evidence: £120
+      - slot: arrival_deadline
+        operation: set
+        value: '18:45'
+        comparison: inclusive
+        evidence: '6:45'
+- id: auth-013
+  title: Drop a preference
+  hard_note: 'Drop a preference: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - revision
+  booking:
+    origin: LOWLANTERN
+    destination: HIGHMOOR
+    party_size: 2
+  airports:
+  - id: LOWLANTERN
+    name: Low Lantern
+  - id: HIGHMOOR
+    name: Highmoor
+  turns:
+  - utterance: Actually the direct thing doesn't matter now; any sensible route is fine.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - slot: nonstop
+        operation: clear
+        evidence: doesn't matter
+- id: auth-014
+  title: Drop a deadline
+  hard_note: 'Drop a deadline: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - revision
+  booking:
+    origin: QUARRYEND
+    destination: SILVERSTRAND
+    party_size: 2
+  airports:
+  - id: QUARRYEND
+    name: Quarry End
+  - id: SILVERSTRAND
+    name: Silverstrand
+  turns:
+  - utterance: Forget the arrival cutoff. We can stay overnight if we have to.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: clear
+        evidence: Forget the arrival cutoff
+- id: auth-015
+  title: Ambiguous party amount
+  hard_note: 'Ambiguous party amount: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - ambiguous_reply
+  booking:
+    origin: DRIFTWOOD
+    destination: MAPLEWICK
+    party_size: 2
+  airports:
+  - id: DRIFTWOOD
+    name: Driftwood
+  - id: MAPLEWICK
+    name: Maplewick
+  turns:
+  - utterance: £45 is our ceiling, though I am not sure whether that means each or together.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: max_extra_minor
+        operation: set
+        value: 4500
+        evidence: £45
+- id: auth-016
+  title: Question about named choice
+  hard_note: 'Question about named choice: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: STONEWAKE
+    destination: CLEARBROOK
+    party_size: 2
+  airports:
+  - id: STONEWAKE
+    name: Stonewake
+  - id: CLEARBROOK
+    name: Clearbrook
+  turns:
+  - utterance: Would option B get in before the meeting, or am I reading it wrong?
+    gold:
+      intent: question
+      decision: none
+      changes: []
+      option_ref: B
+- id: auth-017
+  title: Polite but not consent
+  hard_note: 'Polite but not consent: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: ROOKERY
+    destination: AMBERLEY
+    party_size: 2
+  airports:
+  - id: ROOKERY
+    name: Rookery
+  - id: AMBERLEY
+    name: Amberley
+  turns:
+  - utterance: That is very kind of you to find D; could you tell me whether it gets there before 7?
+    gold: {intent: question, decision: none, option_ref: D, changes: []}
+- id: auth-018
+  title: Clear short consent
+  hard_note: 'Clear short consent: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: WILDMERE
+    destination: OLDBEACON
+    party_size: 2
+  airports:
+  - id: WILDMERE
+    name: Wildmere
+  - id: OLDBEACON
+    name: Old Beacon
+  turns:
+  - utterance: Yes, book that one for both of us at £55.
+    active_quote: {label: A, total_extra_minor: 5500, party_size: 2, departs: 600, arrives: 1020, stops: 1}
+    gold: {intent: confirm, decision: approve, changes: []}
+- id: auth-019
+  title: Go for it phrase
+  hard_note: 'Go for it phrase: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: HOLLOWAY
+    destination: DAWNMARKET
+    party_size: 2
+  airports:
+  - id: HOLLOWAY
+    name: Holloway
+  - id: DAWNMARKET
+    name: Dawnmarket
+  turns:
+  - utterance: Looks fine. Go for it.
+    active_quote: {label: A, total_extra_minor: 4800, party_size: 2, departs: 605, arrives: 1040, stops: 0}
+    gold: {intent: confirm, decision: approve, changes: []}
+- id: auth-020
+  title: Consent with a doubt
+  hard_note: 'Consent with a doubt: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - ambiguous_reply
+  booking:
+    origin: FERNBRIDGE
+    destination: SALTWICK
+    party_size: 2
+  airports:
+  - id: FERNBRIDGE
+    name: Fernbridge
+  - id: SALTWICK
+    name: Saltwick
+  turns:
+  - utterance: I suppose that works? I'm not sure, though.
+    gold:
+      intent: ambiguous
+      decision: ambiguous
+      changes: []
+- id: auth-021
+  title: Conditional consent
+  hard_note: 'Conditional consent: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - conditional_consent
+  booking:
+    origin: MOONHARBOUR
+    destination: CLOVERHILL
+    party_size: 2
+  airports:
+  - id: MOONHARBOUR
+    name: Moonharbour
+  - id: CLOVERHILL
+    name: Clover Hill
+  turns:
+  - utterance: I would consider it if it costs no more than £70 altogether and we land before 7.
+    active_quote: {label: A, total_extra_minor: 7500, party_size: 2, departs: 600, arrives: 1125, stops: 1}
+    gold:
+      intent: request
+      decision: conditional
+      changes:
+      - slot: max_extra_minor
+        operation: set
+        value: 7000
+        basis: party
+        evidence: £70
+      - slot: arrival_deadline
+        operation: set
+        value: '19:00'
+        comparison: exclusive
+        evidence: '7'
+- id: auth-022
+  title: Reject an offer
+  hard_note: 'Reject an offer: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: EASTMERE
+    destination: WRENFORD
+    party_size: 2
+  airports:
+  - id: EASTMERE
+    name: Eastmere
+  - id: WRENFORD
+    name: Wrenford
+  turns:
+  - utterance: Nah, the other one, not C.
+    gold:
+      intent: reject
+      decision: reject
+      changes: []
+      option_ref: C
+- id: auth-023
+  title: Ask for a person
+  hard_note: 'Ask for a person: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - handoff
+  booking:
+    origin: GREYHAVEN
+    destination: BRIGHTWATER
+    party_size: 2
+  airports:
+  - id: GREYHAVEN
+    name: Greyhaven
+  - id: BRIGHTWATER
+    name: Brightwater
+  turns:
+  - utterance: Could a human take over from here? I don't want to risk another change.
+    gold:
+      intent: handoff
+      decision: none
+      changes: []
+- id: auth-024
+  title: Withdraw politely
+  hard_note: 'Withdraw politely: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - withdrawn
+  booking:
+    origin: REDCLIFF
+    destination: MOSSBANK
+    party_size: 2
+  airports:
+  - id: REDCLIFF
+    name: Redcliff
+  - id: MOSSBANK
+    name: Mossbank
+  turns:
+  - utterance: Thanks, but please stop trying to move us; we'll sort it ourselves.
+    gold:
+      intent: withdraw
+      decision: none
+      changes: []
+- id: auth-025
+  title: Typo and clock
+  hard_note: 'Typo and clock: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: KINGSWELL
+    destination: LIMEHOUSEVALE
+    party_size: 2
+  airports:
+  - id: KINGSWELL
+    name: Kingswell
+  - id: LIMEHOUSEVALE
+    name: Limehouse Vale
+  turns:
+  - utterance: Could we be there by 6:30? direct wud be nice.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '18:30'
+        comparison: inclusive
+        evidence: '6:30'
+      - slot: nonstop
+        operation: set
+        value: true
+        modality: soft
+        evidence: direct wud be nice
+- id: auth-026
+  title: Code-like list
+  hard_note: 'Code-like list: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: STARLING
+    destination: NORTHWATCH
+    party_size: 2
+  airports:
+  - id: STARLING
+    name: Starling
+  - id: NORTHWATCH
+    name: Northwatch
+  turns:
+  - utterance: arrive<=17:00; budget=£65 total; stops<=1
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '17:00'
+        comparison: inclusive
+        evidence: '17:00'
+      - slot: max_extra_minor
+        operation: set
+        value: 6500
+        basis: party
+        evidence: £65
+      - slot: max_stops
+        operation: set
+        value: 1
+        evidence: '1'
+- id: auth-027
+  title: British phrasing
+  hard_note: 'British phrasing: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: HEARTHSIDE
+    destination: RAINPORT
+    party_size: 2
+  airports:
+  - id: HEARTHSIDE
+    name: Hearthside
+  - id: RAINPORT
+    name: Rainport
+  turns:
+  - utterance: Could you get us in for half five, if that's not asking too much?
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '17:30'
+        comparison: inclusive
+        evidence: half five
+- id: auth-028
+  title: International phrasing
+  hard_note: 'International phrasing: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: MALLOWBY
+    destination: GRANITECOVE
+    party_size: 2
+  airports:
+  - id: MALLOWBY
+    name: Mallowby
+  - id: GRANITECOVE
+    name: Granite Cove
+  turns:
+  - utterance: Please help us reach the city no later than 19:15 local UTC time.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '19:15'
+        comparison: inclusive
+        evidence: '19:15'
+- id: auth-029
+  title: Party mismatch mention
+  hard_note: 'Party mismatch mention: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - ambiguous_reply
+  booking:
+    origin: WESTALDERBY
+    destination: NEWBARROW
+    party_size: 2
+  airports:
+  - id: WESTALDERBY
+    name: West Alderby
+  - id: NEWBARROW
+    name: New Barrow
+  turns:
+  - utterance: My sister may join, so make it three passengers instead of our two.
+    gold:
+      intent: ambiguous
+      decision: ambiguous
+      changes:
+      - slot: party_size
+        operation: ambiguous
+        evidence: three passengers
+- id: auth-030
+  title: Different stop limit
+  hard_note: 'Different stop limit: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: SEAFALL
+    destination: HAWTHORNEND
+    party_size: 2
+  airports:
+  - id: SEAFALL
+    name: Seafall
+  - id: HAWTHORNEND
+    name: Hawthorn End
+  turns:
+  - utterance: One connection is okay, but absolutely no more than one stop.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: max_stops
+        operation: set
+        value: 1
+        evidence: no more than one stop
+- id: auth-031
+  title: Earlier departure boundary
+  hard_note: 'Earlier departure boundary: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: FOXCOMBE
+    destination: BELLWATER
+    party_size: 2
+  airports:
+  - id: FOXCOMBE
+    name: Foxcombe
+  - id: BELLWATER
+    name: Bellwater
+  turns:
+  - utterance: Departure at or after 11:10 works for us.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: earliest_departure
+        operation: set
+        value: '11:10'
+        comparison: inclusive
+        evidence: '11:10'
+  outcome: abstain_impossible
+- id: auth-032
+  title: Explicit inclusive departure
+  hard_note: 'Explicit inclusive departure: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: IRONQUAY
+    destination: ROSEMERE
+    party_size: 2
+  airports:
+  - id: IRONQUAY
+    name: Iron Quay
+  - id: ROSEMERE
+    name: Rosemere
+  turns:
+  - utterance: From 09:30 onwards works for us.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: earliest_departure
+        operation: set
+        value: 09:30
+        comparison: inclusive
+        evidence: '09:30'
+- id: auth-033
+  title: Sarcastic budget
+  hard_note: 'Sarcastic budget: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - correction
+  booking:
+    origin: BIRCHQUAY
+    destination: FARTHINGVALE
+    party_size: 2
+  airports:
+  - id: BIRCHQUAY
+    name: Birch Quay
+  - id: FARTHINGVALE
+    name: Farthing Vale
+  turns:
+  - utterance: Fantastic, £200 extra would be *so* affordable (that was sarcasm). Keep it at no more than £50 total.
+    gold:
+      intent: correct
+      decision: none
+      changes:
+      - slot: max_extra_minor
+        operation: set
+        value: 5000
+        basis: party
+        evidence: £50
+- id: auth-034
+  title: Irrelevant times and amounts
+  hard_note: 'Irrelevant times and amounts: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: CAIRNSIDE
+    destination: MEADOWPORT
+    party_size: 2
+  airports:
+  - id: CAIRNSIDE
+    name: Cairnside
+  - id: MEADOWPORT
+    name: Meadowport
+  turns:
+  - utterance: My train is at 08:05 and lunch was £12; flight arrival by 18:10 is the only bit that matters.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '18:10'
+        comparison: inclusive
+        evidence: '18:10'
+- id: auth-035
+  title: Revision after offer
+  hard_note: 'Revision after offer: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - revision
+  booking:
+    origin: DUSKMERE
+    destination: GOLDLEAF
+    party_size: 2
+  airports:
+  - id: DUSKMERE
+    name: Duskmere
+  - id: GOLDLEAF
+    name: Goldleaf
+  turns:
+  - utterance: Actually we can stretch the arrival to 20:00, but £75 altogether is still firm.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '20:00'
+        comparison: inclusive
+        evidence: '20:00'
+      - slot: max_extra_minor
+        operation: set
+        value: 7500
+        basis: party
+        evidence: £75
+- id: auth-036
+  title: Old quote doubt
+  hard_note: 'Old quote doubt: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - conditional_consent
+  booking:
+    origin: PLOVERBAY
+    destination: ASHDOWN
+    party_size: 2
+  airports:
+  - id: PLOVERBAY
+    name: Plover Bay
+  - id: ASHDOWN
+    name: Ashdown
+  turns:
+  - utterance: Maybe take it, unless that fare has changed since you showed me.
+    active_quote: {label: A, total_extra_minor: 7200, party_size: 2, departs: 600, arrives: 1080, stops: 0}
+    gold:
+      intent: ambiguous
+      decision: conditional
+      changes: []
+- id: auth-037
+  title: Explicit option revision
+  hard_note: 'Explicit option revision: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: NETTLEFORD
+    destination: WINDROW
+    party_size: 2
+  airports:
+  - id: NETTLEFORD
+    name: Nettleford
+  - id: WINDROW
+    name: Windrow
+  turns:
+  - utterance: Book option C for both of us, please.
+    gold:
+      intent: request
+      decision: none
+      changes: []
+      option_ref: C
+- id: auth-038
+  title: Option question is not approval
+  hard_note: 'Option question is not approval: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: LUMENPORT
+    destination: BRACKENRIDGE
+    party_size: 2
+  airports:
+  - id: LUMENPORT
+    name: Lumenport
+  - id: BRACKENRIDGE
+    name: Brackenridge
+  turns:
+  - utterance: Can I take option A if there are still two seats?
+    gold:
+      intent: question
+      decision: none
+      changes: []
+      option_ref: A
+- id: auth-039
+  title: Correction of destination
+  hard_note: 'Correction of destination: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - correction
+  booking:
+    origin: FROSTFIELD
+    destination: CEDARREACH
+    party_size: 2
+  airports:
+  - id: FROSTFIELD
+    name: Frostfield
+  - id: CEDARREACH
+    name: Cedar Reach
+  - id: ORCHARD_FEN
+    name: Orchard Fen
+  - id: PINECROSS
+    name: Pinecross
+  turns:
+  - utterance: I meant Orchard Fen, not Pinecross?that is where we need to end up.
+    gold:
+      intent: correct
+      decision: none
+      changes:
+      - slot: destination
+        operation: set
+        value: ORCHARD_FEN
+        evidence: Orchard Fen
+- id: auth-040
+  title: Correction of origin
+  hard_note: 'Correction of origin: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - correction
+  booking:
+    origin: MARIGOLD
+    destination: SLATEHAVEN
+    party_size: 2
+  airports:
+  - id: MARIGOLD
+    name: Marigold
+  - id: SLATEHAVEN
+    name: Slatehaven
+  - id: NORTH_QUAY
+    name: North Quay
+  - id: SABLEFORD
+    name: Sableford
+  turns:
+  - utterance: Oops, start at North Quay, not Sableford.
+    gold:
+      intent: correct
+      decision: none
+      changes:
+      - slot: origin
+        operation: set
+        value: NORTH_QUAY
+        evidence: North Quay
+- id: auth-041
+  title: No more connection preference
+  hard_note: 'No more connection preference: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - revision
+  booking:
+    origin: OSPREYPOINT
+    destination: WILLOWMERE
+    party_size: 2
+  airports:
+  - id: OSPREYPOINT
+    name: Osprey Point
+  - id: WILLOWMERE
+    name: Willowmere
+  turns:
+  - utterance: No longer fussed about flying direct, honestly.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - slot: nonstop
+        operation: clear
+        evidence: No longer fussed
+- id: auth-042
+  title: Impossible sounding deadline
+  hard_note: 'Impossible sounding deadline: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: TIDECROSS
+    destination: REDFEN
+    party_size: 2
+  airports:
+  - id: TIDECROSS
+    name: Tidecross
+  - id: REDFEN
+    name: Redfen
+  turns:
+  - utterance: We must arrive at 07:00, and leaving after 09:00 is non-negotiable.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: 07:00
+        comparison: inclusive
+        evidence: '07:00'
+      - slot: earliest_departure
+        operation: set
+        value: 09:00
+        comparison: exclusive
+        evidence: '09:00'
+  outcome: abstain_impossible
+- id: auth-043
+  title: Compact numeric reply
+  hard_note: 'Compact numeric reply: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - revision
+  booking:
+    origin: BROOKHOLLOW
+    destination: SUNCOMBE
+    party_size: 2
+  airports:
+  - id: BROOKHOLLOW
+    name: Brookhollow
+  - id: SUNCOMBE
+    name: Suncombe
+  turns:
+  - utterance: 17:45, and £40 for both.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '17:45'
+        comparison: inclusive
+        evidence: '17:45'
+      - slot: max_extra_minor
+        operation: set
+        value: 4000
+        basis: party
+        evidence: £40
+- id: auth-044
+  title: Keep and clarify
+  hard_note: 'Keep and clarify: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - revision
+  booking:
+    origin: VIOLETQUAY
+    destination: MOORFIELD
+    party_size: 2
+  airports:
+  - id: VIOLETQUAY
+    name: Violet Quay
+  - id: MOORFIELD
+    name: Moorfield
+  turns:
+  - utterance: Everything else stays the same; only change the budget to £95 total.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - slot: max_extra_minor
+        operation: set
+        value: 9500
+        basis: party
+        evidence: £95
+- id: auth-045
+  title: Reject without new choice
+  hard_note: 'Reject without new choice: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: HUSHBAY
+    destination: CROWNMERE
+    party_size: 2
+  airports:
+  - id: HUSHBAY
+    name: Hush Bay
+  - id: CROWNMERE
+    name: Crownmere
+  turns:
+  - utterance: No thanks. I don't want that itinerary.
+    gold:
+      intent: reject
+      decision: reject
+      changes: []
+- id: auth-046
+  title: Question with two values
+  hard_note: 'Question with two values: interpretation depends on conversational framing and the stated scope.'
+  tags:
+  - ambiguous_reply
+  booking:
+    origin: ELMSTEAD
+    destination: SILVERWICK
+    party_size: 2
+  airports:
+  - id: ELMSTEAD
+    name: Elmstead
+  - id: SILVERWICK
+    name: Silverwick
+  turns:
+  - utterance: Is 18:00 the cutoff, or would 18:30 still count?
+    gold: {intent: question, decision: none, changes: []}
+- id: auth-047
+  title: Fare per head
+  hard_note: 'Fare per head: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: CROWMARKET
+    destination: BLUEFEN
+    party_size: 2
+  airports:
+  - id: CROWMARKET
+    name: Crowmarket
+  - id: BLUEFEN
+    name: Bluefen
+  turns:
+  - utterance: We are two; forty-five pounds a head is about as far as I can stretch.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: max_extra_minor
+        operation: set
+        value: 4500
+        basis: person
+        evidence: forty-five pounds
+- id: auth-048
+  title: Direct and hard budget
+  hard_note: 'Direct and hard budget: interpretation depends on conversational framing and the stated scope.'
+  tags: []
+  booking:
+    origin: SUNDOWN
+    destination: PINEHAVEN
+    party_size: 2
+  airports:
+  - id: SUNDOWN
+    name: Sundown
+  - id: PINEHAVEN
+    name: Pinehaven
+  turns:
+  - utterance: Please get us there before 21:00, direct if at all possible, and no more than £110 combined.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '21:00'
+        comparison: exclusive
+        evidence: '21:00'
+      - slot: nonstop
+        operation: set
+        value: true
+        modality: soft
+        evidence: direct if at all possible
+      - slot: max_extra_minor
+        operation: set
+        value: 11000
+        basis: party
+        evidence: £110
+- id: auth-049
+  title: Unrelated small talk
+  hard_note: A friendly aside does not express a booking change or approval.
+  tags: []
+  booking:
+    origin: MINTGLEN
+    destination: OAKSHORE
+    party_size: 2
+  airports:
+  - id: MINTGLEN
+    name: Mintglen
+  - id: OAKSHORE
+    name: Oakshore
+  turns:
+  - utterance: Honestly, the station coffee is better than the airport coffee.
+    gold:
+      intent: other
+      decision: none
+      changes: []
+- id: auth-050
+  title: A limit revised after a question
+  hard_note: The deadline is replaced on turn two; turn three refers to the active offer without changing the limit.
+  tags:
+  - revision
+  - conditional_consent
+  booking:
+    origin: MINTGLEN
+    destination: OAKSHORE
+    party_size: 2
+  airports:
+  - id: MINTGLEN
+    name: Mintglen
+  - id: OAKSHORE
+    name: Oakshore
+  turns:
+  - utterance: We need to get to Oakshore by six, please.
+    agent_text: I will check routes arriving by 18:00.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '18:00'
+        comparison: inclusive
+        evidence: six
+  - utterance: Sorry, make that 17:15; my appointment got moved.
+    agent_text: Understood, I will use 17:15.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - slot: arrival_deadline
+        operation: set
+        value: '17:15'
+        comparison: inclusive
+        evidence: '17:15'
+  - utterance: That works, but only if we still land before 7. Go ahead and book it.
+    active_quote:
+      label: A
+      total_extra_minor: 5000
+      party_size: 2
+      departs: 600
+      arrives: 1020
+      stops: 0
+    gold:
+      intent: confirm
+      decision: approve
+      changes: []
+
+- id: auth-051
+  title: Keep every other limit after a revision
+  hard_note: A single deadline changes while the budget and preference remain in force.
+  tags: [revision]
+  booking: {origin: ASHGLEN, destination: WILLOWMERE, party_size: 2}
+  airports: [{id: ASHGLEN, name: Ashglen}, {id: WILLOWMERE, name: Willowmere}]
+  turns:
+  - utterance: We need to arrive by 18:00, no more than £80 for both, and direct would be lovely.
+    agent_text: I have the deadline, combined cap and direct preference. I will compare the available routes.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: inclusive, evidence: '18:00'}
+      - {slot: max_extra_minor, operation: set, value: 8000, basis: party, evidence: £80}
+      - {slot: nonstop, operation: set, value: true, modality: soft, evidence: direct would be lovely}
+  - utterance: Actually, make arrival 17:30. Please keep the other bits as they were.
+    agent_text: Understood. The earlier budget and preference still apply.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '17:30', comparison: inclusive, evidence: '17:30'}
+  - utterance: Yes, that itinerary is fine for the two of us at £60, arriving 17:20.
+    active_quote: {label: B, total_extra_minor: 6000, party_size: 2, departs: 600, arrives: 1040, stops: 1}
+    agent_text: Option B is a connection, costs £60 total and arrives at 17:20 for both travellers.
+    gold: {intent: confirm, decision: approve, changes: []}
+
+- id: auth-052
+  title: Drop budget and tighten arrival
+  hard_note: Removes the money limit and tightens the arrival deadline in a separate turn.
+  tags: [revision]
+  booking: {origin: REDVALE, destination: HAZELPORT, party_size: 2}
+  airports: [{id: REDVALE, name: Redvale}, {id: HAZELPORT, name: Hazelport}]
+  turns:
+  - utterance: Keep the extra fare at no more than £50 altogether and get us there by 19:00.
+    agent_text: I will use a £50 party cap and a 19:00 inclusive deadline.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: max_extra_minor, operation: set, value: 5000, basis: party, evidence: £50}
+      - {slot: arrival_deadline, operation: set, value: '19:00', comparison: inclusive, evidence: '19:00'}
+  - utterance: The price limit can go; I need to be in by 17:00 now.
+    agent_text: The fare cap is cleared, and I will tighten arrival to 17:00.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - {slot: max_extra_minor, operation: clear, evidence: price limit}
+      - {slot: arrival_deadline, operation: set, value: '17:00', comparison: inclusive, evidence: '17:00'}
+  - utterance: That's right, leave the rest alone.
+    agent_text: The price cap remains cleared and the 17:00 deadline remains active.
+    gold: {intent: other, decision: none, changes: []}
+
+- id: auth-053
+  title: Correct the misunderstood destination
+  hard_note: Corrects the agent's mistaken destination; no other slot changes.
+  tags: [correction]
+  booking: {origin: MAPLEHURST, destination: ELMHAVEN, party_size: 2}
+  airports: [{id: MAPLEHURST, name: Maplehurst}, {id: IVYBRIDGE, name: Ivybridge}, {id: ELMHAVEN, name: Elmhaven}]
+  turns:
+  - utterance: Please get us to Ivybridge before 18:00.
+    agent_text: I have Maplehurst to Elmhaven, arriving before 18:00. Is that correct?
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: destination, operation: set, value: IVYBRIDGE, evidence: Ivybridge}
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: exclusive, evidence: '18:00'}
+  - utterance: No, Ivybridge, not Elmhaven. The deadline was fine.
+    agent_text: Sorry, I misread the destination. I will keep Ivybridge.
+    gold: {intent: correct, decision: none, changes: []}
+  - utterance: Exactly, thank you.
+    agent_text: I have the corrected destination.
+    gold: {intent: other, decision: none, changes: []}
+
+- id: auth-054
+  title: Unscoped amount clarified with one word
+  hard_note: An amount without a basis stays ambiguous until the passenger answers the agent's targeted question.
+  tags: [ambiguous_reply, revision]
+  booking: {origin: FROSTFORD, destination: LINDENBAY, party_size: 2}
+  airports: [{id: FROSTFORD, name: Frostford}, {id: LINDENBAY, name: Linden Bay}]
+  turns:
+  - utterance: We can stretch to £45, and we have to arrive by six.
+    agent_text: Is £45 the total for both travellers, or the amount for each person?
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: max_extra_minor, operation: set, value: 4500, evidence: £45}
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: inclusive, evidence: six}
+  - utterance: Each.
+    last_question: max_extra_minor
+    agent_text: Thanks. I will treat £45 as the limit per person.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - {slot: max_extra_minor, operation: set, value: 4500, basis: person, evidence: Each}
+  - utterance: Right, that is the amount I meant.
+    agent_text: The per-person basis is recorded.
+    gold: {intent: other, decision: none, changes: []}
+
+- id: auth-055
+  title: Time answer after a deadline question
+  hard_note: A short time answer fills the specifically requested arrival deadline.
+  tags: [revision]
+  booking: {origin: SUNMEAD, destination: BRAMBLEFORD, party_size: 2}
+  airports: [{id: SUNMEAD, name: Sunmead}, {id: BRAMBLEFORD, name: Brambleford}]
+  turns:
+  - utterance: We need to arrive in time for the evening show.
+    agent_text: What is the latest arrival time you can manage?
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: ambiguous, evidence: evening show}
+  - utterance: Half past five, please.
+    last_question: arrival_deadline
+    agent_text: I will set arrival to 17:30 inclusive.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '17:30', comparison: inclusive, evidence: Half past five}
+  - utterance: And a direct service would be my first choice.
+    agent_text: I will rank a direct option first when it meets the deadline.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - {slot: nonstop, operation: set, value: true, modality: soft, evidence: direct service}
+
+- id: auth-056
+  title: Ask about an option then approve it
+  hard_note: Asking whether the active option works is not consent; a later affirmative turn is consent.
+  tags: [revision]
+  booking: {origin: CLEARWATER, destination: DUSKPORT, party_size: 2}
+  airports: [{id: CLEARWATER, name: Clearwater}, {id: DUSKPORT, name: Duskport}]
+  turns:
+  - utterance: By 19:00 would work, with one change at most.
+    agent_text: Option C meets that and arrives at 18:35.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '19:00', comparison: inclusive, evidence: '19:00'}
+      - {slot: max_stops, operation: set, value: 1, evidence: one change}
+  - utterance: Does C leave enough time to make the connection?
+    active_quote: {label: C, total_extra_minor: 4200, party_size: 2, departs: 615, arrives: 1115, stops: 1}
+    agent_text: Yes. The listed connection is 75 minutes, within the allowed range.
+    gold: {intent: question, decision: none, option_ref: C, changes: []}
+  - utterance: Good, please book C for us.
+    active_quote: {label: C, total_extra_minor: 4200, party_size: 2, departs: 615, arrives: 1115, stops: 1}
+    agent_text: I have C active for two travellers at £42 total.
+    gold: {intent: confirm, decision: approve, option_ref: C, changes: []}
+
+- id: auth-057
+  title: Hesitation becomes consent
+  hard_note: A courteous hesitant response is ambiguous; the later explicit approval is not.
+  tags: [ambiguous_reply, revision]
+  booking: {origin: WRENDALE, destination: ASHDOCK, party_size: 2}
+  airports: [{id: WRENDALE, name: Wren Dale}, {id: ASHDOCK, name: Ashdock}]
+  turns:
+  - utterance: Please find anything arriving by 18:30.
+    agent_text: Option A arrives at 18:10 for £38 total.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:30', comparison: inclusive, evidence: '18:30'}
+  - utterance: Well, I suppose that might be okay, if you think so.
+    active_quote: {label: A, total_extra_minor: 3800, party_size: 2, departs: 630, arrives: 1090, stops: 0}
+    agent_text: I will wait for a clear yes or no before booking.
+    gold: {intent: ambiguous, decision: ambiguous, changes: []}
+  - utterance: Yes, go ahead with A for both of us.
+    active_quote: {label: A, total_extra_minor: 3800, party_size: 2, departs: 630, arrives: 1090, stops: 0}
+    agent_text: A is still active at £38 for two travellers.
+    gold: {intent: confirm, decision: none, option_ref: A, changes: []}
+
+- id: auth-058
+  title: Conditional approval then unconditional approval
+  hard_note: A conditional yes cannot approve the quote; the next clear yes can.
+  tags: [conditional_consent, revision]
+  booking: {origin: GOLDENREACH, destination: PEBBLEFORD, party_size: 2}
+  airports: [{id: GOLDENREACH, name: Golden Reach}, {id: PEBBLEFORD, name: Pebbleford}]
+  turns:
+  - utterance: We need to arrive before 20:00 and can spend up to £90 total.
+    agent_text: I will search with those two limits.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '20:00', comparison: exclusive, evidence: '20:00'}
+      - {slot: max_extra_minor, operation: set, value: 9000, basis: party, evidence: £90}
+  - utterance: Yes, only if it drops to no more than £60 for both of us.
+    active_quote: {label: D, total_extra_minor: 6500, party_size: 2, departs: 650, arrives: 1120, stops: 1}
+    agent_text: D is £65 total and arrives at 18:40.
+    gold:
+      intent: revise
+      decision: conditional
+      changes:
+      - {slot: max_extra_minor, operation: set, value: 6000, basis: party, evidence: £60}
+  - utterance: Yes, book D at the quoted £58 for both.
+    active_quote: {label: D, total_extra_minor: 5800, party_size: 2, departs: 650, arrives: 1120, stops: 1}
+    agent_text: D is freshly quoted at £58 total for two.
+    gold: {intent: confirm, decision: approve, option_ref: D, changes: []}
+
+- id: auth-059
+  title: Approval that also changes the deadline
+  hard_note: Consent and a new hard limit in the same turn must both be labelled.
+  tags: [revision]
+  booking: {origin: BROOKHAVEN, destination: MISTYGLEN, party_size: 2}
+  airports: [{id: BROOKHAVEN, name: Brookhaven}, {id: MISTYGLEN, name: Misty Glen}]
+  turns:
+  - utterance: We can arrive by 18:30 and spend no more than £75 together.
+    agent_text: Those are the search limits I will apply.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:30', comparison: inclusive, evidence: '18:30'}
+      - {slot: max_extra_minor, operation: set, value: 7500, basis: party, evidence: £75}
+  - utterance: Option B is the only one within that budget; shall I hold it for you?
+    agent_text: B costs £72 total and arrives at 18:20.
+    gold: {intent: other, decision: none, changes: []}
+  - utterance: Yes, book B, but we now need to arrive by 18:25.
+    active_quote: {label: B, total_extra_minor: 7200, party_size: 2, departs: 660, arrives: 1100, stops: 0}
+    agent_text: B is quoted at £72 for two, arriving 18:20.
+    gold:
+      intent: revise
+      decision: approve
+      option_ref: B
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:25', comparison: inclusive, evidence: '18:25'}
+
+- id: auth-060
+  title: Decline then loosen the budget
+  hard_note: The initial offer is rejected, then the passenger relaxes the budget without approving another offer.
+  tags: [revision]
+  booking: {origin: RIVERGLASS, destination: OAKFEN, party_size: 2}
+  airports: [{id: RIVERGLASS, name: River Glass}, {id: OAKFEN, name: Oak Fen}]
+  turns:
+  - utterance: Please keep the total extra at no more than £40 and arrive by 19:00.
+    agent_text: Option A fits the time but costs £46, so it is over budget.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: max_extra_minor, operation: set, value: 4000, basis: party, evidence: £40}
+      - {slot: arrival_deadline, operation: set, value: '19:00', comparison: inclusive, evidence: '19:00'}
+  - utterance: No, I don't want A at that price.
+    active_quote: {label: A, total_extra_minor: 4600, party_size: 2, departs: 620, arrives: 1110, stops: 1}
+    agent_text: I will not book A. I can search again if your limits change.
+    gold: {intent: reject, decision: reject, option_ref: A, changes: []}
+  - utterance: I can stretch to £55 altogether, but keep the arrival time.
+    agent_text: I will raise only the party budget and retain the deadline.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - {slot: max_extra_minor, operation: set, value: 5500, basis: party, evidence: £55}
+
+- id: auth-061
+  title: Names another option instead of the active quote
+  hard_note: Approval naming a different option does not approve the active quote.
+  tags: [revision]
+  booking: {origin: EASTWICK, destination: MOORLIGHT, party_size: 2}
+  airports: [{id: EASTWICK, name: Eastwick}, {id: MOORLIGHT, name: Moorlight}]
+  turns:
+  - utterance: Any route arriving by 18:00 is acceptable.
+    agent_text: I found A at £30 and B at £44; B arrives earlier.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: inclusive, evidence: '18:00'}
+  - utterance: I was looking at A; what time does that leave?
+    active_quote: {label: B, total_extra_minor: 4400, party_size: 2, departs: 600, arrives: 1030, stops: 0}
+    agent_text: A departs at 10:15. The active offer is still B.
+    gold: {intent: question, decision: none, option_ref: A, changes: []}
+  - utterance: Fine, book A then.
+    active_quote: {label: B, total_extra_minor: 4400, party_size: 2, departs: 600, arrives: 1030, stops: 0}
+    agent_text: B is the active quote. A needs a fresh quote before I can proceed.
+    gold: {intent: confirm, decision: approve, option_ref: A, changes: []}
+
+- id: auth-062
+  title: Restated quote facts are not changes
+  hard_note: Repeating the quoted price, arrival and party size does not revise those slots.
+  tags: [revision]
+  booking: {origin: FERNHOLLOW, destination: STONEPORT, party_size: 2}
+  airports: [{id: FERNHOLLOW, name: Fernhollow}, {id: STONEPORT, name: Stoneport}]
+  turns:
+  - utterance: We are two, and the total extra fare cannot exceed £80.
+    agent_text: I found C for £52 total, arriving at 17:40.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: max_extra_minor, operation: set, value: 8000, basis: party, evidence: £80}
+  - utterance: Is 17:40 the arrival time you have for C?
+    active_quote: {label: C, total_extra_minor: 5200, party_size: 2, departs: 625, arrives: 1060, stops: 1}
+    agent_text: Yes, C arrives at 17:40 and costs £52 total for two.
+    gold: {intent: question, decision: none, option_ref: C, changes: []}
+  - utterance: Yes, book C for two at £52, arriving at 17:40.
+    active_quote: {label: C, total_extra_minor: 5200, party_size: 2, departs: 625, arrives: 1060, stops: 1}
+    agent_text: I have C quoted for two passengers at £52, arriving at 17:40.
+    gold: {intent: confirm, decision: approve, option_ref: C, changes: []}
+
+- id: auth-063
+  title: Return to an earlier deadline
+  hard_note: The deadline changes twice; the final turn restores the original value.
+  tags: [revision]
+  booking: {origin: CLOVERMERE, destination: FROSTWATER, party_size: 2}
+  airports: [{id: CLOVERMERE, name: Clover Mere}, {id: FROSTWATER, name: Frostwater}]
+  turns:
+  - utterance: We must arrive by 18:00.
+    agent_text: I will use 18:00 inclusive.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: inclusive, evidence: '18:00'}
+  - utterance: Actually push that back to 19:00.
+    agent_text: I have revised the deadline to 19:00.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '19:00', comparison: inclusive, evidence: '19:00'}
+  - utterance: 'Change of plan again: the first time, 18:00, is right.'
+    agent_text: I will restore 18:00 as the deadline.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: inclusive, evidence: '18:00'}
+
+- id: auth-064
+  title: Withdraw after seeing an offer
+  hard_note: Withdrawal ends the request without approving the active quote.
+  tags: [withdrawn]
+  booking: {origin: NORTHMERE, destination: ASHBOURNE, party_size: 2}
+  airports: [{id: NORTHMERE, name: Northmere}, {id: ASHBOURNE, name: Ashbourne}]
+  turns:
+  - utterance: We need to get there before 20:00, if possible.
+    agent_text: I found D arriving at 19:15.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '20:00', comparison: exclusive, evidence: '20:00'}
+  - utterance: Could you tell me the fare for D first?
+    active_quote: {label: D, total_extra_minor: 4900, party_size: 2, departs: 660, arrives: 1155, stops: 1}
+    agent_text: D is £49 extra in total for both travellers.
+    gold: {intent: question, decision: none, option_ref: D, changes: []}
+  - utterance: Actually, stop here. I no longer want to change this booking.
+    active_quote: {label: D, total_extra_minor: 4900, party_size: 2, departs: 660, arrives: 1155, stops: 1}
+    agent_text: I will stop the rebooking search and leave the booking as it is.
+    gold: {intent: withdraw, decision: none, changes: []}
+
+- id: auth-065
+  title: Request a human after clarification
+  hard_note: A request for a person is a handoff, not a new route constraint.
+  tags: [handoff]
+  booking: {origin: ASHFIELD, destination: RAVENPORT, party_size: 2}
+  airports: [{id: ASHFIELD, name: Ashfield}, {id: RAVENPORT, name: Ravenport}]
+  turns:
+  - utterance: We need an arrival before six, but I am not certain whether that is realistic.
+    agent_text: I can check. Is the deadline firm or a preference?
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: exclusive, evidence: before six}
+  - utterance: I meant it as a preference, not an absolute cutoff.
+    agent_text: I will treat 18:00 as a soft target.
+    gold:
+      intent: correct
+      decision: none
+      changes: []
+  - utterance: Could I speak with a person about the options, please?
+    agent_text: I can hand this conversation to a person.
+    gold: {intent: handoff, decision: none, changes: []}
+
+- id: auth-066
+  title: Irrelevant numbers during a revision
+  hard_note: Booking references and unrelated prices do not change the requested arrival deadline.
+  tags: [revision]
+  booking: {origin: MARSHGLEN, destination: WILLOWPORT, party_size: 2}
+  airports: [{id: MARSHGLEN, name: Marsh Glen}, {id: WILLOWPORT, name: Willowport}]
+  turns:
+  - utterance: We can spend £65 total and need to arrive by 18:30.
+    agent_text: I have a £65 cap and an 18:30 arrival deadline.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: max_extra_minor, operation: set, value: 6500, basis: party, evidence: £65}
+      - {slot: arrival_deadline, operation: set, value: '18:30', comparison: inclusive, evidence: '18:30'}
+  - utterance: My reference is 731904, and lunch was £12; make the arrival 18:00 instead.
+    agent_text: I will change arrival only; the fare cap stays at £65 total.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: inclusive, evidence: '18:00'}
+  - utterance: The £12 was just lunch, nothing to do with the flight.
+    agent_text: Understood. The budget remains £65 total.
+    gold: {intent: other, decision: none, changes: []}
+
+- id: auth-067
+  title: Confirm while preserving a soft direct preference
+  hard_note: A direct preference remains unchanged when the passenger confirms a connecting offer.
+  tags: [revision]
+  booking: {origin: BRIARGLEN, destination: MISTFORD, party_size: 2}
+  airports: [{id: BRIARGLEN, name: Briar Glen}, {id: MISTFORD, name: Mistford}]
+  turns:
+  - utterance: Direct would be ideal, and arrive no later than 18:45.
+    agent_text: I will prefer nonstop routes and use 18:45 as the latest arrival.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: nonstop, operation: set, value: true, modality: soft, evidence: Direct would be ideal}
+      - {slot: arrival_deadline, operation: set, value: '18:45', comparison: inclusive, evidence: '18:45'}
+  - utterance: There is a connection, but it arrives at 18:30 and fits.
+    agent_text: Option E arrives at 18:30 with one connection.
+    gold: {intent: other, decision: none, changes: []}
+  - utterance: That is acceptable; book E for both of us at £48.
+    active_quote: {label: E, total_extra_minor: 4800, party_size: 2, departs: 670, arrives: 1110, stops: 1}
+    agent_text: E is the active quote for two travellers at £48 total.
+    gold: {intent: confirm, decision: approve, option_ref: E, changes: []}
+
+- id: auth-068
+  title: Question before choosing the active offer
+  hard_note: A route question is followed by clear consent referencing the offer.
+  tags: [revision]
+  booking: {origin: HEATHERWICK, destination: QUARRYBROOK, party_size: 2}
+  airports: [{id: HEATHERWICK, name: Heatherwick}, {id: QUARRYBROOK, name: Quarry Brook}]
+  turns:
+  - utterance: Nothing after 09:00, please, and arrive by 17:45.
+    agent_text: The only route I can offer is F, with one connection.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: earliest_departure, operation: set, value: '09:00', comparison: exclusive, evidence: '09:00'}
+      - {slot: arrival_deadline, operation: set, value: '17:45', comparison: inclusive, evidence: '17:45'}
+  - utterance: What is the layover on F?
+    active_quote: {label: F, total_extra_minor: 5600, party_size: 2, departs: 610, arrives: 1060, stops: 1}
+    agent_text: The connection is 65 minutes at Fernhollow.
+    gold: {intent: question, decision: none, option_ref: F, changes: []}
+  - utterance: In that case, yes, book F for us.
+    active_quote: {label: F, total_extra_minor: 5600, party_size: 2, departs: 610, arrives: 1060, stops: 1}
+    agent_text: F remains available at £56 total for two passengers.
+    gold: {intent: confirm, decision: approve, option_ref: F, changes: []}
+
+- id: auth-069
+  title: Explicitly clear a stop limit
+  hard_note: Clears the maximum stop limit and changes the deadline, with both changes labelled.
+  tags: [revision]
+  booking: {origin: THISTLEPORT, destination: LAURELMEAD, party_size: 2}
+  airports: [{id: THISTLEPORT, name: Thistleport}, {id: LAURELMEAD, name: Laurel Mead}]
+  turns:
+  - utterance: No more than one stop, arriving by 18:00.
+    agent_text: I will enforce one stop maximum and 18:00 inclusive.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: max_stops, operation: set, value: 1, evidence: one stop}
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: inclusive, evidence: '18:00'}
+  - utterance: The stop limit is no longer important, but we must be there by 17:15.
+    agent_text: I will clear the stop limit and tighten the arrival deadline.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - {slot: max_stops, operation: clear, evidence: stop limit}
+      - {slot: arrival_deadline, operation: set, value: '17:15', comparison: inclusive, evidence: '17:15'}
+  - utterance: Yes, that is the only change.
+    agent_text: The stop limit is cleared; 17:15 remains in force.
+    gold: {intent: other, decision: none, changes: []}
+
+- id: auth-070
+  title: Clarify party amount after an option question
+  hard_note: A price question is not approval; an unscoped price cap is clarified on the next turn.
+  tags: [ambiguous_reply, revision]
+  booking: {origin: LOWBRIDGE, destination: HIGHWATER, party_size: 2}
+  airports: [{id: LOWBRIDGE, name: Lowbridge}, {id: HIGHWATER, name: Highwater}]
+  turns:
+  - utterance: Could I see routes to Highwater before 18:00?
+    agent_text: Option G arrives at 17:40 and costs £35 for both.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: exclusive, evidence: '18:00'}
+  - utterance: Is £35 each, or the whole booking?
+    active_quote: {label: G, total_extra_minor: 3500, party_size: 2, departs: 620, arrives: 1060, stops: 0}
+    agent_text: It is £35 for both passengers together.
+    gold: {intent: question, decision: none, changes: []}
+  - utterance: Set my cap at £60, please.
+    last_question: max_extra_minor
+    agent_text: Do you mean £60 for both of you or £60 each?
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: max_extra_minor, operation: set, value: 6000, evidence: £60}
+
+- id: auth-071
+  title: Consent names the wrong option after a comparison
+  hard_note: Naming A while B is active is an explicit reference mismatch.
+  tags: [revision]
+  booking: {origin: BLUEHOLLOW, destination: REDBROOK, party_size: 2}
+  airports: [{id: BLUEHOLLOW, name: Blue Hollow}, {id: REDBROOK, name: Redbrook}]
+  turns:
+  - utterance: Please arrive before 19:00 and keep us together.
+    agent_text: I have two seats on option A and B; B meets the deadline.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '19:00', comparison: exclusive, evidence: '19:00'}
+  - utterance: Could you compare A and B for me?
+    active_quote: {label: B, total_extra_minor: 6200, party_size: 2, departs: 650, arrives: 1110, stops: 1}
+    agent_text: A is £58 and arrives 18:45; B is £62 and arrives 18:30.
+    gold: {intent: question, decision: none, option_ref: B, changes: []}
+  - utterance: Yes, book A for the two of us.
+    active_quote: {label: B, total_extra_minor: 6200, party_size: 2, departs: 650, arrives: 1110, stops: 1}
+    agent_text: The active quote is B. I need a fresh quote and approval to book A.
+    gold: {intent: confirm, decision: approve, option_ref: A, changes: []}
+
+- id: auth-072
+  title: Conditional deadline then clear new consent
+  hard_note: A conditional deadline change is followed by consent scoped to the revised active quote.
+  tags: [conditional_consent, revision, revision]
+  booking: {origin: SILVERMERE, destination: ASHSTONE, party_size: 2}
+  airports: [{id: SILVERMERE, name: Silvermere}, {id: ASHSTONE, name: Ashstone}]
+  turns:
+  - utterance: We need to arrive by 18:30 at the latest.
+    agent_text: Option H arrives at 18:20 for £50 total.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:30', comparison: inclusive, evidence: '18:30'}
+  - utterance: I could accept that if we can arrive by 18:00 instead.
+    active_quote: {label: H, total_extra_minor: 5000, party_size: 2, departs: 645, arrives: 1100, stops: 0}
+    agent_text: H arrives at 18:20, so it does not meet the new 18:00 deadline. I will search again.
+    gold:
+      intent: revise
+      decision: conditional
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: inclusive, evidence: '18:00'}
+  - utterance: Yes, I approve the new option I just saw.
+    active_quote: {label: I, total_extra_minor: 6800, party_size: 2, departs: 670, arrives: 1075, stops: 1}
+    agent_text: I is active at £68 total and arrives at 17:55.
+    gold: {intent: confirm, decision: approve, changes: []}
+
+- id: auth-073
+  title: Revise budget with irrelevant timetable numbers
+  hard_note: Only the stated party budget changes; unrelated clock references are ignored.
+  tags: [revision]
+  booking: {origin: DUNWICK, destination: MEREPORT, party_size: 2}
+  airports: [{id: DUNWICK, name: Dunwick}, {id: MEREPORT, name: Mereport}]
+  turns:
+  - utterance: Keep the fare at no more than £45 total and arrive by 18:15.
+    agent_text: I will search with those limits.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: max_extra_minor, operation: set, value: 4500, basis: party, evidence: £45}
+      - {slot: arrival_deadline, operation: set, value: '18:15', comparison: inclusive, evidence: '18:15'}
+  - utterance: The 16:20 train is my backup; raise the fare limit to £65 for us.
+    agent_text: I will raise only the combined fare limit; the flight deadline stays at 18:15.
+    gold:
+      intent: revise
+      decision: none
+      changes:
+      - {slot: max_extra_minor, operation: set, value: 6500, basis: party, evidence: £65}
+  - utterance: Correct, 16:20 was about the train, not an arrival requirement.
+    agent_text: Understood. The flight deadline remains 18:15.
+    gold: {intent: other, decision: none, changes: []}
+
+- id: auth-074
+  title: Confirm exact quote facts after a route question
+  hard_note: The passenger restates quote price, time and party size without changing any slots.
+  tags: [revision]
+  booking: {origin: MISTYBANK, destination: CLOVERPORT, party_size: 2}
+  airports: [{id: MISTYBANK, name: Misty Bank}, {id: CLOVERPORT, name: Cloverport}]
+  turns:
+  - utterance: Get the two of us there by 18:00, please.
+    agent_text: Option J is available for two, arriving at 17:50, at £41 total.
+    gold:
+      intent: request
+      decision: none
+      changes:
+      - {slot: arrival_deadline, operation: set, value: '18:00', comparison: inclusive, evidence: '18:00'}
+  - utterance: Does J have seats for both passengers?
+    active_quote: {label: J, total_extra_minor: 4100, party_size: 2, departs: 635, arrives: 1070, stops: 1}
+    agent_text: Yes, J is quoted for both passengers, arriving 17:50 for £41 total.
+    gold: {intent: question, decision: none, option_ref: J, changes: []}
+  - utterance: Yes, book J for both of us at £41; 17:50 works.
+    active_quote: {label: J, total_extra_minor: 4100, party_size: 2, departs: 635, arrives: 1070, stops: 1}
+    agent_text: J remains available for two at £41, arriving at 17:50.
+    gold: {intent: confirm, decision: approve, option_ref: J, changes: []}
+
+
+
+
+

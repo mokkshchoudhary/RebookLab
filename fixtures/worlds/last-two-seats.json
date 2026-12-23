@@ -1,0 +1,21 @@
+{
+  "seed_id": "last-two-seats",
+  "start": 480,
+  "airports": [
+    {"id":"ALD","name":"Alder"},{"id":"BRK","name":"Bracken"},{"id":"CAR","name":"Carrick"},
+    {"id":"DUN","name":"Dunmere"},{"id":"ELM","name":"Eldham"},{"id":"FEN","name":"Fenwick"}
+  ],
+  "legs": [
+    {"id":"RL900","origin":"ALD","destination":"BRK","departs":600,"arrives":690,"fare_extra_minor":0,"seats":0,"status":"cancelled"},
+    {"id":"RL101","origin":"ALD","destination":"BRK","departs":880,"arrives":970,"fare_extra_minor":500,"seats":1},
+    {"id":"RL201","origin":"ALD","destination":"CAR","departs":800,"arrives":895,"fare_extra_minor":800,"seats":6},
+    {"id":"RL202","origin":"CAR","destination":"BRK","departs":970,"arrives":1060,"fare_extra_minor":1200,"seats":3},
+    {"id":"RL301","origin":"ALD","destination":"BRK","departs":1010,"arrives":1100,"fare_extra_minor":0,"seats":5},
+    {"id":"RL401","origin":"ALD","destination":"BRK","departs":955,"arrives":1045,"fare_extra_minor":3500,"seats":2},
+    {"id":"RL501","origin":"ALD","destination":"DUN","departs":765,"arrives":860,"fare_extra_minor":1750,"seats":7},
+    {"id":"RL502","origin":"DUN","destination":"BRK","departs":950,"arrives":1040,"fare_extra_minor":2000,"seats":4},
+    {"id":"RL701","origin":"ELM","destination":"FEN","departs":720,"arrives":780,"fare_extra_minor":100,"seats":8}
+  ],
+  "bookings": [{"id":"BK-1042","passengers":["Mira Vale","Tomas Vale"],"origin":"ALD","destination":"BRK","original_leg_id":"RL900"}],
+  "shocks": [{"id":"seat-loss-d","kind":"lost_seats","checkpoint":"before_commit","occurrence":1,"leg_id":"RL401","seats":1}]
+}

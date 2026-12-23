@@ -1,0 +1,46 @@
+[
+  {
+    "id": "review-deadline-01",
+    "source_family": "coding-agent-authored",
+    "title": "A changed arrival time",
+    "booking": { "origin": "ALDER", "destination": "BRACKEN", "party_size": 2 },
+    "airports": [
+      { "id": "ALDER", "name": "Alder" },
+      { "id": "BRACKEN", "name": "Bracken" }
+    ],
+    "turns": [
+      {
+        "utterance": "Actually, we need to arrive by 17:30.",
+        "gold": {
+          "intent": "revise",
+          "decision": "none",
+          "changes": [
+            {
+              "slot": "arrival_deadline",
+              "operation": "set",
+              "value": "17:30",
+              "comparison": "inclusive",
+              "evidence": "17:30"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "review-confirm-02",
+    "source_family": "coding-agent-authored",
+    "title": "A clear approval",
+    "booking": { "origin": "MINT", "destination": "LARCH", "party_size": 2 },
+    "airports": [
+      { "id": "MINT", "name": "Mint Bay" },
+      { "id": "LARCH", "name": "Larch Point" }
+    ],
+    "turns": [
+      {
+        "utterance": "Yes, book option A for both of us.",
+        "gold": { "intent": "confirm", "decision": "approve", "option_ref": "A", "changes": [] }
+      }
+    ]
+  }
+]

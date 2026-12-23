@@ -1,0 +1,6 @@
+{
+  "name": "lost-response",
+  "title": "The answer gets lost",
+  "summary": "The booking succeeds but its confirmation never arrives. The agent has to find out without booking twice.",
+  "opening_suggestion": "Two of us need to reach Northam by 3 pm, at most £10 extra for both."
+}

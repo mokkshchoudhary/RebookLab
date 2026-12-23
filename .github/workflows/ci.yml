@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebooklab-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+        env:
+          POSTGRES_DB: rebooklab_test
+          POSTGRES_USER: rebooklab
+          POSTGRES_PASSWORD: rebooklab-ci-only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U rebooklab -d rebooklab_test"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      REBOOKLAB_TEST_DATABASE_URL: postgresql://rebooklab:rebooklab-ci-only@127.0.0.1:5432/rebooklab_test
+      CUDA_VISIBLE_DEVICES: ""
+      HF_HUB_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: astral-sh/setup-uv@557e51de59eb14aaaba2ed9621916900a91d50c6 # v6.6.1
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest
+      - name: CPU smoke training, evaluation, report and demonstration
+        run: |
+          uv run rebooklab doctor
+          uv run rebooklab data build --profile smoke --seed 42
+          uv run rebooklab train --profile smoke --models rules,linear,neural
+          uv run rebooklab evaluate --profile smoke --split validation
+          uv run rebooklab report --profile smoke
+          uv run rebooklab demo --scenario last-two-seats --local --model rules
+          uv run rebooklab verify --profile smoke
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: smoke
+          path: |
+            artifacts/cards
+            artifacts/models
+            artifacts/runs
+          if-no-files-found: error
+
+  python-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: astral-sh/setup-uv@557e51de59eb14aaaba2ed9621916900a91d50c6 # v6.6.1
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --locked
+      - run: uv run pytest tests/unit tests/property
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - working-directory: apps/web
+        run: npm ci
+      - working-directory: apps/web
+        run: npm run lint
+      - working-directory: apps/web
+        run: npm run typecheck
+      - working-directory: apps/web
+        run: npm test
+      - working-directory: apps/web
+        run: npm run build
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    needs: [python-linux, web]
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+      - uses: docker/setup-buildx-action@e468171a9de216ec08956ac3ada2f0791b6bd435 # v3.11.1
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: smoke
+          path: artifacts
+      - name: Build and start the isolated stack with the smoke models
+        run: docker compose -f compose.yaml -f compose.test.yaml up --build -d --wait
+      - name: Browser checks
+        working-directory: apps/web
+        env:
+          REBOOKLAB_WEB_URL: http://127.0.0.1:3290
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run e2e
+      - name: Remove isolated stack and its temporary database
+        if: always()
+        run: docker compose -f compose.yaml -f compose.test.yaml down --volumes --remove-orphans

@@ -1,0 +1,15 @@
+name: rebooklab-test
+
+services:
+  db:
+    ports: !override
+      - "127.0.0.1:5694:5432"
+    volumes: !reset []
+    tmpfs:
+      - /var/lib/postgresql/data
+  api:
+    ports: !override
+      - "127.0.0.1:8290:8200"
+  web:
+    ports: !override
+      - "127.0.0.1:3290:3200"

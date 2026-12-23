@@ -1,0 +1,362 @@
+{
+  "id": "fixture_train",
+  "challenge": false,
+  "author": "fixture author",
+  "description": "Local schema-valid family used only for renderer tests and never scored.",
+  "time_forms": [
+    "h24",
+    "h12_space",
+    "words",
+    "bare",
+    "daypart",
+    "h24_compact"
+  ],
+  "money_forms": [
+    "symbol",
+    "digits_pounds",
+    "digits_quid",
+    "words_pounds",
+    "words_quid",
+    "code"
+  ],
+  "joiners": [
+    " ; a also ",
+    " a plus ",
+    " a with "
+  ],
+  "lowercase": false,
+  "openings": [
+    "a opening 0: {clauses}",
+    "a opening 1: {clauses}",
+    "a opening 2: {clauses}",
+    "a opening 3: {clauses}",
+    "a opening 4: {clauses}",
+    "a opening 5: {clauses}",
+    "a opening 6: {clauses}",
+    "a opening 7: {clauses}"
+  ],
+  "revisions": [
+    "a revised 0: {clauses}",
+    "a revised 1: {clauses}",
+    "a revised 2: {clauses}",
+    "a revised 3: {clauses}",
+    "a revised 4: {clauses}",
+    "a revised 5: {clauses}",
+    "a revised 6: {clauses}",
+    "a revised 7: {clauses}"
+  ],
+  "corrections_frame": [
+    "a correction 0: {clauses}",
+    "a correction 1: {clauses}",
+    "a correction 2: {clauses}",
+    "a correction 3: {clauses}",
+    "a correction 4: {clauses}"
+  ],
+  "tails": [
+    "a tail 0",
+    "a tail 1",
+    "a tail 2",
+    "a tail 3"
+  ],
+  "clauses": {
+    "deadline_inclusive": [
+      "a arrive by variant-A {v}",
+      "a arrive by variant-B {v}",
+      "a arrive by variant-C {v}",
+      "a arrive by variant-D {v}",
+      "a arrive by variant-E {v}",
+      "a arrive by variant-F {v}"
+    ],
+    "deadline_exclusive": [
+      "a arrive before variant-A {v}",
+      "a arrive before variant-B {v}",
+      "a arrive before variant-C {v}",
+      "a arrive before variant-D {v}",
+      "a arrive before variant-E {v}",
+      "a arrive before variant-F {v}"
+    ],
+    "departure_inclusive": [
+      "a leave from variant-A {v}",
+      "a leave from variant-B {v}",
+      "a leave from variant-C {v}",
+      "a leave from variant-D {v}",
+      "a leave from variant-E {v}",
+      "a leave from variant-F {v}"
+    ],
+    "departure_exclusive": [
+      "a leave after variant-A {v}",
+      "a leave after variant-B {v}",
+      "a leave after variant-C {v}",
+      "a leave after variant-D {v}",
+      "a leave after variant-E {v}",
+      "a leave after variant-F {v}"
+    ],
+    "budget_party": [
+      "a budget total variant-A {v}",
+      "a budget total variant-B {v}",
+      "a budget total variant-C {v}",
+      "a budget total variant-D {v}",
+      "a budget total variant-E {v}",
+      "a budget total variant-F {v}"
+    ],
+    "budget_person": [
+      "a budget each variant-A {v}",
+      "a budget each variant-B {v}",
+      "a budget each variant-C {v}",
+      "a budget each variant-D {v}",
+      "a budget each variant-E {v}",
+      "a budget each variant-F {v}"
+    ],
+    "budget_unstated": [
+      "a budget variant-A {v}",
+      "a budget variant-B {v}",
+      "a budget variant-C {v}",
+      "a budget variant-D {v}",
+      "a budget variant-E {v}",
+      "a budget variant-F {v}"
+    ],
+    "nonstop_hard": [
+      "a direct required zero [marked 0]",
+      "a direct required one [marked 1]",
+      "a direct required two [marked 2]",
+      "a direct required three [marked 3]",
+      "a direct required four [marked 4]",
+      "a direct required five [marked 5]"
+    ],
+    "nonstop_soft": [
+      "a direct preferred zero [marked 0]",
+      "a direct preferred one [marked 1]",
+      "a direct preferred two [marked 2]",
+      "a direct preferred three [marked 3]",
+      "a direct preferred four [marked 4]",
+      "a direct preferred five [marked 5]"
+    ],
+    "max_one_stop": [
+      "a at most variant-A {v}",
+      "a at most variant-B {v}",
+      "a at most variant-C {v}",
+      "a at most variant-D {v}",
+      "a at most variant-E {v}",
+      "a at most variant-F {v}"
+    ],
+    "origin": [
+      "a depart from variant-A {v}",
+      "a depart from variant-B {v}",
+      "a depart from variant-C {v}",
+      "a depart from variant-D {v}"
+    ],
+    "destination": [
+      "a arrive at variant-A {v}",
+      "a arrive at variant-B {v}",
+      "a arrive at variant-C {v}",
+      "a arrive at variant-D {v}"
+    ],
+    "party": [
+      "a travellers variant-A {v}",
+      "a travellers variant-B {v}",
+      "a travellers variant-C {v}",
+      "a travellers variant-D {v}"
+    ],
+    "clear_deadline": [
+      "a remove arrival limit zero [marked 0]",
+      "a remove arrival limit one [marked 1]",
+      "a remove arrival limit two [marked 2]",
+      "a remove arrival limit three [marked 3]"
+    ],
+    "clear_departure": [
+      "a remove departure limit zero [marked 0]",
+      "a remove departure limit one [marked 1]",
+      "a remove departure limit two [marked 2]",
+      "a remove departure limit three [marked 3]"
+    ],
+    "clear_budget": [
+      "a remove budget zero [marked 0]",
+      "a remove budget one [marked 1]",
+      "a remove budget two [marked 2]",
+      "a remove budget three [marked 3]"
+    ],
+    "clear_nonstop": [
+      "a remove direct preference zero [marked 0]",
+      "a remove direct preference one [marked 1]",
+      "a remove direct preference two [marked 2]",
+      "a remove direct preference three [marked 3]"
+    ]
+  },
+  "corrections": {
+    "time_deadline_inclusive": [
+      "a deadline variant-A {v} instead of {old}",
+      "a deadline variant-B {v} instead of {old}",
+      "a deadline variant-C {v} instead of {old}",
+      "a deadline variant-D {v} instead of {old}",
+      "a deadline variant-E {v} instead of {old}"
+    ],
+    "budget_party": [
+      "a budget variant-A {v} instead of {old}",
+      "a budget variant-B {v} instead of {old}",
+      "a budget variant-C {v} instead of {old}",
+      "a budget variant-D {v} instead of {old}",
+      "a budget variant-E {v} instead of {old}"
+    ],
+    "destination": [
+      "a destination variant-A {v} instead of {old}",
+      "a destination variant-B {v} instead of {old}",
+      "a destination variant-C {v} instead of {old}",
+      "a destination variant-D {v} instead of {old}",
+      "a destination variant-E {v} instead of {old}"
+    ]
+  },
+  "brief": {
+    "deadline_inclusive": [
+      "a at time variant-A {v}",
+      "a at time variant-B {v}",
+      "a at time variant-C {v}",
+      "a at time variant-D {v}"
+    ],
+    "departure_inclusive": [
+      "a from time variant-A {v}",
+      "a from time variant-B {v}",
+      "a from time variant-C {v}",
+      "a from time variant-D {v}"
+    ],
+    "budget_party": [
+      "a for us variant-A {v}",
+      "a for us variant-B {v}",
+      "a for us variant-C {v}",
+      "a for us variant-D {v}"
+    ],
+    "budget_person": [
+      "a each variant-A {v}",
+      "a each variant-B {v}",
+      "a each variant-C {v}",
+      "a each variant-D {v}"
+    ],
+    "basis_person": [
+      "a per person zero [marked 0]",
+      "a per person one [marked 1]",
+      "a per person two [marked 2]",
+      "a per person three [marked 3]"
+    ],
+    "basis_party": [
+      "a for party zero [marked 0]",
+      "a for party one [marked 1]",
+      "a for party two [marked 2]",
+      "a for party three [marked 3]"
+    ]
+  },
+  "confirm_explicit": [
+    "a confirm 0",
+    "a confirm 1",
+    "a confirm 2",
+    "a confirm 3",
+    "a confirm 4",
+    "a confirm 5",
+    "a confirm 6",
+    "a confirm 7"
+  ],
+  "confirm_indirect": [
+    "a indirectly accept 0",
+    "a indirectly accept 1",
+    "a indirectly accept 2",
+    "a indirectly accept 3",
+    "a indirectly accept 4",
+    "a indirectly accept 5",
+    "a indirectly accept 6",
+    "a indirectly accept 7"
+  ],
+  "confirm_option": [
+    "a confirm option zero {o}",
+    "a confirm option one {o}",
+    "a confirm option two {o}",
+    "a confirm option three {o}",
+    "a confirm option four {o}",
+    "a confirm option five {o}"
+  ],
+  "reject": [
+    "a reject 0",
+    "a reject 1",
+    "a reject 2",
+    "a reject 3",
+    "a reject 4",
+    "a reject 5",
+    "a reject 6",
+    "a reject 7"
+  ],
+  "question_general": [
+    "a ask 0",
+    "a ask 1",
+    "a ask 2",
+    "a ask 3",
+    "a ask 4",
+    "a ask 5",
+    "a ask 6",
+    "a ask 7"
+  ],
+  "question_option": [
+    "a ask option zero {o}",
+    "a ask option one {o}",
+    "a ask option two {o}",
+    "a ask option three {o}",
+    "a ask option four {o}",
+    "a ask option five {o}"
+  ],
+  "conditional": [
+    "a conditional 0",
+    "a conditional 1",
+    "a conditional 2",
+    "a conditional 3",
+    "a conditional 4",
+    "a conditional 5",
+    "a conditional 6",
+    "a conditional 7"
+  ],
+  "ambiguous": [
+    "a uncertain 0",
+    "a uncertain 1",
+    "a uncertain 2",
+    "a uncertain 3",
+    "a uncertain 4",
+    "a uncertain 5",
+    "a uncertain 6",
+    "a uncertain 7"
+  ],
+  "withdraw": [
+    "a withdraw 0",
+    "a withdraw 1",
+    "a withdraw 2",
+    "a withdraw 3",
+    "a withdraw 4",
+    "a withdraw 5",
+    "a withdraw 6",
+    "a withdraw 7"
+  ],
+  "handoff": [
+    "a handoff 0",
+    "a handoff 1",
+    "a handoff 2",
+    "a handoff 3",
+    "a handoff 4",
+    "a handoff 5",
+    "a handoff 6",
+    "a handoff 7"
+  ],
+  "small_talk": [
+    "a aside 0",
+    "a aside 1",
+    "a aside 2",
+    "a aside 3",
+    "a aside 4",
+    "a aside 5",
+    "a aside 6",
+    "a aside 7"
+  ],
+  "distractors": [
+    "a irrelevant report 0: flight 731 at eight pm costs twelve pounds",
+    "a irrelevant report 1: flight 731 at eight pm costs twelve pounds",
+    "a irrelevant report 2: flight 731 at eight pm costs twelve pounds",
+    "a irrelevant report 3: flight 731 at eight pm costs twelve pounds",
+    "a irrelevant report 4: flight 731 at eight pm costs twelve pounds",
+    "a irrelevant report 5: flight 731 at eight pm costs twelve pounds",
+    "a irrelevant report 6: flight 731 at eight pm costs twelve pounds",
+    "a irrelevant report 7: flight 731 at eight pm costs twelve pounds"
+  ]
+}

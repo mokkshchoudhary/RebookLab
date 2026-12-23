@@ -1,0 +1,60 @@
+scenario: last-two-seats
+model: pretrained-full-main-s17
+played in: in-process world
+steps:
+  - passenger: My flight was cancelled. We're two people going from Alder to Bracken. We have to arrive by 6 pm and stay together. I can spend £60 extra for both of us. I'd prefer a direct flight.
+    action: propose
+    changes:
+      - arrival_deadline: not given -> 18:00
+      - max_extra_minor: not given -> 6000
+      - nonstop: not given -> True
+    offer: B
+    reply: Option B: RL201 13:20 to 14:55 then RL202 16:10 to 17:40. Change at Carrick for 75 minutes. Total for the party: £40. No seats have been booked. Option A is out: not enough seats. Option C is out: misses the arrival deadline. Option D is out: exceeds the budget. Option E is out: exceeds the budget. Changed: arrival deadline, budget, direct-flight preference. A connection is needed because no nonstop option meets the limits. Please confirm Option B at £40.
+    confidence: 0.427
+  - passenger: Actually we need to be there by 5:30 pm. I can stretch to £80 total. Everything else stays the same.
+    action: propose
+    changes:
+      - arrival_deadline: 18:00 -> 17:30
+      - max_extra_minor: 6000 -> 8000
+    offer: D
+    reply: Option D: RL401 15:55 to 17:25. Total for the party: £70. No seats have been booked. Option A is out: not enough seats. Option B is out: misses the arrival deadline. Option C is out: misses the arrival deadline. Changed: arrival deadline, budget. Option B was withdrawn after your request changed. Please confirm Option D at £70.
+    confidence: 0.723
+  - passenger: Yes, book that one.
+    action: propose
+    offer: E
+    failed attempts:
+      - D: insufficient_seats
+    reply: Option D was not booked: not enough seats were left. Option E: RL501 12:45 to 14:20 then RL502 15:50 to 17:20. Change at Dunmere for 90 minutes. Total for the party: £75. No seats have been booked. Option A is out: not enough seats. Option B is out: misses the arrival deadline. Option C is out: misses the arrival deadline. Option D is out: not enough seats. A connection is needed because no nonstop option meets the limits. Please confirm Option E at £75.
+    confidence: 0.501
+  - passenger: What time does it leave?
+    action: answer
+    offer: E
+    reply: Option E: RL501 12:45 to 14:20 then RL502 15:50 to 17:20. Change at Dunmere for 90 minutes. Total for the party: £75. No seats have been booked.
+    confidence: 0.977
+  - passenger: Yes, D please.
+    action: answer
+    offer: E
+    reply: Option D is unavailable. Option E: RL501 12:45 to 14:20 then RL502 15:50 to 17:20. Change at Dunmere for 90 minutes. Total for the party: £75. No seats have been booked.
+    confidence: 0.854
+  - passenger: Yes, book E for both of us for £75.
+    action: booked
+    reply: Booked Option E: RL501 12:45 to 14:20 then RL502 15:50 to 17:20. Arrival 17:20 for 2 passengers. Total paid: £75. 10 minutes to spare. £5 remains unused.
+    confidence: 0.904
+booking:
+  id: R-0001
+  legs:
+    - RL501
+    - RL502
+  passengers:
+    - Mira Vale
+    - Tomas Vale
+  total extra minor: 7500
+  unused budget minor: 500
+followed reference: True
+same booking after repeat: True
+checker:
+  valid booking: True
+  booked: True
+  chosen route:
+    - RL501
+    - RL502

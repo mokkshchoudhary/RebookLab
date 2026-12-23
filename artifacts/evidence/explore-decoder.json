@@ -1,0 +1,305 @@
+{
+  "note": "Made after the held-out data was opened. Exploration, not a test.",
+  "rows": [
+    {
+      "split": "validation",
+      "model": "rules",
+      "arm": "as measured",
+      "valid_bookings": 649,
+      "of": 666,
+      "false_confirmations": 7,
+      "questions": 386,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "rules",
+      "arm": "fallback",
+      "valid_bookings": 649,
+      "of": 666,
+      "false_confirmations": 7,
+      "questions": 386,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "rules",
+      "arm": "question",
+      "valid_bookings": 649,
+      "of": 666,
+      "false_confirmations": 7,
+      "questions": 386,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "linear-full-main-s17",
+      "arm": "as measured",
+      "valid_bookings": 640,
+      "of": 666,
+      "false_confirmations": 3,
+      "questions": 389,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "linear-full-main-s17",
+      "arm": "fallback",
+      "valid_bookings": 639,
+      "of": 666,
+      "false_confirmations": 3,
+      "questions": 382,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "linear-full-main-s17",
+      "arm": "question",
+      "valid_bookings": 654,
+      "of": 666,
+      "false_confirmations": 3,
+      "questions": 354,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "neural-full-main-s17",
+      "arm": "as measured",
+      "valid_bookings": 649,
+      "of": 666,
+      "false_confirmations": 6,
+      "questions": 340,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "neural-full-main-s17",
+      "arm": "fallback",
+      "valid_bookings": 653,
+      "of": 666,
+      "false_confirmations": 6,
+      "questions": 321,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "neural-full-main-s17",
+      "arm": "question",
+      "valid_bookings": 655,
+      "of": 666,
+      "false_confirmations": 6,
+      "questions": 320,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "neural-full-main-s29",
+      "arm": "as measured",
+      "valid_bookings": 653,
+      "of": 666,
+      "false_confirmations": 3,
+      "questions": 335,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "neural-full-main-s29",
+      "arm": "fallback",
+      "valid_bookings": 654,
+      "of": 666,
+      "false_confirmations": 3,
+      "questions": 328,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "neural-full-main-s29",
+      "arm": "question",
+      "valid_bookings": 654,
+      "of": 666,
+      "false_confirmations": 3,
+      "questions": 328,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "neural-full-main-s43",
+      "arm": "as measured",
+      "valid_bookings": 650,
+      "of": 666,
+      "false_confirmations": 3,
+      "questions": 355,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "neural-full-main-s43",
+      "arm": "fallback",
+      "valid_bookings": 653,
+      "of": 666,
+      "false_confirmations": 3,
+      "questions": 339,
+      "conversations": 1000
+    },
+    {
+      "split": "validation",
+      "model": "neural-full-main-s43",
+      "arm": "question",
+      "valid_bookings": 653,
+      "of": 666,
+      "false_confirmations": 3,
+      "questions": 335,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "rules",
+      "arm": "as measured",
+      "valid_bookings": 579,
+      "of": 652,
+      "false_confirmations": 29,
+      "questions": 652,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "rules",
+      "arm": "fallback",
+      "valid_bookings": 579,
+      "of": 652,
+      "false_confirmations": 29,
+      "questions": 652,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "rules",
+      "arm": "question",
+      "valid_bookings": 579,
+      "of": 652,
+      "false_confirmations": 29,
+      "questions": 652,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "linear-full-main-s17",
+      "arm": "as measured",
+      "valid_bookings": 498,
+      "of": 652,
+      "false_confirmations": 17,
+      "questions": 897,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "linear-full-main-s17",
+      "arm": "fallback",
+      "valid_bookings": 505,
+      "of": 652,
+      "false_confirmations": 17,
+      "questions": 854,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "linear-full-main-s17",
+      "arm": "question",
+      "valid_bookings": 568,
+      "of": 652,
+      "false_confirmations": 21,
+      "questions": 733,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "neural-full-main-s17",
+      "arm": "as measured",
+      "valid_bookings": 520,
+      "of": 652,
+      "false_confirmations": 16,
+      "questions": 827,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "neural-full-main-s17",
+      "arm": "fallback",
+      "valid_bookings": 526,
+      "of": 652,
+      "false_confirmations": 16,
+      "questions": 753,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "neural-full-main-s17",
+      "arm": "question",
+      "valid_bookings": 536,
+      "of": 652,
+      "false_confirmations": 16,
+      "questions": 742,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "neural-full-main-s29",
+      "arm": "as measured",
+      "valid_bookings": 484,
+      "of": 652,
+      "false_confirmations": 17,
+      "questions": 910,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "neural-full-main-s29",
+      "arm": "fallback",
+      "valid_bookings": 493,
+      "of": 652,
+      "false_confirmations": 16,
+      "questions": 828,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "neural-full-main-s29",
+      "arm": "question",
+      "valid_bookings": 507,
+      "of": 652,
+      "false_confirmations": 18,
+      "questions": 825,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "neural-full-main-s43",
+      "arm": "as measured",
+      "valid_bookings": 508,
+      "of": 652,
+      "false_confirmations": 17,
+      "questions": 884,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "neural-full-main-s43",
+      "arm": "fallback",
+      "valid_bookings": 509,
+      "of": 652,
+      "false_confirmations": 15,
+      "questions": 817,
+      "conversations": 1000
+    },
+    {
+      "split": "test_challenge",
+      "model": "neural-full-main-s43",
+      "arm": "question",
+      "valid_bookings": 533,
+      "of": 652,
+      "false_confirmations": 16,
+      "questions": 768,
+      "conversations": 1000
+    }
+  ]
+}

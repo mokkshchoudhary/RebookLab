@@ -1,0 +1,133 @@
+{
+  "model_id": "linear-smoke-main-s17",
+  "kind": "linear",
+  "profile": "smoke",
+  "variant": "main",
+  "seed": 17,
+  "architecture": {
+    "family": "tfidf-logistic",
+    "history": true
+  },
+  "parameters": 1061670,
+  "size_bytes": 2815484,
+  "files": {
+    "model.joblib": "3f686f8d4e2806ad96aa5881d2c66223889a86401ecfd6bbd92f5896cd97238c",
+    "weights.json": "8f7fbc830b9e8cc8ea062a8d6e79ade297326ab188bb2b353f33e93c6f899111"
+  },
+  "dataset_fingerprint": "41bac757deec30be5dd4838f5dcb0e18f7a298aeeca500184289bbdbf701496b",
+  "split_fingerprints": {
+    "train": "3fd981a7bf8e2c22fe38b956701e752741b9e470969ec8927e6df3c05cfd2f0f",
+    "validation": "fd1495bbb133c89fe9ba0f083ad07c21600131ce9c79f81fc6835f4ba7a487d4"
+  },
+  "train_examples": 1042,
+  "selection_metric": "whole_change_set_exact_match",
+  "best_validation": 0.5326633165829145,
+  "thresholds": {},
+  "label_maps": {
+    "intent": [
+      "ambiguous",
+      "confirm",
+      "correct",
+      "handoff",
+      "other",
+      "question",
+      "reject",
+      "request",
+      "revise",
+      "withdraw"
+    ],
+    "decision": [
+      "ambiguous",
+      "approve",
+      "conditional",
+      "none",
+      "reject"
+    ],
+    "slot_op:origin": [
+      "keep",
+      "set"
+    ],
+    "slot_op:destination": [
+      "keep",
+      "set"
+    ],
+    "slot_op:party_size": [
+      "ambiguous",
+      "keep",
+      "set"
+    ],
+    "slot_op:earliest_departure": [
+      "clear",
+      "keep",
+      "set"
+    ],
+    "slot_op:arrival_deadline": [
+      "clear",
+      "keep",
+      "set"
+    ],
+    "slot_op:max_extra_minor": [
+      "ambiguous",
+      "clear",
+      "keep",
+      "set"
+    ],
+    "slot_op:nonstop": [
+      "clear",
+      "keep",
+      "set"
+    ],
+    "slot_op:max_stops": [
+      "keep",
+      "set"
+    ],
+    "nonstop_modality": [
+      "hard",
+      "soft"
+    ],
+    "role:time": [
+      "arrival_deadline",
+      "earliest_departure",
+      "none"
+    ],
+    "role:amount": [
+      "max_extra_minor",
+      "none"
+    ],
+    "role:location": [
+      "destination",
+      "none",
+      "origin"
+    ],
+    "role:count": [
+      "max_stops",
+      "none",
+      "party_size"
+    ],
+    "role:option": [
+      "none",
+      "option_ref"
+    ],
+    "comparison": [
+      "exclusive",
+      "inclusive"
+    ],
+    "basis": [
+      "party",
+      "person"
+    ]
+  },
+  "environment": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": null,
+    "sklearn": "1.10.0",
+    "device": "cpu",
+    "gpu": null,
+    "code_version": "ff419644221688f050b3c0069ccc37451f2c05f25be112b75408bf3932a19874"
+  },
+  "train_seconds": 24.515657100011595,
+  "peak_memory_bytes": null,
+  "truncated_contexts": 0,
+  "notes": []
+}

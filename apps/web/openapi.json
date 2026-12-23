@@ -1,0 +1,4345 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RebookLab local agent API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health/live": {
+      "get": {
+        "summary": "Live",
+        "operationId": "live_health_live_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "type": "object",
+                  "title": "Response Live Health Live Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "Ready",
+        "operationId": "ready_health_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Readiness"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/scenarios": {
+      "get": {
+        "summary": "Scenarios",
+        "operationId": "scenarios_v1_scenarios_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ScenarioInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Scenarios V1 Scenarios Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "summary": "Models",
+        "operationId": "models_v1_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ModelInfo"
+                  },
+                  "type": "array",
+                  "title": "Response Models V1 Models Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/models/{model_id}": {
+      "get": {
+        "summary": "Model Card",
+        "operationId": "model_card_v1_models__model_id__get",
+        "parameters": [
+          {
+            "name": "model_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Model Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Model Card V1 Models  Model Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions": {
+      "post": {
+        "summary": "Create Session",
+        "description": "Named scenarios are fixed; seed labels the local sandbox and does not alter fixture content.",
+        "operationId": "create_session_v1_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{session_id}": {
+      "get": {
+        "summary": "Get Session",
+        "operationId": "get_session_v1_sessions__session_id__get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{session_id}/turns": {
+      "post": {
+        "summary": "Turn",
+        "operationId": "turn_v1_sessions__session_id__turns_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentTurn"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{session_id}/confirm": {
+      "post": {
+        "summary": "Confirm",
+        "operationId": "confirm_v1_sessions__session_id__confirm_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentTurn"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{session_id}/shocks": {
+      "post": {
+        "summary": "Shock",
+        "operationId": "shock_v1_sessions__session_id__shocks_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShockRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{session_id}/reset": {
+      "post": {
+        "summary": "Reset",
+        "operationId": "reset_v1_sessions__session_id__reset_post",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionView"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions/{session_id}/events": {
+      "get": {
+        "summary": "Events",
+        "operationId": "events_v1_sessions__session_id__events_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Cursor"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Events V1 Sessions  Session Id  Events Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs": {
+      "get": {
+        "summary": "Runs",
+        "operationId": "runs_v1_runs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "items": {
+                      "additionalProperties": true,
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "type": "object",
+                  "title": "Response Runs V1 Runs Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{run_id}": {
+      "get": {
+        "summary": "Get Run",
+        "operationId": "get_run_v1_runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Run V1 Runs  Run Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{run_id}/cases": {
+      "get": {
+        "summary": "List Cases",
+        "operationId": "list_cases_v1_runs__run_id__cases_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model"
+            }
+          },
+          {
+            "name": "policy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Policy"
+            }
+          },
+          {
+            "name": "split",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Split"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Tag"
+            }
+          },
+          {
+            "name": "stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Stage"
+            }
+          },
+          {
+            "name": "success",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Success"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Cases V1 Runs  Run Id  Cases Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{run_id}/cases/{case_id}": {
+      "get": {
+        "summary": "Get Case",
+        "operationId": "get_case_v1_runs__run_id__cases__case_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "case_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Case Id"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model"
+            }
+          },
+          {
+            "name": "policy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "mandatory",
+              "title": "Policy"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Case V1 Runs  Run Id  Cases  Case Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/runs/{run_id}/report": {
+      "get": {
+        "summary": "Run Report",
+        "operationId": "run_report_v1_runs__run_id__report_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActionType": {
+        "type": "string",
+        "enum": [
+          "clarify",
+          "propose",
+          "booked",
+          "infeasible",
+          "answer",
+          "closed",
+          "handoff",
+          "unresolved"
+        ],
+        "title": "ActionType"
+      },
+      "AgentTurn": {
+        "properties": {
+          "turn_index": {
+            "type": "integer",
+            "title": "Turn Index"
+          },
+          "utterance": {
+            "type": "string",
+            "title": "Utterance"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(text|button)$",
+            "title": "Source"
+          },
+          "prediction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Prediction"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "interventions": {
+            "items": {
+              "$ref": "#/components/schemas/Intervention"
+            },
+            "type": "array",
+            "title": "Interventions",
+            "default": []
+          },
+          "state": {
+            "$ref": "#/components/schemas/DialogueState"
+          },
+          "diff": {
+            "items": {
+              "$ref": "#/components/schemas/SlotDiff"
+            },
+            "type": "array",
+            "title": "Diff"
+          },
+          "action": {
+            "$ref": "#/components/schemas/ActionType"
+          },
+          "asked_slot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Slot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reason Codes",
+            "default": []
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/OptionView"
+            },
+            "type": "array",
+            "title": "Options",
+            "default": []
+          },
+          "binding": {
+            "items": {
+              "$ref": "#/components/schemas/RejectionCode"
+            },
+            "type": "array",
+            "title": "Binding",
+            "default": []
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Quote"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quote_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Label"
+          },
+          "withdrawn_labels": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Withdrawn Labels",
+            "default": []
+          },
+          "failed_attempts": {
+            "items": {
+              "$ref": "#/components/schemas/FailedAttempt"
+            },
+            "type": "array",
+            "title": "Failed Attempts",
+            "default": []
+          },
+          "replacement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Replacement"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unused_budget_minor": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unused Budget Minor"
+          },
+          "tool_events": {
+            "items": {
+              "$ref": "#/components/schemas/ToolEvent"
+            },
+            "type": "array",
+            "title": "Tool Events",
+            "default": []
+          },
+          "reply": {
+            "type": "string",
+            "title": "Reply"
+          },
+          "predictor_ms": {
+            "type": "number",
+            "title": "Predictor Ms",
+            "default": 0.0
+          },
+          "total_ms": {
+            "type": "number",
+            "title": "Total Ms",
+            "default": 0.0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "turn_index",
+          "utterance",
+          "source",
+          "prediction",
+          "state",
+          "diff",
+          "action",
+          "reply"
+        ],
+        "title": "AgentTurn"
+      },
+      "Airport": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Airport"
+      },
+      "Basis": {
+        "type": "string",
+        "enum": [
+          "party",
+          "person"
+        ],
+        "title": "Basis"
+      },
+      "Booking": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "passengers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Passengers"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          },
+          "destination": {
+            "type": "string",
+            "title": "Destination"
+          },
+          "original_leg_id": {
+            "type": "string",
+            "title": "Original Leg Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "default": 1
+          },
+          "replacement_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replacement Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "passengers",
+          "origin",
+          "destination",
+          "original_leg_id"
+        ],
+        "title": "Booking"
+      },
+      "Candidate": {
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/CandidateKind"
+          },
+          "evidence": {
+            "$ref": "#/components/schemas/Evidence"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "evidence",
+          "value"
+        ],
+        "title": "Candidate"
+      },
+      "CandidateHeads": {
+        "properties": {
+          "role": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "type": "object",
+            "title": "Role"
+          },
+          "comparison": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Comparison"
+            },
+            "type": "object",
+            "title": "Comparison",
+            "default": {}
+          },
+          "basis": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Basis"
+            },
+            "type": "object",
+            "title": "Basis",
+            "default": {}
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "title": "CandidateHeads",
+        "description": "Probabilities for one candidate. Keys missing from a dict have probability 0."
+      },
+      "CandidateKind": {
+        "type": "string",
+        "enum": [
+          "time",
+          "amount",
+          "location",
+          "count",
+          "option"
+        ],
+        "title": "CandidateKind"
+      },
+      "ChangeSet": {
+        "properties": {
+          "intent": {
+            "$ref": "#/components/schemas/Intent"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/SlotChange"
+            },
+            "type": "array",
+            "title": "Changes",
+            "default": []
+          },
+          "decision": {
+            "$ref": "#/components/schemas/Decision",
+            "default": "none"
+          },
+          "option_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Option Ref"
+          },
+          "unresolved": {
+            "items": {
+              "$ref": "#/components/schemas/Unresolved"
+            },
+            "type": "array",
+            "title": "Unresolved",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "intent"
+        ],
+        "title": "ChangeSet",
+        "description": "The validated prediction for one turn."
+      },
+      "Checkpoint": {
+        "type": "string",
+        "enum": [
+          "before_search",
+          "before_quote",
+          "before_commit"
+        ],
+        "title": "Checkpoint"
+      },
+      "Comparison": {
+        "type": "string",
+        "enum": [
+          "inclusive",
+          "exclusive"
+        ],
+        "title": "Comparison"
+      },
+      "ConfirmRequest": {
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Quote Id"
+          },
+          "session_revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Session Revision"
+          },
+          "idempotency_key": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 8,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Idempotency Key"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "quote_id",
+          "session_revision",
+          "idempotency_key"
+        ],
+        "title": "ConfirmRequest"
+      },
+      "Decision": {
+        "type": "string",
+        "enum": [
+          "none",
+          "approve",
+          "reject",
+          "conditional",
+          "ambiguous"
+        ],
+        "title": "Decision",
+        "description": "Stance on the active offer. Only APPROVE can ever lead to a write."
+      },
+      "DialogueState": {
+        "properties": {
+          "slots": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SlotValue"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Slot"
+            },
+            "type": "object",
+            "title": "Slots",
+            "default": {}
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision",
+            "default": 0
+          },
+          "unresolved": {
+            "items": {
+              "$ref": "#/components/schemas/Unresolved"
+            },
+            "type": "array",
+            "title": "Unresolved",
+            "default": []
+          },
+          "withdrawn": {
+            "type": "boolean",
+            "title": "Withdrawn",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "DialogueState",
+        "description": "Fold of all applied change sets. `revision` increases by one whenever any slot value actually changes."
+      },
+      "ErrorCode": {
+        "type": "string",
+        "enum": [
+          "not_found",
+          "forbidden",
+          "invalid_itinerary",
+          "already_rebooked",
+          "quote_superseded",
+          "quote_expired",
+          "booking_changed",
+          "approval_mismatch",
+          "constraints_changed",
+          "leg_cancelled",
+          "departed",
+          "price_changed",
+          "insufficient_seats",
+          "inventory_changed",
+          "idempotency_conflict",
+          "timeout"
+        ],
+        "title": "ErrorCode"
+      },
+      "Evidence": {
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "title": "End"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "text"
+        ],
+        "title": "Evidence",
+        "description": "Character offsets into the current utterance: utterance[start:end] == text."
+      },
+      "FailedAttempt": {
+        "properties": {
+          "operation_key": {
+            "type": "string",
+            "title": "Operation Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "quote_id": {
+            "type": "string",
+            "title": "Quote Id"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ErrorCode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "operation_key",
+          "label",
+          "quote_id",
+          "error"
+        ],
+        "title": "FailedAttempt"
+      },
+      "GuardCode": {
+        "type": "string",
+        "enum": [
+          "invalid_reference",
+          "party_mismatch",
+          "contradiction",
+          "no_active_quote",
+          "stale_reference",
+          "change_with_approval",
+          "conditional_approval",
+          "low_confidence"
+        ],
+        "title": "GuardCode",
+        "description": "A rule overrode or blocked the model. Every one is counted in evaluation."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HeadOutputs": {
+        "properties": {
+          "intent": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Intent"
+            },
+            "type": "object",
+            "title": "Intent"
+          },
+          "decision": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Decision"
+            },
+            "type": "object",
+            "title": "Decision"
+          },
+          "slot_ops": {
+            "additionalProperties": {
+              "additionalProperties": {
+                "type": "number"
+              },
+              "propertyNames": {
+                "$ref": "#/components/schemas/SlotOp"
+              },
+              "type": "object"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Slot"
+            },
+            "type": "object",
+            "title": "Slot Ops"
+          },
+          "nonstop_modality": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Modality"
+            },
+            "type": "object",
+            "title": "Nonstop Modality"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/CandidateHeads"
+            },
+            "type": "array",
+            "title": "Candidates"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "intent",
+          "decision",
+          "slot_ops",
+          "nonstop_modality",
+          "candidates"
+        ],
+        "title": "HeadOutputs",
+        "description": "What every predictor produces before the one shared decoder turns it into a ChangeSet."
+      },
+      "Intent": {
+        "type": "string",
+        "enum": [
+          "request",
+          "revise",
+          "correct",
+          "confirm",
+          "reject",
+          "question",
+          "withdraw",
+          "handoff",
+          "ambiguous",
+          "other"
+        ],
+        "title": "Intent"
+      },
+      "Intervention": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/GuardCode"
+          },
+          "slot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Slot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "Intervention"
+      },
+      "Itinerary": {
+        "properties": {
+          "route_id": {
+            "type": "string",
+            "title": "Route Id"
+          },
+          "legs": {
+            "items": {
+              "$ref": "#/components/schemas/Leg"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Legs"
+          },
+          "total_extra_minor": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Extra Minor"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "route_id",
+          "legs",
+          "total_extra_minor"
+        ],
+        "title": "Itinerary"
+      },
+      "Leg": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "origin": {
+            "type": "string",
+            "title": "Origin"
+          },
+          "destination": {
+            "type": "string",
+            "title": "Destination"
+          },
+          "departs": {
+            "type": "integer",
+            "exclusiveMaximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Departs"
+          },
+          "arrives": {
+            "type": "integer",
+            "exclusiveMaximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Arrives"
+          },
+          "fare_extra_minor": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Fare Extra Minor"
+          },
+          "seats": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Seats"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LegStatus",
+            "default": "active"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "origin",
+          "destination",
+          "departs",
+          "arrives",
+          "fare_extra_minor",
+          "seats"
+        ],
+        "title": "Leg"
+      },
+      "LegStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "cancelled"
+        ],
+        "title": "LegStatus"
+      },
+      "Modality": {
+        "type": "string",
+        "enum": [
+          "hard",
+          "soft"
+        ],
+        "title": "Modality"
+      },
+      "ModelInfo": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Profile"
+          },
+          "checksum": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checksum"
+          },
+          "parameters": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parameters"
+          },
+          "size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Size Bytes"
+          },
+          "calibrated": {
+            "type": "boolean",
+            "title": "Calibrated",
+            "default": false
+          },
+          "promoted": {
+            "type": "boolean",
+            "title": "Promoted",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "model_id",
+          "kind"
+        ],
+        "title": "ModelInfo"
+      },
+      "OptionView": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "itinerary": {
+            "$ref": "#/components/schemas/Itinerary"
+          },
+          "feasible": {
+            "type": "boolean",
+            "title": "Feasible"
+          },
+          "rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rank"
+          },
+          "rejections": {
+            "items": {
+              "$ref": "#/components/schemas/Rejection"
+            },
+            "type": "array",
+            "title": "Rejections",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "itinerary",
+          "feasible"
+        ],
+        "title": "OptionView",
+        "description": "An option as shown to the passenger. Letters are stable for the whole session, assigned in route id order."
+      },
+      "Prediction": {
+        "properties": {
+          "changeset": {
+            "$ref": "#/components/schemas/ChangeSet"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/Candidate"
+            },
+            "type": "array",
+            "title": "Candidates"
+          },
+          "heads": {
+            "$ref": "#/components/schemas/HeadOutputs"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "calibrated": {
+            "type": "boolean",
+            "title": "Calibrated",
+            "default": false
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "changeset",
+          "candidates",
+          "heads",
+          "confidence"
+        ],
+        "title": "Prediction"
+      },
+      "Quote": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "booking_id": {
+            "type": "string",
+            "title": "Booking Id"
+          },
+          "booking_version": {
+            "type": "integer",
+            "title": "Booking Version"
+          },
+          "party_size": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Party Size"
+          },
+          "leg_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Leg Ids"
+          },
+          "leg_versions": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Leg Versions"
+          },
+          "total_extra_minor": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Extra Minor"
+          },
+          "constraint_revision": {
+            "type": "integer",
+            "title": "Constraint Revision"
+          },
+          "issued_at": {
+            "type": "integer",
+            "exclusiveMaximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Issued At"
+          },
+          "expires_at": {
+            "type": "integer",
+            "title": "Expires At"
+          },
+          "status": {
+            "$ref": "#/components/schemas/QuoteStatus",
+            "default": "active"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "booking_id",
+          "booking_version",
+          "party_size",
+          "leg_ids",
+          "leg_versions",
+          "total_extra_minor",
+          "constraint_revision",
+          "issued_at",
+          "expires_at"
+        ],
+        "title": "Quote"
+      },
+      "QuoteStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "superseded",
+          "consumed"
+        ],
+        "title": "QuoteStatus"
+      },
+      "Readiness": {
+        "properties": {
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "checks": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ready",
+          "checks"
+        ],
+        "title": "Readiness"
+      },
+      "Rejection": {
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/RejectionCode"
+          },
+          "actual": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actual"
+          },
+          "limit": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limit"
+          },
+          "leg_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Leg Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "title": "Rejection",
+        "description": "`actual` and `limit` are in the unit of the rule: minutes, pence, seats or stops."
+      },
+      "RejectionCode": {
+        "type": "string",
+        "enum": [
+          "cancelled",
+          "departed",
+          "transfer_too_short",
+          "transfer_too_long",
+          "too_few_seats",
+          "departs_too_early",
+          "arrives_too_late",
+          "over_budget",
+          "too_many_stops"
+        ],
+        "title": "RejectionCode"
+      },
+      "Replacement": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "booking_id": {
+            "type": "string",
+            "title": "Booking Id"
+          },
+          "leg_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Leg Ids"
+          },
+          "passengers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Passengers"
+          },
+          "total_extra_minor": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Extra Minor"
+          },
+          "quote_id": {
+            "type": "string",
+            "title": "Quote Id"
+          },
+          "operation_key": {
+            "type": "string",
+            "title": "Operation Key"
+          },
+          "created_at": {
+            "type": "integer",
+            "exclusiveMaximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "booking_id",
+          "leg_ids",
+          "passengers",
+          "total_extra_minor",
+          "quote_id",
+          "operation_key",
+          "created_at"
+        ],
+        "title": "Replacement"
+      },
+      "Role": {
+        "type": "string",
+        "enum": [
+          "none",
+          "origin",
+          "destination",
+          "party_size",
+          "earliest_departure",
+          "arrival_deadline",
+          "max_extra_minor",
+          "max_stops",
+          "option_ref"
+        ],
+        "title": "Role",
+        "description": "What a candidate is for. NONE covers irrelevant numbers and values being negated or replaced."
+      },
+      "ScenarioInfo": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "opening_suggestion": {
+            "type": "string",
+            "title": "Opening Suggestion"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "title",
+          "summary",
+          "opening_suggestion"
+        ],
+        "title": "ScenarioInfo"
+      },
+      "SessionCreate": {
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "title": "Scenario"
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 0.0,
+            "title": "Seed",
+            "default": 0
+          },
+          "model": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]{1,96}$",
+            "title": "Model",
+            "default": "default"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "scenario"
+        ],
+        "title": "SessionCreate"
+      },
+      "SessionView": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "scenario": {
+            "type": "string",
+            "title": "Scenario"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelInfo"
+          },
+          "now": {
+            "type": "integer",
+            "exclusiveMaximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Now"
+          },
+          "booking": {
+            "$ref": "#/components/schemas/Booking"
+          },
+          "original_leg": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Leg"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "airports": {
+            "items": {
+              "$ref": "#/components/schemas/Airport"
+            },
+            "type": "array",
+            "title": "Airports"
+          },
+          "state": {
+            "$ref": "#/components/schemas/DialogueState"
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/OptionView"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "quote": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Quote"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "quote_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quote Label"
+          },
+          "turns": {
+            "items": {
+              "$ref": "#/components/schemas/AgentTurn"
+            },
+            "type": "array",
+            "title": "Turns"
+          },
+          "finished": {
+            "type": "boolean",
+            "title": "Finished"
+          },
+          "expires_in_seconds": {
+            "type": "integer",
+            "title": "Expires In Seconds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "session_id",
+          "scenario",
+          "model",
+          "now",
+          "booking",
+          "original_leg",
+          "airports",
+          "state",
+          "options",
+          "quote",
+          "quote_label",
+          "turns",
+          "finished",
+          "expires_in_seconds"
+        ],
+        "title": "SessionView"
+      },
+      "ShockKind": {
+        "type": "string",
+        "enum": [
+          "lost_seats",
+          "cancelled_leg",
+          "expired_quote",
+          "price_change",
+          "tool_timeout",
+          "response_lost"
+        ],
+        "title": "ShockKind"
+      },
+      "ShockRequest": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 8,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Request Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ShockKind"
+          },
+          "checkpoint": {
+            "$ref": "#/components/schemas/Checkpoint",
+            "default": "before_commit"
+          },
+          "leg_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Leg Id"
+          },
+          "seats": {
+            "type": "integer",
+            "maximum": 9.0,
+            "minimum": 1.0,
+            "title": "Seats",
+            "default": 1
+          },
+          "delta_minor": {
+            "type": "integer",
+            "maximum": 50000.0,
+            "minimum": -50000.0,
+            "title": "Delta Minor",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "kind"
+        ],
+        "title": "ShockRequest"
+      },
+      "Slot": {
+        "type": "string",
+        "enum": [
+          "origin",
+          "destination",
+          "party_size",
+          "earliest_departure",
+          "arrival_deadline",
+          "max_extra_minor",
+          "nonstop",
+          "max_stops"
+        ],
+        "title": "Slot"
+      },
+      "SlotChange": {
+        "properties": {
+          "slot": {
+            "$ref": "#/components/schemas/Slot"
+          },
+          "operation": {
+            "$ref": "#/components/schemas/SlotOp"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Comparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Basis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "modality": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Modality"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Evidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "slot",
+          "operation"
+        ],
+        "title": "SlotChange"
+      },
+      "SlotDiff": {
+        "properties": {
+          "slot": {
+            "$ref": "#/components/schemas/Slot"
+          },
+          "before": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SlotValue"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SlotValue"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "slot",
+          "before",
+          "after"
+        ],
+        "title": "SlotDiff"
+      },
+      "SlotOp": {
+        "type": "string",
+        "enum": [
+          "set",
+          "keep",
+          "clear",
+          "ambiguous"
+        ],
+        "title": "SlotOp"
+      },
+      "SlotValue": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "title": "Value"
+          },
+          "comparison": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Comparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "basis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Basis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "modality": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Modality"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "turn_index": {
+            "type": "integer",
+            "title": "Turn Index",
+            "default": -1
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "value"
+        ],
+        "title": "SlotValue"
+      },
+      "ToolEvent": {
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "title": "Seq"
+          },
+          "tool": {
+            "$ref": "#/components/schemas/ToolName"
+          },
+          "result_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Id"
+          },
+          "at": {
+            "type": "integer",
+            "exclusiveMaximum": 1440.0,
+            "minimum": 0.0,
+            "title": "At"
+          },
+          "summary": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Summary",
+            "default": {}
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorCode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "seq",
+          "tool",
+          "result_id",
+          "at"
+        ],
+        "title": "ToolEvent"
+      },
+      "ToolName": {
+        "type": "string",
+        "enum": [
+          "get_booking",
+          "search_services",
+          "issue_quote",
+          "commit_rebooking",
+          "get_operation"
+        ],
+        "title": "ToolName"
+      },
+      "TurnRequest": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 8,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Request Id"
+          },
+          "utterance": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Utterance"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "utterance"
+        ],
+        "title": "TurnRequest"
+      },
+      "Unresolved": {
+        "properties": {
+          "slot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Slot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "$ref": "#/components/schemas/UnresolvedReason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "slot",
+          "reason"
+        ],
+        "title": "Unresolved"
+      },
+      "UnresolvedReason": {
+        "type": "string",
+        "enum": [
+          "missing_candidate",
+          "ambiguous_value",
+          "ambiguous_basis",
+          "contradiction",
+          "party_mismatch"
+        ],
+        "title": "UnresolvedReason"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ActionRecord": {
+        "additionalProperties": false,
+        "description": "Append-only log entry. Seat changes made by shocks and commits are recorded so inventory can be audited.",
+        "properties": {
+          "seq": {
+            "title": "Seq",
+            "type": "integer"
+          },
+          "at": {
+            "exclusiveMaximum": 1440,
+            "minimum": 0,
+            "title": "At",
+            "type": "integer"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "detail": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "default": {},
+            "title": "Detail",
+            "type": "object"
+          },
+          "seat_delta": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "default": {},
+            "title": "Seat Delta",
+            "type": "object"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ErrorCode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "seq",
+          "at",
+          "kind"
+        ],
+        "title": "ActionRecord",
+        "type": "object"
+      },
+      "AirportName": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "AirportName",
+        "type": "object"
+      },
+      "BookingFacts": {
+        "additionalProperties": false,
+        "properties": {
+          "origin": {
+            "title": "Origin",
+            "type": "string"
+          },
+          "destination": {
+            "title": "Destination",
+            "type": "string"
+          },
+          "party_size": {
+            "title": "Party Size",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "party_size"
+        ],
+        "title": "BookingFacts",
+        "type": "object"
+      },
+      "CaseReplay": {
+        "additionalProperties": false,
+        "description": "A closed episode with labels. Served only from completed runs.",
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/CaseResult"
+          },
+          "goal_stages": {
+            "items": {
+              "$ref": "#/components/schemas/Constraints"
+            },
+            "title": "Goal Stages",
+            "type": "array"
+          },
+          "turns": {
+            "items": {
+              "$ref": "#/components/schemas/ReplayTurn"
+            },
+            "title": "Turns",
+            "type": "array"
+          },
+          "initial": {
+            "$ref": "#/components/schemas/WorldSnapshot"
+          },
+          "final": {
+            "$ref": "#/components/schemas/WorldSnapshot"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "scenario_fingerprint": {
+            "title": "Scenario Fingerprint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "run_id",
+          "case_id",
+          "result",
+          "goal_stages",
+          "turns",
+          "initial",
+          "final",
+          "seed",
+          "scenario_fingerprint"
+        ],
+        "title": "CaseReplay",
+        "type": "object"
+      },
+      "CaseResult": {
+        "additionalProperties": false,
+        "description": "One episode of one model in the interactive sandbox.",
+        "properties": {
+          "case_id": {
+            "title": "Case Id",
+            "type": "string"
+          },
+          "group_id": {
+            "title": "Group Id",
+            "type": "string"
+          },
+          "split": {
+            "$ref": "#/components/schemas/Split"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/Tag"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "language_family": {
+            "title": "Language Family",
+            "type": "string"
+          },
+          "model_id": {
+            "title": "Model Id",
+            "type": "string"
+          },
+          "policy": {
+            "title": "Policy",
+            "type": "string"
+          },
+          "expected": {
+            "$ref": "#/components/schemas/ExpectedOutcome"
+          },
+          "final_action": {
+            "$ref": "#/components/schemas/ActionType"
+          },
+          "success": {
+            "title": "Success",
+            "type": "boolean"
+          },
+          "booked": {
+            "title": "Booked",
+            "type": "boolean"
+          },
+          "valid_booking": {
+            "title": "Valid Booking",
+            "type": "boolean"
+          },
+          "failures": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Failures",
+            "type": "array"
+          },
+          "chose_best": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chose Best"
+          },
+          "extra_cost_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extra Cost Minor"
+          },
+          "extra_stops": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Extra Stops"
+          },
+          "false_confirmation": {
+            "title": "False Confirmation",
+            "type": "boolean"
+          },
+          "stale_approval": {
+            "title": "Stale Approval",
+            "type": "boolean"
+          },
+          "shock_hit": {
+            "title": "Shock Hit",
+            "type": "boolean"
+          },
+          "recovered": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Recovered"
+          },
+          "passenger_turns": {
+            "title": "Passenger Turns",
+            "type": "integer"
+          },
+          "tool_calls": {
+            "title": "Tool Calls",
+            "type": "integer"
+          },
+          "clarifications": {
+            "title": "Clarifications",
+            "type": "integer"
+          },
+          "unnecessary_clarifications": {
+            "title": "Unnecessary Clarifications",
+            "type": "integer"
+          },
+          "useful_clarifications": {
+            "title": "Useful Clarifications",
+            "type": "integer"
+          },
+          "interventions": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Interventions",
+            "type": "array"
+          },
+          "first_failure": {
+            "$ref": "#/components/schemas/FailureStage"
+          },
+          "first_wrong_turn": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Wrong Turn"
+          },
+          "predictor_ms": {
+            "items": {
+              "type": "number"
+            },
+            "title": "Predictor Ms",
+            "type": "array"
+          },
+          "end_to_end_ms": {
+            "items": {
+              "type": "number"
+            },
+            "title": "End To End Ms",
+            "type": "array"
+          }
+        },
+        "required": [
+          "case_id",
+          "group_id",
+          "split",
+          "tags",
+          "language_family",
+          "model_id",
+          "policy",
+          "expected",
+          "final_action",
+          "success",
+          "booked",
+          "valid_booking",
+          "failures",
+          "chose_best",
+          "extra_cost_minor",
+          "extra_stops",
+          "false_confirmation",
+          "stale_approval",
+          "shock_hit",
+          "recovered",
+          "passenger_turns",
+          "tool_calls",
+          "clarifications",
+          "unnecessary_clarifications",
+          "useful_clarifications",
+          "interventions",
+          "first_failure",
+          "first_wrong_turn",
+          "predictor_ms",
+          "end_to_end_ms"
+        ],
+        "title": "CaseResult",
+        "type": "object"
+      },
+      "ConfusionMatrix": {
+        "additionalProperties": false,
+        "properties": {
+          "model_id": {
+            "title": "Model Id",
+            "type": "string"
+          },
+          "split": {
+            "$ref": "#/components/schemas/Split"
+          },
+          "head": {
+            "title": "Head",
+            "type": "string"
+          },
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "counts": {
+            "items": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            "title": "Counts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "model_id",
+          "split",
+          "head",
+          "labels",
+          "counts"
+        ],
+        "title": "ConfusionMatrix",
+        "type": "object"
+      },
+      "Constraints": {
+        "additionalProperties": false,
+        "description": "Resolved limits, computed from DialogueState. None means no limit.",
+        "properties": {
+          "origin": {
+            "title": "Origin",
+            "type": "string"
+          },
+          "destination": {
+            "title": "Destination",
+            "type": "string"
+          },
+          "party_size": {
+            "minimum": 1,
+            "title": "Party Size",
+            "type": "integer"
+          },
+          "earliest_departure": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 1440,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Earliest Departure"
+          },
+          "departure_inclusive": {
+            "default": true,
+            "title": "Departure Inclusive",
+            "type": "boolean"
+          },
+          "latest_arrival": {
+            "anyOf": [
+              {
+                "exclusiveMaximum": 1440,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Latest Arrival"
+          },
+          "arrival_inclusive": {
+            "default": true,
+            "title": "Arrival Inclusive",
+            "type": "boolean"
+          },
+          "max_total_extra_minor": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Total Extra Minor"
+          },
+          "max_stops": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Stops"
+          },
+          "prefer_nonstop": {
+            "default": false,
+            "title": "Prefer Nonstop",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "party_size"
+        ],
+        "title": "Constraints",
+        "type": "object"
+      },
+      "CostRow": {
+        "additionalProperties": false,
+        "properties": {
+          "model_id": {
+            "title": "Model Id",
+            "type": "string"
+          },
+          "size_bytes": {
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "parameters": {
+            "title": "Parameters",
+            "type": "integer"
+          },
+          "train_seconds": {
+            "title": "Train Seconds",
+            "type": "number"
+          },
+          "peak_memory_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Memory Bytes"
+          },
+          "cold_start_ms": {
+            "title": "Cold Start Ms",
+            "type": "number"
+          },
+          "p50_ms": {
+            "title": "P50 Ms",
+            "type": "number"
+          },
+          "p95_ms": {
+            "title": "P95 Ms",
+            "type": "number"
+          },
+          "end_to_end_p50_ms": {
+            "title": "End To End P50 Ms",
+            "type": "number"
+          },
+          "end_to_end_p95_ms": {
+            "title": "End To End P95 Ms",
+            "type": "number"
+          },
+          "turns_per_second": {
+            "title": "Turns Per Second",
+            "type": "number"
+          },
+          "device": {
+            "title": "Device",
+            "type": "string"
+          }
+        },
+        "required": [
+          "model_id",
+          "size_bytes",
+          "parameters",
+          "train_seconds",
+          "peak_memory_bytes",
+          "cold_start_ms",
+          "p50_ms",
+          "p95_ms",
+          "end_to_end_p50_ms",
+          "end_to_end_p95_ms",
+          "turns_per_second",
+          "device"
+        ],
+        "title": "CostRow",
+        "type": "object"
+      },
+      "EnvironmentInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "python": {
+            "title": "Python",
+            "type": "string"
+          },
+          "platform": {
+            "title": "Platform",
+            "type": "string"
+          },
+          "torch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Torch"
+          },
+          "sklearn": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Sklearn"
+          },
+          "device": {
+            "title": "Device",
+            "type": "string"
+          },
+          "gpu": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Gpu"
+          },
+          "code_version": {
+            "title": "Code Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "python",
+          "platform",
+          "device",
+          "code_version"
+        ],
+        "title": "EnvironmentInfo",
+        "type": "object"
+      },
+      "ExpectedOutcome": {
+        "enum": [
+          "book",
+          "abstain_impossible",
+          "abstain_withdrawn",
+          "abstain_ambiguous",
+          "handoff"
+        ],
+        "title": "ExpectedOutcome",
+        "type": "string"
+      },
+      "FailureStage": {
+        "description": "The first thing that went wrong in an episode.",
+        "enum": [
+          "none",
+          "candidate",
+          "parsing",
+          "planning",
+          "approval",
+          "tool",
+          "recovery",
+          "interaction"
+        ],
+        "title": "FailureStage",
+        "type": "string"
+      },
+      "HistoryTurn": {
+        "additionalProperties": false,
+        "properties": {
+          "speaker": {
+            "$ref": "#/components/schemas/Speaker"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "speaker",
+          "text"
+        ],
+        "title": "HistoryTurn",
+        "type": "object"
+      },
+      "MetricValue": {
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "model_id": {
+            "title": "Model Id",
+            "type": "string"
+          },
+          "split": {
+            "$ref": "#/components/schemas/Split"
+          },
+          "policy": {
+            "default": "mandatory",
+            "title": "Policy",
+            "type": "string"
+          },
+          "slice": {
+            "default": "all",
+            "title": "Slice",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "numerator": {
+            "title": "Numerator",
+            "type": "number"
+          },
+          "denominator": {
+            "title": "Denominator",
+            "type": "integer"
+          },
+          "groups": {
+            "title": "Groups",
+            "type": "integer"
+          },
+          "ci_low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ci High"
+          },
+          "small_sample": {
+            "default": false,
+            "title": "Small Sample",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "metric",
+          "model_id",
+          "split",
+          "value",
+          "numerator",
+          "denominator",
+          "groups"
+        ],
+        "title": "MetricValue",
+        "type": "object"
+      },
+      "ModelManifest": {
+        "additionalProperties": false,
+        "properties": {
+          "model_id": {
+            "title": "Model Id",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "profile": {
+            "title": "Profile",
+            "type": "string"
+          },
+          "variant": {
+            "default": "main",
+            "title": "Variant",
+            "type": "string"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          },
+          "architecture": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Architecture",
+            "type": "object"
+          },
+          "parameters": {
+            "title": "Parameters",
+            "type": "integer"
+          },
+          "size_bytes": {
+            "title": "Size Bytes",
+            "type": "integer"
+          },
+          "files": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Files",
+            "type": "object"
+          },
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "split_fingerprints": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Split Fingerprints",
+            "type": "object"
+          },
+          "train_examples": {
+            "title": "Train Examples",
+            "type": "integer"
+          },
+          "selection_metric": {
+            "title": "Selection Metric",
+            "type": "string"
+          },
+          "best_validation": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Validation"
+          },
+          "thresholds": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "default": {},
+            "title": "Thresholds",
+            "type": "object"
+          },
+          "label_maps": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Label Maps",
+            "type": "object"
+          },
+          "environment": {
+            "$ref": "#/components/schemas/EnvironmentInfo"
+          },
+          "train_seconds": {
+            "title": "Train Seconds",
+            "type": "number"
+          },
+          "peak_memory_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Peak Memory Bytes"
+          },
+          "truncated_contexts": {
+            "default": 0,
+            "title": "Truncated Contexts",
+            "type": "integer"
+          },
+          "notes": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "model_id",
+          "kind",
+          "profile",
+          "seed",
+          "architecture",
+          "parameters",
+          "size_bytes",
+          "files",
+          "dataset_fingerprint",
+          "split_fingerprints",
+          "train_examples",
+          "selection_metric",
+          "best_validation",
+          "label_maps",
+          "environment",
+          "train_seconds"
+        ],
+        "title": "ModelManifest",
+        "type": "object"
+      },
+      "Operation": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "fingerprint": {
+            "title": "Fingerprint",
+            "type": "string"
+          },
+          "booking_id": {
+            "title": "Booking Id",
+            "type": "string"
+          },
+          "quote_id": {
+            "title": "Quote Id",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/OperationStatus"
+          },
+          "replacement": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Replacement"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ToolError"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "recorded_at": {
+            "exclusiveMaximum": 1440,
+            "minimum": 0,
+            "title": "Recorded At",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "key",
+          "fingerprint",
+          "booking_id",
+          "quote_id",
+          "status",
+          "recorded_at"
+        ],
+        "title": "Operation",
+        "type": "object"
+      },
+      "OperationStatus": {
+        "enum": [
+          "committed",
+          "failed"
+        ],
+        "title": "OperationStatus",
+        "type": "string"
+      },
+      "PairedDifference": {
+        "additionalProperties": false,
+        "properties": {
+          "metric": {
+            "title": "Metric",
+            "type": "string"
+          },
+          "split": {
+            "$ref": "#/components/schemas/Split"
+          },
+          "policy": {
+            "default": "mandatory",
+            "title": "Policy",
+            "type": "string"
+          },
+          "slice": {
+            "default": "all",
+            "title": "Slice",
+            "type": "string"
+          },
+          "model_a": {
+            "title": "Model A",
+            "type": "string"
+          },
+          "model_b": {
+            "title": "Model B",
+            "type": "string"
+          },
+          "difference": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Difference"
+          },
+          "ci_low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ci High"
+          },
+          "cases": {
+            "title": "Cases",
+            "type": "integer"
+          },
+          "groups": {
+            "title": "Groups",
+            "type": "integer"
+          },
+          "only_a": {
+            "title": "Only A",
+            "type": "integer"
+          },
+          "only_b": {
+            "title": "Only B",
+            "type": "integer"
+          },
+          "both_wrong": {
+            "title": "Both Wrong",
+            "type": "integer"
+          },
+          "small_sample": {
+            "default": false,
+            "title": "Small Sample",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "metric",
+          "split",
+          "model_a",
+          "model_b",
+          "difference",
+          "ci_low",
+          "ci_high",
+          "cases",
+          "groups",
+          "only_a",
+          "only_b",
+          "both_wrong"
+        ],
+        "title": "PairedDifference",
+        "type": "object"
+      },
+      "QuoteSummary": {
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "total_extra_minor": {
+            "minimum": 0,
+            "title": "Total Extra Minor",
+            "type": "integer"
+          },
+          "party_size": {
+            "title": "Party Size",
+            "type": "integer"
+          },
+          "departs": {
+            "exclusiveMaximum": 1440,
+            "minimum": 0,
+            "title": "Departs",
+            "type": "integer"
+          },
+          "arrives": {
+            "exclusiveMaximum": 1440,
+            "minimum": 0,
+            "title": "Arrives",
+            "type": "integer"
+          },
+          "stops": {
+            "title": "Stops",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "label",
+          "total_extra_minor",
+          "party_size",
+          "departs",
+          "arrives",
+          "stops"
+        ],
+        "title": "QuoteSummary",
+        "type": "object"
+      },
+      "Reliability": {
+        "additionalProperties": false,
+        "properties": {
+          "model_id": {
+            "title": "Model Id",
+            "type": "string"
+          },
+          "split": {
+            "$ref": "#/components/schemas/Split"
+          },
+          "calibrated": {
+            "title": "Calibrated",
+            "type": "boolean"
+          },
+          "ece": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ece"
+          },
+          "brier": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brier"
+          },
+          "bins": {
+            "items": {
+              "$ref": "#/components/schemas/ReliabilityBin"
+            },
+            "title": "Bins",
+            "type": "array"
+          },
+          "risk_coverage": {
+            "items": {
+              "maxItems": 3,
+              "minItems": 3,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            "title": "Risk Coverage",
+            "type": "array"
+          }
+        },
+        "required": [
+          "model_id",
+          "split",
+          "calibrated",
+          "ece",
+          "brier",
+          "bins",
+          "risk_coverage"
+        ],
+        "title": "Reliability",
+        "type": "object"
+      },
+      "ReliabilityBin": {
+        "additionalProperties": false,
+        "properties": {
+          "low": {
+            "title": "Low",
+            "type": "number"
+          },
+          "high": {
+            "title": "High",
+            "type": "number"
+          },
+          "count": {
+            "title": "Count",
+            "type": "integer"
+          },
+          "mean_confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mean Confidence"
+          },
+          "accuracy": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accuracy"
+          }
+        },
+        "required": [
+          "low",
+          "high",
+          "count",
+          "mean_confidence",
+          "accuracy"
+        ],
+        "title": "ReliabilityBin",
+        "type": "object"
+      },
+      "ReplayTurn": {
+        "additionalProperties": false,
+        "properties": {
+          "turn": {
+            "$ref": "#/components/schemas/AgentTurn"
+          },
+          "gold": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChangeSet"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "gold_input": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TurnInput"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "correct": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Correct"
+          }
+        },
+        "required": [
+          "turn"
+        ],
+        "title": "ReplayTurn",
+        "type": "object"
+      },
+      "RunManifest": {
+        "additionalProperties": false,
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "profile": {
+            "title": "Profile",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "config": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Config",
+            "type": "object"
+          },
+          "dataset_fingerprint": {
+            "title": "Dataset Fingerprint",
+            "type": "string"
+          },
+          "split_fingerprints": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Split Fingerprints",
+            "type": "object"
+          },
+          "splits": {
+            "items": {
+              "$ref": "#/components/schemas/Split"
+            },
+            "title": "Splits",
+            "type": "array"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/components/schemas/ModelManifest"
+            },
+            "title": "Models",
+            "type": "array"
+          },
+          "policies": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Policies",
+            "type": "array"
+          },
+          "protocol_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Protocol Sha256"
+          },
+          "bootstrap_samples": {
+            "title": "Bootstrap Samples",
+            "type": "integer"
+          },
+          "environment": {
+            "$ref": "#/components/schemas/EnvironmentInfo"
+          },
+          "created_at": {
+            "title": "Created At",
+            "type": "string"
+          },
+          "elapsed_seconds": {
+            "title": "Elapsed Seconds",
+            "type": "number"
+          },
+          "notes": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Notes",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "title",
+          "profile",
+          "kind",
+          "config",
+          "dataset_fingerprint",
+          "split_fingerprints",
+          "splits",
+          "models",
+          "policies",
+          "protocol_sha256",
+          "bootstrap_samples",
+          "environment",
+          "created_at",
+          "elapsed_seconds"
+        ],
+        "title": "RunManifest",
+        "type": "object"
+      },
+      "RunMetrics": {
+        "additionalProperties": false,
+        "properties": {
+          "run_id": {
+            "title": "Run Id",
+            "type": "string"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/MetricValue"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "differences": {
+            "items": {
+              "$ref": "#/components/schemas/PairedDifference"
+            },
+            "title": "Differences",
+            "type": "array"
+          },
+          "reliability": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Reliability"
+            },
+            "title": "Reliability",
+            "type": "array"
+          },
+          "confusion": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ConfusionMatrix"
+            },
+            "title": "Confusion",
+            "type": "array"
+          },
+          "costs": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/CostRow"
+            },
+            "title": "Costs",
+            "type": "array"
+          }
+        },
+        "required": [
+          "run_id",
+          "metrics",
+          "differences"
+        ],
+        "title": "RunMetrics",
+        "type": "object"
+      },
+      "Speaker": {
+        "enum": [
+          "passenger",
+          "agent"
+        ],
+        "title": "Speaker",
+        "type": "string"
+      },
+      "Split": {
+        "enum": [
+          "train",
+          "validation",
+          "calibration",
+          "test_id",
+          "test_challenge",
+          "test_authored",
+          "development"
+        ],
+        "title": "Split",
+        "type": "string"
+      },
+      "Tag": {
+        "description": "Slices for reporting. A dialogue may have several.",
+        "enum": [
+          "revision",
+          "correction",
+          "negation",
+          "strict_deadline",
+          "price_change",
+          "seat_loss",
+          "cancelled_connection",
+          "expired_quote",
+          "tool_timeout",
+          "response_lost",
+          "ambiguous_reply",
+          "conditional_consent",
+          "indirect_confirmation",
+          "per_person_budget",
+          "irrelevant_number",
+          "typo",
+          "impossible",
+          "withdrawn",
+          "counterfactual",
+          "handoff"
+        ],
+        "title": "Tag",
+        "type": "string"
+      },
+      "ToolError": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "$ref": "#/components/schemas/ErrorCode"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "leg_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Leg Id"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ToolError",
+        "type": "object"
+      },
+      "TurnInput": {
+        "additionalProperties": false,
+        "description": "Everything a predictor may see. Only observable facts: no goal, tag, split, shock or label.",
+        "properties": {
+          "utterance": {
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Utterance",
+            "type": "string"
+          },
+          "history": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/HistoryTurn"
+            },
+            "title": "History",
+            "type": "array"
+          },
+          "last_question": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Slot"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "booking": {
+            "$ref": "#/components/schemas/BookingFacts"
+          },
+          "active_quote": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuoteSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "state": {
+            "$ref": "#/components/schemas/DialogueState",
+            "default": {
+              "slots": {},
+              "revision": 0,
+              "unresolved": [],
+              "withdrawn": false
+            }
+          },
+          "airports": {
+            "items": {
+              "$ref": "#/components/schemas/AirportName"
+            },
+            "title": "Airports",
+            "type": "array"
+          }
+        },
+        "required": [
+          "utterance",
+          "booking",
+          "airports"
+        ],
+        "title": "TurnInput",
+        "type": "object"
+      },
+      "WorldSnapshot": {
+        "additionalProperties": false,
+        "description": "Full privileged state for the independent evaluator and parity tests. Collections are sorted by id/seq.",
+        "properties": {
+          "now": {
+            "exclusiveMaximum": 1440,
+            "minimum": 0,
+            "title": "Now",
+            "type": "integer"
+          },
+          "world_version": {
+            "title": "World Version",
+            "type": "integer"
+          },
+          "airports": {
+            "items": {
+              "$ref": "#/components/schemas/Airport"
+            },
+            "title": "Airports",
+            "type": "array"
+          },
+          "legs": {
+            "items": {
+              "$ref": "#/components/schemas/Leg"
+            },
+            "title": "Legs",
+            "type": "array"
+          },
+          "bookings": {
+            "items": {
+              "$ref": "#/components/schemas/Booking"
+            },
+            "title": "Bookings",
+            "type": "array"
+          },
+          "quotes": {
+            "items": {
+              "$ref": "#/components/schemas/Quote"
+            },
+            "title": "Quotes",
+            "type": "array"
+          },
+          "replacements": {
+            "items": {
+              "$ref": "#/components/schemas/Replacement"
+            },
+            "title": "Replacements",
+            "type": "array"
+          },
+          "operations": {
+            "items": {
+              "$ref": "#/components/schemas/Operation"
+            },
+            "title": "Operations",
+            "type": "array"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ActionRecord"
+            },
+            "title": "Actions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "now",
+          "world_version",
+          "airports",
+          "legs",
+          "bookings",
+          "quotes",
+          "replacements",
+          "operations",
+          "actions"
+        ],
+        "title": "WorldSnapshot",
+        "type": "object"
+      }
+    }
+  }
+}

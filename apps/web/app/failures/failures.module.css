@@ -1,0 +1,67 @@
+.page {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  align-items: end;
+  gap: 10px;
+}
+.filters select,
+.filters input {
+  width: 100%;
+}
+.page > * {
+  min-width: 0;
+}
+.page :global(.scroll) {
+  width: 100%;
+  min-width: 0;
+}
+.detail {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  min-width: 0;
+}
+.detail > * {
+  min-width: 0;
+}
+.turn {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  scroll-margin-top: 12px;
+}
+.turn blockquote {
+  margin: 4px 0 8px;
+  padding-left: 12px;
+  border-left: 2px solid var(--axis);
+}
+.turn.wrong {
+  border-left: 4px solid var(--bad);
+  padding-left: 10px;
+}
+.world {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.verdict {
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.replayLink {
+  overflow-wrap: anywhere;
+}
+.page :global(.scroll) table {
+  min-width: 760px;
+}

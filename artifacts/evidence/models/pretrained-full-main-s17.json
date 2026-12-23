@@ -1,0 +1,92 @@
+{
+  "architecture": {
+    "encoder": "sentence-transformers/all-MiniLM-L6-v2",
+    "hidden_size": 384,
+    "max_tokens": 256,
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "trainable_parameters": 3620338,
+    "unfreeze_layers": 2
+  },
+  "best_validation": 0.8019683865195347,
+  "dataset_fingerprint": "ac003de18906360951b5bcd437234758e96d7536b654be3e552f2377be7875fa",
+  "environment": {
+    "code_version": "599d5e5007f4329455ae1e94511c9ac08683d6acf8dd5faf31c189604ec034d0",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "sklearn": null,
+    "torch": "2.14.1+cu126"
+  },
+  "files": {
+    "config.json": "3ae80d09ccdd5b30bda7ea40a9f8de47c883de63e49c16e73ca5e1c69ccb199c",
+    "input_settings.json": "c5b6fb3c38306c93c0214df6a1adef89e2b81fda75c2063a8253bd9912e9117a",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "tokenizer_config.json": "663cc2fb9c4f75d435f2f65bf28a96804e92e1f473f8a33c9532075af33825f3",
+    "weights.safetensors": "11e25324684b11f885efe3e655c3da0ab1e9cb828f97d5f0e462aaabc68b538b"
+  },
+  "kind": "pretrained",
+  "label_maps": {
+    "decision": [
+      "none",
+      "approve",
+      "reject",
+      "conditional",
+      "ambiguous"
+    ],
+    "intent": [
+      "request",
+      "revise",
+      "correct",
+      "confirm",
+      "reject",
+      "question",
+      "withdraw",
+      "handoff",
+      "ambiguous",
+      "other"
+    ],
+    "operation": [
+      "set",
+      "keep",
+      "clear",
+      "ambiguous"
+    ],
+    "role": [
+      "none",
+      "origin",
+      "destination",
+      "party_size",
+      "earliest_departure",
+      "arrival_deadline",
+      "max_extra_minor",
+      "max_stops",
+      "option_ref"
+    ]
+  },
+  "model_id": "pretrained-full-main-s17",
+  "notes": [
+    "fine_tuned=true",
+    "stage1_best_validation=0.5168505815687444",
+    "stage2_best_validation=0.8019683865195347",
+    "repository=sentence-transformers/all-MiniLM-L6-v2",
+    "revision=1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "licence=Apache-2.0",
+    "base_sha256=53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+  ],
+  "parameters": 22784626,
+  "peak_memory_bytes": 535887872,
+  "profile": "full",
+  "seed": 17,
+  "selection_metric": "whole_change_set_exact_match",
+  "size_bytes": 91865226,
+  "split_fingerprints": {
+    "train": "0dacc1e5a1cca0d6e847a9597b5bf48fb5c1f82f13c3f6c88a04be264ce8c463",
+    "validation": "8ab4d8c740d0afed8563bb2f7d84006fe9501ff25d8b42738b247c0b71a6abf9"
+  },
+  "thresholds": {},
+  "train_examples": 26235,
+  "train_seconds": 6437.370631099999,
+  "truncated_contexts": 11308,
+  "variant": "main"
+}

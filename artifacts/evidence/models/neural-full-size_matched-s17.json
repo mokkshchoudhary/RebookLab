@@ -1,0 +1,96 @@
+{
+  "architecture": {
+    "basis_count": 3,
+    "char_channels": 32,
+    "char_dim": 24,
+    "char_vocab_size": 49,
+    "comparison_count": 2,
+    "decision_count": 5,
+    "dropout": 0.2,
+    "hidden": 192,
+    "intent_count": 10,
+    "max_chars": 16,
+    "modality_count": 2,
+    "op_count": 4,
+    "role_count": 9,
+    "slot_count": 8,
+    "vocab_size": 4493,
+    "word_dim": 128
+  },
+  "best_validation": 0.9385624813599761,
+  "dataset_fingerprint": "da25efcacc3d86649b5edaec9412b41a7d99b9b6b85c69dd588914786e0abd5e",
+  "environment": {
+    "code_version": "ff419644221688f050b3c0069ccc37451f2c05f25be112b75408bf3932a19874",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "sklearn": null,
+    "torch": "2.14.1+cu126"
+  },
+  "files": {
+    "architecture.json": "63065961f5acb2faedb1fe1d4381c2ad870795e43cce7b4c84056f6e17b21a29",
+    "vocabulary.json": "e5764d963993a2384c4fd098cc6a70b5f623b24d1e1d74b4b2939e0d73b4d4fc",
+    "weights.safetensors": "a80405217251ab154ce0ea6a98fa5feec602fb244e37616479ba3b6f0ebf7b39"
+  },
+  "kind": "neural",
+  "label_maps": {
+    "decision": [
+      "none",
+      "approve",
+      "reject",
+      "conditional",
+      "ambiguous"
+    ],
+    "intent": [
+      "request",
+      "revise",
+      "correct",
+      "confirm",
+      "reject",
+      "question",
+      "withdraw",
+      "handoff",
+      "ambiguous",
+      "other"
+    ],
+    "operation": [
+      "set",
+      "keep",
+      "clear",
+      "ambiguous"
+    ],
+    "role": [
+      "none",
+      "origin",
+      "destination",
+      "party_size",
+      "earliest_departure",
+      "arrival_deadline",
+      "max_extra_minor",
+      "max_stops",
+      "option_ref"
+    ]
+  },
+  "model_id": "neural-full-size_matched-s17",
+  "notes": [
+    "best_epoch=13",
+    "portable PyTorch model",
+    "CUDA deterministic algorithms used warn_only; some CUDA operations may be nondeterministic"
+  ],
+  "parameters": 1047077,
+  "peak_memory_bytes": 326618624,
+  "profile": "full",
+  "seed": 17,
+  "selection_metric": "whole_change_set_exact_match",
+  "size_bytes": 4262770,
+  "split_fingerprints": {
+    "train": "ca87393ff07398846b59416442eb55bee200ac8f2269444db8c6af07662d2614",
+    "validation": "8ab4d8c740d0afed8563bb2f7d84006fe9501ff25d8b42738b247c0b71a6abf9"
+  },
+  "thresholds": {},
+  "train_examples": 22052,
+  "train_seconds": 1093.6579311999958,
+  "truncated_contexts": 6442,
+  "variant": "size_matched"
+}

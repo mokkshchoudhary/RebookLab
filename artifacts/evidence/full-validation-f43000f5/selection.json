@@ -1,0 +1,268 @@
+{
+  "model_id": "neural-full-main-s29",
+  "eligible": true,
+  "reason": "4 candidates within one point of 98.0%; fewest questions, then smallest bundle",
+  "tied": [
+    "neural-full-main-s17",
+    "neural-full-main-s29",
+    "neural-full-main-s43",
+    "rules"
+  ],
+  "candidates": [
+    {
+      "model_id": "rules",
+      "kind": "rules",
+      "valid_booking_rate": 0.9744744744744744,
+      "false_confirmation_rate": 0.007,
+      "clarifications": 0.386,
+      "p95_ms": 5.299000011291355,
+      "size_bytes": 0,
+      "excluded": null
+    },
+    {
+      "model_id": "linear-full-main-s17",
+      "kind": "linear",
+      "valid_booking_rate": 0.960960960960961,
+      "false_confirmation_rate": 0.003,
+      "clarifications": 0.389,
+      "p95_ms": 15.415300003951415,
+      "size_bytes": 12788775,
+      "excluded": null
+    },
+    {
+      "model_id": "neural-full-main-s17",
+      "kind": "neural",
+      "valid_booking_rate": 0.9744744744744744,
+      "false_confirmation_rate": 0.006,
+      "clarifications": 0.34,
+      "p95_ms": 48.02289998042397,
+      "size_bytes": 4445221,
+      "excluded": null
+    },
+    {
+      "model_id": "neural-full-main-s29",
+      "kind": "neural",
+      "valid_booking_rate": 0.9804804804804805,
+      "false_confirmation_rate": 0.003,
+      "clarifications": 0.335,
+      "p95_ms": 39.57209998043254,
+      "size_bytes": 4445221,
+      "excluded": null
+    },
+    {
+      "model_id": "neural-full-main-s43",
+      "kind": "neural",
+      "valid_booking_rate": 0.975975975975976,
+      "false_confirmation_rate": 0.003,
+      "clarifications": 0.355,
+      "p95_ms": 49.25729997921735,
+      "size_bytes": 4445221,
+      "excluded": null
+    },
+    {
+      "model_id": "pretrained-full-main-s17",
+      "kind": "pretrained",
+      "valid_booking_rate": 0.8033033033033034,
+      "false_confirmation_rate": 0.009,
+      "clarifications": 0.957,
+      "p95_ms": 92.02109999023378,
+      "size_bytes": 91865226,
+      "excluded": null
+    }
+  ],
+  "thresholds": {
+    "linear-full-main-s17": 0.3,
+    "neural-full-main-s17": 0.3,
+    "neural-full-main-s29": 0.3,
+    "neural-full-main-s43": 0.3,
+    "pretrained-full-main-s17": 0.3
+  },
+  "threshold_tables": {
+    "linear-full-main-s17": [
+      {
+        "threshold": 0.3,
+        "valid_booking_rate": 0.9689922480620154,
+        "clarifications": 0.395
+      },
+      {
+        "threshold": 0.4,
+        "valid_booking_rate": 0.9689922480620154,
+        "clarifications": 0.395
+      },
+      {
+        "threshold": 0.5,
+        "valid_booking_rate": 0.9689922480620154,
+        "clarifications": 0.3975
+      },
+      {
+        "threshold": 0.6,
+        "valid_booking_rate": 0.9612403100775194,
+        "clarifications": 0.4125
+      },
+      {
+        "threshold": 0.7,
+        "valid_booking_rate": 0.9612403100775194,
+        "clarifications": 0.45
+      },
+      {
+        "threshold": 0.8,
+        "valid_booking_rate": 0.9534883720930233,
+        "clarifications": 0.525
+      },
+      {
+        "threshold": 0.9,
+        "valid_booking_rate": 0.937984496124031,
+        "clarifications": 0.6925
+      }
+    ],
+    "neural-full-main-s17": [
+      {
+        "threshold": 0.3,
+        "valid_booking_rate": 0.9767441860465116,
+        "clarifications": 0.3625
+      },
+      {
+        "threshold": 0.4,
+        "valid_booking_rate": 0.9767441860465116,
+        "clarifications": 0.365
+      },
+      {
+        "threshold": 0.5,
+        "valid_booking_rate": 0.9767441860465116,
+        "clarifications": 0.3775
+      },
+      {
+        "threshold": 0.6,
+        "valid_booking_rate": 0.9767441860465116,
+        "clarifications": 0.3975
+      },
+      {
+        "threshold": 0.7,
+        "valid_booking_rate": 0.9767441860465116,
+        "clarifications": 0.4625
+      },
+      {
+        "threshold": 0.8,
+        "valid_booking_rate": 0.9689922480620154,
+        "clarifications": 0.545
+      },
+      {
+        "threshold": 0.9,
+        "valid_booking_rate": 0.9651162790697675,
+        "clarifications": 0.7125
+      }
+    ],
+    "neural-full-main-s29": [
+      {
+        "threshold": 0.3,
+        "valid_booking_rate": 0.9806201550387597,
+        "clarifications": 0.345
+      },
+      {
+        "threshold": 0.4,
+        "valid_booking_rate": 0.9767441860465116,
+        "clarifications": 0.3525
+      },
+      {
+        "threshold": 0.5,
+        "valid_booking_rate": 0.9767441860465116,
+        "clarifications": 0.3625
+      },
+      {
+        "threshold": 0.6,
+        "valid_booking_rate": 0.9728682170542635,
+        "clarifications": 0.4
+      },
+      {
+        "threshold": 0.7,
+        "valid_booking_rate": 0.9728682170542635,
+        "clarifications": 0.4275
+      },
+      {
+        "threshold": 0.8,
+        "valid_booking_rate": 0.9689922480620154,
+        "clarifications": 0.5075
+      },
+      {
+        "threshold": 0.9,
+        "valid_booking_rate": 0.9534883720930233,
+        "clarifications": 0.72
+      }
+    ],
+    "neural-full-main-s43": [
+      {
+        "threshold": 0.3,
+        "valid_booking_rate": 0.9728682170542635,
+        "clarifications": 0.3625
+      },
+      {
+        "threshold": 0.4,
+        "valid_booking_rate": 0.9728682170542635,
+        "clarifications": 0.3625
+      },
+      {
+        "threshold": 0.5,
+        "valid_booking_rate": 0.9728682170542635,
+        "clarifications": 0.3625
+      },
+      {
+        "threshold": 0.6,
+        "valid_booking_rate": 0.9728682170542635,
+        "clarifications": 0.3625
+      },
+      {
+        "threshold": 0.7,
+        "valid_booking_rate": 0.9728682170542635,
+        "clarifications": 0.3625
+      },
+      {
+        "threshold": 0.8,
+        "valid_booking_rate": 0.9728682170542635,
+        "clarifications": 0.3975
+      },
+      {
+        "threshold": 0.9,
+        "valid_booking_rate": 0.9534883720930233,
+        "clarifications": 0.67
+      }
+    ],
+    "pretrained-full-main-s17": [
+      {
+        "threshold": 0.3,
+        "valid_booking_rate": 0.8255813953488372,
+        "clarifications": 0.95
+      },
+      {
+        "threshold": 0.4,
+        "valid_booking_rate": 0.8217054263565892,
+        "clarifications": 1.04
+      },
+      {
+        "threshold": 0.5,
+        "valid_booking_rate": 0.810077519379845,
+        "clarifications": 1.15
+      },
+      {
+        "threshold": 0.6,
+        "valid_booking_rate": 0.7945736434108527,
+        "clarifications": 1.345
+      },
+      {
+        "threshold": 0.7,
+        "valid_booking_rate": 0.7674418604651163,
+        "clarifications": 1.55
+      },
+      {
+        "threshold": 0.8,
+        "valid_booking_rate": 0.7170542635658915,
+        "clarifications": 1.8225
+      },
+      {
+        "threshold": 0.9,
+        "valid_booking_rate": 0.5271317829457365,
+        "clarifications": 2.2475
+      }
+    ]
+  },
+  "data": "validation only"
+}

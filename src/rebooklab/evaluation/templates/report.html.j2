@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ run.title }} | RebookLab</title>
+<style>
+:root { color-scheme: light dark; --page: #f9f9f9; --surface: #fff; --ink: #191919; --soft: #666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --s1: #257de0; --s2: #f47230; --flag: #8a5a00; }
+@media (prefers-color-scheme: dark) { :root { --page: #0b0b0b; --surface: #191919; --ink: #efefef; --soft: #9c9c9c; --grid: #303030;
+  --axis: #474747; --s1: #338ced; --s2: #e76624; --flag: #fbb315; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.25rem; margin: 40px 0 8px; }
+h3 { font-size: 1rem; margin: 24px 0 8px; }
+p { max-width: 72ch; }
+.soft, .missing { color: var(--soft); }
+.banner { border: 2px solid var(--flag); padding: 12px 16px; font-weight: 600; }
+.panel { background: var(--surface); border: 1px solid var(--grid); padding: 16px; margin: 12px 0; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.n, th.n { text-align: right; }
+th { font-weight: 600; }
+caption { text-align: left; color: var(--soft); padding-bottom: 4px; }
+svg { width: 100%; height: auto; display: block; font-size: 12px; }
+svg text { fill: var(--ink); } svg .tick { fill: var(--soft); }
+.grid { stroke: var(--grid); } .base { stroke: var(--axis); stroke-width: 1.5; }
+.ideal { stroke: var(--soft); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.range { stroke: var(--s1); stroke-width: 2; } .dot { fill: var(--s1); stroke: var(--surface); stroke-width: 2; }
+.hit { fill: transparent; }
+.line { fill: none; stroke-width: 2; stroke-linejoin: round; } .line.s1 { stroke: var(--s1); } .line.s2 { stroke: var(--s2); }
+.mark { stroke: var(--surface); stroke-width: 2; } .mark.s1 { fill: var(--s1); } .mark.s2 { fill: var(--s2); }
+.many { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.many figure { margin: 0; } figcaption { font-size: .85rem; overflow-wrap: anywhere; }
+.key { display: inline-block; width: 16px; height: 3px; vertical-align: middle; margin: 0 6px 0 12px; }
+.key.s1 { background: var(--s1); } .key.s2 { background: var(--s2); }
+details { border-bottom: 1px solid var(--grid); padding: 8px 0; } summary { cursor: pointer; }
+ol.talk { padding-left: 20px; } ol.talk li { margin: 12px 0; } .wrong { border-left: 3px solid var(--flag); padding-left: 10px; }
+code { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<h1>{{ run.title }}</h1>
+<p class="soft">Run <code>{{ run.run_id }}</code>, {{ run.profile }} profile, {{ "locked test evaluation" if run.kind == "locked" else run.kind + " data" }}, {{ run.created_at }}. Fictional flights, local simulation.</p>
+{% if run.profile == "smoke" %}<p class="banner" role="note">Smoke profile: checks that the pipeline works, not evidence of quality.</p>{% endif %}
+{% for note in run.notes %}<p class="banner" role="note">{{ note }}</p>{% endfor %}
+
+<h2>What was measured</h2>
+<p>The main number is the valid booking rate: of the cases that can be solved and whose passenger would agree, the share that ended with one booking that meets the final goal, was agreed to, used the right seats and exists once. An independent checker reads this from the world, not from the agent's messages. Giving up, asking for a human or running out of turns counts as a failure here.</p>
+<p>The conversations are generated or written by a coding agent. Nothing here was said by a real passenger, and nothing here describes a real airline.</p>
+
+{% for section in sections %}
+<h2 id="{{ section.split.value }}">{{ section.name }}</h2>
+{% if not section.cases %}
+<p class="soft">No whole conversations in this run. If turns were scored, they are in the tables below.</p>
+{% else %}
+<p class="soft">{{ section.cases }} conversations from {{ section.groups }} independent scenario groups.</p>
+{% for policy, rows in section.primary if rows %}
+<div class="panel">
+<h3>Valid booking rate in percent, {{ policy }} policy</h3>
+{{ interval_chart(rows, "Valid booking rate, " ~ policy ~ " policy") }}
+<details><summary>Table</summary><div class="scroll"><table>
+<tr><th>Model</th><th class="n">Rate</th><th class="n">95% interval</th><th class="n">Bookings</th><th class="n">Groups</th></tr>
+{% for m in rows %}<tr><td>{{ m.model_id }}</td><td class="n">{{ percent(m.value) }}</td><td class="n">{{ interval(m) }}</td><td class="n">{{ m.numerator|int }} of {{ m.denominator }}</td><td class="n">{{ m.groups }}{{ ", too few" if m.small_sample }}</td></tr>
+{% endfor %}</table></div></details>
+</div>
+{% endfor %}
+{% if section.differences %}
+<div class="panel">
+<h3>Difference in valid booking rate on the same cases, in percentage points</h3>
+{{ interval_chart(section.differences, "Paired differences") }}
+<p class="soft">"Ahead" counts cases. A model with several seeds scores the share of its seeds that got a case right, so one wrong seed is enough to be behind there.</p>
+<div class="scroll"><table>
+<tr><th>Comparison</th><th>Policy</th><th class="n">Difference</th><th class="n">95% interval</th><th class="n">First ahead</th><th class="n">Second ahead</th><th class="n">Both failed</th><th class="n">Rows, groups</th></tr>
+{% for d in section.differences + section.other_differences %}<tr><td>{{ d.model_a }} - {{ d.model_b }}{% if d.metric != "valid_booking_rate" %}<br><span class="soft">{{ d.metric|replace("_", " ") }}</span>{% endif %}</td><td>{{ d.policy }}</td><td class="n">{{ points(d) }}</td><td class="n">{{ interval(d) }}</td><td class="n">{{ d.only_a }}</td><td class="n">{{ d.only_b }}</td><td class="n">{{ d.both_wrong }}</td><td class="n">{{ d.cases }}, {{ d.groups }}</td></tr>
+{% endfor %}</table></div>
+</div>
+{% endif %}
+{% if section.slices %}
+<details><summary>Valid booking rate by kind of case</summary><div class="scroll"><table>
+<tr><th>Kind</th><th class="n">Cases</th>{% for model in models %}<th class="n">{{ model }}</th>{% endfor %}</tr>
+{% for name, cases, groups, cells in section.slices %}<tr><td>{{ name|replace("_", " ") }}{% if groups < 20 %} <span class="soft">(only {{ groups }} groups, no conclusion)</span>{% endif %}</td><td class="n">{{ cases }}</td>{% for cell in cells %}<td class="n">{{ cell }}</td>{% endfor %}</tr>
+{% endfor %}</table></div></details>
+{% endif %}
+<details><summary>Cases won by one model only, and cases every model missed</summary>
+{% for model, ids in section.only|dictsort %}<p><strong>Only {{ model }}</strong> ({{ ids|length }}): <code>{{ ids[:25]|join(", ") }}</code>{{ " and more" if ids|length > 25 }}</p>
+{% else %}<p>No case was won by one model only.</p>{% endfor %}
+<p><strong>Missed by all</strong> ({{ section.missed|length }}): <code>{{ section.missed[:40]|join(", ") or "none" }}</code>{{ " and more" if section.missed|length > 40 }}</p>
+</details>
+{% endif %}
+{% else %}
+<p class="missing">Not run.</p>
+{% endfor %}
+
+{% for table in tables %}
+<h2>{{ table.title }}</h2>
+{% for part in table.parts %}
+<div class="scroll"><table>
+<caption>{{ part.caption }}</caption>
+<tr><th>Model</th>{% for heading in table.headings %}<th class="n">{{ heading }}</th>{% endfor %}</tr>
+{% for model, cells in part.rows %}<tr><td>{{ model }}</td>{% for cell in cells %}<td class="n">{{ cell }}</td>{% endfor %}</tr>
+{% endfor %}</table></div>
+{% else %}<p class="missing">Not run.</p>{% endfor %}
+{% endfor %}
+<p class="soft">A count of zero is what happened in this run. It is not a promise that it cannot happen.</p>
+
+<h2>What does it cost?</h2>
+{% if costs %}
+<div class="scroll"><table>
+<tr><th>Model</th><th class="n">Size</th><th class="n">Parameters</th><th class="n">Training</th><th class="n">Peak memory in training</th><th class="n">Cold start</th><th class="n">One turn, p50 and p95</th><th class="n">Whole answer, p50 and p95</th><th class="n">Turns per second</th><th>Device</th></tr>
+{% for c in costs %}<tr><td>{{ c.model_id }}</td><td class="n">{{ "%.1f"|format(c.size_bytes / 1048576) }} MB</td><td class="n">{{ "{:,}".format(c.parameters) }}</td><td class="n">{{ "%.0f"|format(c.train_seconds) }} s</td><td class="n">{{ "%.0f MB"|format(c.peak_memory_bytes / 1048576) if c.peak_memory_bytes else "not measured" }}</td><td class="n">{{ "%.1f"|format(c.cold_start_ms / 1000) }} s</td><td class="n">{{ "%.1f"|format(c.p50_ms) }} and {{ "%.1f"|format(c.p95_ms) }} ms</td><td class="n">{{ "%.1f"|format(c.end_to_end_p50_ms) }} and {{ "%.1f"|format(c.end_to_end_p95_ms) }} ms</td><td class="n">{{ "%.0f"|format(c.turns_per_second) }}</td><td>{{ c.device }}</td></tr>
+{% endfor %}</table></div>
+{% else %}<p class="missing">Not run.</p>{% endif %}
+
+<h2>Can its confidence be trusted?</h2>
+<p>Left: how often a turn was completely right at each level of confidence; on the dashed line the two agree. Right: the share of wrong turns if only the most confident ones are accepted.</p>
+<p><span class="key s1"></span>calibrated <span class="key s2"></span>raw</p>
+{% for title, rows in reliability %}
+<details{{ " open" if loop.index <= 3 }}><summary>{{ title }}</summary>
+<div class="many"><figure>{{ reliability_chart(rows) }}</figure><figure>{{ risk_chart(rows) }}</figure>
+<figure><table><tr><th></th><th class="n">Calibration error</th><th class="n">Brier</th></tr>
+{% for r in rows %}<tr><td>{{ "calibrated" if r.calibrated else "raw" }}</td><td class="n">{{ "%.3f"|format(r.ece) }}</td><td class="n">{{ "%.3f"|format(r.brier) }}</td></tr>{% endfor %}</table></figure></div></details>
+{% else %}<p class="missing">Not run.</p>{% endfor %}
+
+<h2>Training</h2>
+{% if curves %}<p>Share of validation turns that were completely right after each epoch.</p>
+<div class="many">{% for model, epochs in curves %}<figure>{{ curve_chart(model, epochs) }}<figcaption>{{ model }}</figcaption></figure>{% endfor %}</div>
+{% else %}<p class="missing">No training curves were stored with this run.</p>{% endif %}
+
+<h2>Where does it go wrong first?</h2>
+{% if failures %}<div class="scroll"><table>
+<caption>Failed conversations by the first stage that went wrong, mandatory policy</caption>
+<tr><th>Split</th><th>Model</th>{% for stage in stages %}<th class="n">{{ stage }}</th>{% endfor %}</tr>
+{% for split, model, counts in failures %}<tr><td>{{ split }}</td><td>{{ model }}</td>{% for stage in stages %}<td class="n">{{ counts.get(stage, 0) }}</td>{% endfor %}</tr>
+{% endfor %}</table></div>{% else %}<p>No failed conversation in this run.</p>{% endif %}
+
+<h3>Confusion matrices</h3>
+{% for title, matrix in confusion %}
+<details><summary>{{ title }}</summary><div class="scroll"><table>
+<caption>Rows are the truth, columns the prediction</caption>
+<tr><th></th>{% for label in matrix.labels %}<th class="n">{{ label }}</th>{% endfor %}</tr>
+{% for label in matrix.labels %}<tr><th>{{ label }}</th>{% for count in matrix.counts[loop.index0] %}<td class="n">{{ count or "·" }}</td>{% endfor %}</tr>
+{% endfor %}</table></div></details>
+{% else %}<p class="missing">Not run.</p>{% endfor %}
+
+<h2>Failed conversations</h2>
+{% if replays.embedded %}
+<p>{{ replays.embedded|length }} transcripts. Turns that were misread are marked. {{ replays.others }} more transcripts are in <code>replays/</code> next to this file.</p>
+{% for replay in replays.embedded %}
+<details id="{{ replay.result.model_id }}-{{ replay.case_id }}"><summary>{{ replay.case_id }}, {{ replay.result.model_id }}: {{ replay.result.first_failure.value }}, ended with {{ replay.result.final_action.value }}</summary>
+<ol class="talk">{% for item in replay.turns %}
+<li{% if item.correct is false %} class="wrong"{% endif %}><strong>Passenger:</strong> {{ item.turn.utterance or "(pressed confirm)" }}<br>
+{% if item.correct is false %}<span class="soft">Meant: {{ said(item.gold) }}<br>Understood: {{ said(item.turn.prediction.changeset) }}</span><br>{% endif %}
+<strong>Agent ({{ item.turn.action.value }}):</strong> {{ item.turn.reply }}</li>{% endfor %}</ol>
+<p class="soft">Checker: {{ replay.result.failures|join(", ") or "no booking to check" }}. Expected: {{ replay.result.expected.value|replace("_", " ") }}.</p></details>
+{% endfor %}
+{% else %}<p class="missing">No failed transcript was stored with this run.</p>{% endif %}
+
+<h2>How it was run</h2>
+<div class="scroll"><table>
+<tr><th>Dataset</th><td><code>{{ run.dataset_fingerprint }}</code></td></tr>
+<tr><th>Protocol</th><td>{% if run.protocol_sha256 %}<code>{{ run.protocol_sha256 }}</code> (docs/evaluation-plan.md){% else %}not a locked run{% endif %}</td></tr>
+<tr><th>Bootstrap</th><td>{{ run.bootstrap_samples }} resamples of scenario groups</td></tr>
+<tr><th>Code</th><td><code>{{ run.environment.code_version }}</code></td></tr>
+<tr><th>Machine</th><td>{{ run.environment.platform }}, Python {{ run.environment.python }}, {{ run.environment.gpu or run.environment.device }}</td></tr>
+<tr><th>Time</th><td>{{ "%.0f"|format(run.elapsed_seconds) }} s</td></tr>
+{% for key, value in run.config|dictsort %}<tr><th>{{ key }}</th><td>{{ value }}</td></tr>{% endfor %}
+</table></div>
+{% for model in run.models %}<details><summary>{{ model.model_id }}: {{ model.kind }}, seed {{ model.seed }}, best validation {{ percent(model.best_validation) }}</summary>
+<p>Trained on {{ model.train_examples }} turns, {{ model.truncated_contexts }} with shortened history. {{ model.notes|join(". ") }}</p>
+<p><code>{% for name, digest in model.files|dictsort %}{{ name }} {{ digest }} {% endfor %}</code></p></details>{% endfor %}
+
+<h2>Limits</h2>
+<ul>
+<li>Generated wording is narrower than real speech. The unseen-wording split holds out whole writing styles, but the same kind of author wrote them.</li>
+<li>A passenger who never mentions a preference is still judged against it, so even perfect understanding does not always choose the best route.</li>
+<li>Intervals cover the choice of cases, not the choice of training seeds. Seeds are listed one by one.</li>
+<li>Kinds of case with fewer than 20 independent groups are shown but support no conclusion.</li>
+</ul>
+</main>
+</body>
+</html>

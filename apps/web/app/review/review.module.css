@@ -1,0 +1,56 @@
+.page {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.page > p {
+  margin: 0;
+}
+.source {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.source textarea {
+  min-height: 180px;
+  width: 100%;
+  font-family: ui-monospace, monospace;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.case {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.turn {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.turn blockquote {
+  margin: 4px 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--axis);
+}
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0;
+}
+.choice label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+}
+.choice input {
+  min-height: auto;
+}
+.note {
+  width: min(100%, 520px);
+}

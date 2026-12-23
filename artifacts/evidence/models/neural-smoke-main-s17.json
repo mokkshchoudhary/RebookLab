@@ -1,0 +1,95 @@
+{
+  "architecture": {
+    "basis_count": 3,
+    "char_channels": 32,
+    "char_dim": 24,
+    "char_vocab_size": 49,
+    "comparison_count": 2,
+    "decision_count": 5,
+    "dropout": 0.15,
+    "hidden": 64,
+    "intent_count": 10,
+    "max_chars": 16,
+    "modality_count": 2,
+    "op_count": 4,
+    "role_count": 9,
+    "slot_count": 8,
+    "vocab_size": 1704,
+    "word_dim": 64
+  },
+  "best_validation": 0.2864321608040201,
+  "dataset_fingerprint": "41bac757deec30be5dd4838f5dcb0e18f7a298aeeca500184289bbdbf701496b",
+  "environment": {
+    "code_version": "ff419644221688f050b3c0069ccc37451f2c05f25be112b75408bf3932a19874",
+    "device": "cpu",
+    "gpu": null,
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13",
+    "sklearn": null,
+    "torch": "2.14.1+cu126"
+  },
+  "files": {
+    "architecture.json": "37168095c0b959a26275d2d34cec64e9e5282ed0ad90760a757d0be818609327",
+    "vocabulary.json": "03d6bdf783f1728cb4784e085f6e4c30bab380a33b577dfca0fbf455d9218087",
+    "weights.safetensors": "f7eb7b8a9320cbf6880ef09f2c658a185233eb63f18f82bfe21c5945295f89d3"
+  },
+  "kind": "neural",
+  "label_maps": {
+    "decision": [
+      "none",
+      "approve",
+      "reject",
+      "conditional",
+      "ambiguous"
+    ],
+    "intent": [
+      "request",
+      "revise",
+      "correct",
+      "confirm",
+      "reject",
+      "question",
+      "withdraw",
+      "handoff",
+      "ambiguous",
+      "other"
+    ],
+    "operation": [
+      "set",
+      "keep",
+      "clear",
+      "ambiguous"
+    ],
+    "role": [
+      "none",
+      "origin",
+      "destination",
+      "party_size",
+      "earliest_departure",
+      "arrival_deadline",
+      "max_extra_minor",
+      "max_stops",
+      "option_ref"
+    ]
+  },
+  "model_id": "neural-smoke-main-s17",
+  "notes": [
+    "best_epoch=4",
+    "portable PyTorch model"
+  ],
+  "parameters": 195237,
+  "peak_memory_bytes": null,
+  "profile": "smoke",
+  "seed": 17,
+  "selection_metric": "whole_change_set_exact_match",
+  "size_bytes": 810025,
+  "split_fingerprints": {
+    "train": "3fd981a7bf8e2c22fe38b956701e752741b9e470969ec8927e6df3c05cfd2f0f",
+    "validation": "fd1495bbb133c89fe9ba0f083ad07c21600131ce9c79f81fc6835f4ba7a487d4"
+  },
+  "thresholds": {},
+  "train_examples": 1042,
+  "train_seconds": 178.34430870000506,
+  "truncated_contexts": 493,
+  "variant": "main"
+}

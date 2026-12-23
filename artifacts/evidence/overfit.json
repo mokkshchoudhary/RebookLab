@@ -1,0 +1,7 @@
+{
+  "kind": "diagnostic_only_not_model_quality",
+  "turns": 33,
+  "exact_match": 1.0,
+  "target_reached": true,
+  "model_id": "neural-diagnostic-main-s91"
+}

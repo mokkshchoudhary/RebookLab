@@ -1,0 +1,71 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.page > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(110px, max-content) minmax(0, 1fr);
+  gap: 6px 20px;
+  margin: 12px 0;
+}
+
+.facts dt {
+  color: var(--soft);
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+}
+
+.charts figure {
+  margin: 0;
+  max-width: 520px;
+}
+
+.charts svg {
+  display: block;
+  width: 100%;
+}
+
+.charts text {
+  fill: var(--soft);
+  font-size: 11px;
+}
+
+.charts line {
+  stroke: var(--line);
+}
+
+.charts polyline {
+  fill: none;
+  stroke: var(--series-1);
+  stroke-width: 2;
+}
+
+/* Only a target for the pointer; the line already shows the value. */
+.charts circle {
+  fill: transparent;
+}
+
+.charts circle:hover {
+  fill: var(--series-1);
+}
+
+.dataset {
+  min-width: 0;
+}

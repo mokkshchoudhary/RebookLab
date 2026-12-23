@@ -1,0 +1,43 @@
+.replay {
+  display: grid;
+  gap: 16px;
+}
+
+.replay :global(.replayPage),
+.replay :global(.replayPair) {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.replay :global(.messages) {
+  display: block;
+  margin: 12px 0;
+}
+
+.replay :global(textarea) {
+  width: 100%;
+  resize: vertical;
+}
+
+.replay :global(.replayTurns) {
+  display: grid;
+  gap: 12px;
+}
+
+.replay :global(.replayRow) {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.replay :global(.replayColumns) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .replay :global(.replayColumns) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

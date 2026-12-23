@@ -1,0 +1,54 @@
+{
+  "scenario": "last-two-seats",
+  "booking_id": "BK-1042",
+  "note": "Public development example. Never part of a scored split and never used to train or choose a model. 'means' is read only by the labelled oracle replay.",
+  "goal": {"origin": "ALD", "destination": "BRK", "party_size": 2, "latest_arrival": 1050, "arrival_inclusive": true, "max_total_extra_minor": 8000},
+  "steps": [
+    {
+      "say": "My flight was cancelled. We're two people going from Alder to Bracken. We have to arrive by 6 pm and stay together. I can spend £60 extra for both of us. I'd prefer a direct flight.",
+      "expect": {"action": "propose", "offer": "B"},
+      "means": {
+        "intent": "request",
+        "changes": [
+          {"slot": "arrival_deadline", "operation": "set", "value": "18:00", "comparison": "inclusive"},
+          {"slot": "max_extra_minor", "operation": "set", "value": 6000, "basis": "party"},
+          {"slot": "nonstop", "operation": "set", "value": true, "modality": "soft"}
+        ]
+      }
+    },
+    {
+      "say": "Actually we need to be there by 5:30 pm. I can stretch to £80 total. Everything else stays the same.",
+      "expect": {"action": "propose", "offer": "D", "withdrawn": ["B"]},
+      "means": {
+        "intent": "revise",
+        "changes": [
+          {"slot": "arrival_deadline", "operation": "set", "value": "17:30", "comparison": "inclusive"},
+          {"slot": "max_extra_minor", "operation": "set", "value": 8000, "basis": "party"}
+        ]
+      }
+    },
+    {
+      "say": "Yes, book that one.",
+      "approves": "D",
+      "expect": {"action": "propose", "offer": "E", "failed": ["D"]},
+      "means": {"intent": "confirm", "decision": "approve"}
+    },
+    {
+      "say": "What time does it leave?",
+      "expect": {"action": "answer", "offer": "E"},
+      "means": {"intent": "question"}
+    },
+    {
+      "say": "Yes, D please.",
+      "expect": {"offer": "E", "booked": false},
+      "means": {"intent": "confirm", "decision": "approve", "option_ref": "D"}
+    },
+    {
+      "say": "Yes, book E for both of us for £75.",
+      "approves": "E",
+      "expect": {"action": "booked", "booked": true},
+      "means": {"intent": "confirm", "decision": "approve", "option_ref": "E"}
+    }
+  ],
+  "result": {"legs": ["RL501", "RL502"], "total_extra_minor": 7500, "arrives": 1040, "unused_budget_minor": 500}
+}

@@ -1,0 +1,232 @@
+.page {
+  display: grid;
+  gap: 28px;
+  min-width: 0;
+  margin-top: 16px;
+}
+
+.page > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+}
+
+.controls,
+.splits {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.controls label {
+  max-width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.controls select {
+  width: 100%;
+}
+
+.splits {
+  gap: 8px;
+}
+
+.splits button[aria-pressed='true'] {
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.rates {
+  display: grid;
+  gap: 6px;
+  max-width: 980px;
+}
+
+.rateRow {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.2fr) minmax(120px, 2fr) minmax(150px, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.axis div {
+  display: flex;
+  justify-content: space-between;
+  color: var(--soft);
+  font-size: 0.8rem;
+}
+
+/* The middle of the track is 50% for a rate and no difference for a pair. */
+.track {
+  position: relative;
+  height: 20px;
+  background: linear-gradient(var(--axis), var(--axis)) center / 1px 100% no-repeat;
+  border-bottom: 1px solid var(--line);
+}
+
+.track i {
+  position: absolute;
+  top: 9px;
+  height: 2px;
+  background: var(--series-1);
+}
+
+.track b {
+  position: absolute;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--series-1);
+  outline: 2px solid var(--page);
+}
+
+.diff,
+.diffAxis {
+  width: 240px;
+}
+
+.diffAxis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.charts figure {
+  margin: 0;
+  max-width: 480px;
+}
+
+.charts figcaption {
+  color: var(--soft);
+  margin-bottom: 8px;
+}
+
+.charts h3 {
+  color: var(--ink);
+  margin: 0;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart text {
+  fill: var(--soft);
+  font-size: 11px;
+}
+
+.grid {
+  stroke: var(--line);
+}
+
+.ideal {
+  stroke: var(--axis);
+  stroke-dasharray: 5 4;
+}
+
+.pick {
+  stroke: var(--ink);
+  stroke-dasharray: 2 3;
+}
+
+.first,
+.second {
+  fill: var(--series-1);
+  stroke: var(--series-1);
+}
+
+.second {
+  fill: var(--series-2);
+  stroke: var(--series-2);
+}
+
+.first polyline,
+.second polyline {
+  fill: none;
+  stroke-width: 2;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+}
+
+.one::before,
+.two::before {
+  content: '';
+  display: inline-block;
+  width: 18px;
+  margin: 0 6px 4px 0;
+  border-top: 2px solid var(--series-1);
+}
+
+.two::before {
+  border-color: var(--series-2);
+}
+
+.matrix {
+  min-width: 0;
+}
+
+.matrix table {
+  width: auto;
+}
+
+.matrix td {
+  min-width: 72px;
+  padding-left: 8px;
+}
+
+.page label {
+  max-width: 420px;
+}
+
+.matrix small {
+  display: block;
+  color: var(--soft);
+}
+
+.diagonal {
+  font-weight: 600;
+  outline: 1px solid var(--series-1);
+  outline-offset: -1px;
+}
+
+.share1 {
+  background: color-mix(in srgb, var(--series-1) 10%, var(--surface));
+}
+
+.share2 {
+  background: color-mix(in srgb, var(--series-1) 18%, var(--surface));
+}
+
+.share3 {
+  background: color-mix(in srgb, var(--series-1) 26%, var(--surface));
+}
+
+.share4 {
+  background: color-mix(in srgb, var(--series-1) 34%, var(--surface));
+}
+
+@media (max-width: 760px) {
+  .rateRow {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

@@ -1,0 +1,14 @@
+# A quick, complete run on the CPU. Its results show that everything works, not how good the models are.
+profile: smoke
+training: configs/train/smoke.yaml
+models: [rules, linear, neural]
+linear: {c_values: [1.0, 10.0], class_weight: balanced, max_iter: 300}
+neural_seeds: [17]
+thresholds: [0.3, 0.5, 0.7]
+threshold_dialogues: 60
+cost_dialogues: 20
+replays_per_model: 200
+bootstrap_samples: 500
+workers: 1
+data_workers: 1
+device: cpu

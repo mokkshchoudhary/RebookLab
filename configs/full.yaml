@@ -1,0 +1,16 @@
+# The experiment described in docs/evaluation-plan.md. Training uses the GPU when there is one.
+profile: full
+training: configs/train/full.yaml
+pretrained: configs/train/pretrained.yaml
+models: [rules, linear, neural, pretrained]
+linear: {c_values: [3.0, 30.0], class_weight: balanced, max_iter: 300}
+neural_seeds: [17, 29, 43]
+ablations: [no_history, no_counterfactual, size_matched]
+thresholds: [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+threshold_dialogues: 400
+cost_dialogues: 40
+replays_per_model: 200
+bootstrap_samples: 2000
+workers: 2
+data_workers: 4
+device: auto

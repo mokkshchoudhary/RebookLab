@@ -1,0 +1,93 @@
+.desk {
+  display: grid;
+  gap: 16px;
+}
+
+.desk :global(.deskSetup) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 18px;
+}
+
+.desk :global(.deskGrid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.desk :global(.deskConversation),
+.desk :global(.deskFacts) {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.desk :global(.messages) {
+  display: grid;
+  gap: 14px;
+  max-height: 54vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+}
+
+.desk :global(.message) {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.desk :global(.message strong) {
+  display: block;
+  margin: 8px 0 3px;
+}
+
+.desk :global(.detail) {
+  font-size: 0.82rem;
+  margin: 3px 0;
+}
+
+.desk :global(textarea) {
+  width: 100%;
+  resize: vertical;
+}
+
+.desk :global(.opening) {
+  margin-bottom: 8px;
+}
+
+.desk :global(.deskFacts > .panel) {
+  min-width: 0;
+}
+
+.desk :global(details) {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.desk :global(summary) {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.desk :global(.compareGrid) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+@media (max-width: 1099px) {
+  .desk :global(.deskGrid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .desk :global(.compareGrid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

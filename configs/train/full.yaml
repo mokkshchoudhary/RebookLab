@@ -1,0 +1,14 @@
+profile: full
+seed: 17
+epochs: 14
+batch_size: 64
+accumulation: 1
+learning_rate: 0.002
+weight_decay: 0.01
+warmup_fraction: 0.08
+patience: 4
+max_tokens: 256
+word_dim: 128
+hidden: 192
+dropout: 0.2
+word_dropout: 0.1

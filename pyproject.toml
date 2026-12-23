@@ -1,0 +1,88 @@
+[project]
+name = "rebooklab"
+version = "0.1.0"
+description = "Train and evaluate an AI agent that rebooks disrupted journeys inside a local simulator."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fastapi",
+    "httpx",
+    "jinja2",
+    "joblib",
+    "numpy",
+    "psycopg[binary,pool]",
+    "pydantic>=2",
+    "pyyaml",
+    "safetensors",
+    "scikit-learn",
+    "scipy",
+    "torch",
+    "transformers",
+    "uvicorn",
+]
+
+[project.scripts]
+rebooklab = "rebooklab.cli.main:main"
+
+[dependency-groups]
+dev = [
+    "hypothesis",
+    "mypy",
+    "pytest",
+    "ruff",
+    "types-PyYAML",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rebooklab"]
+
+# Windows gets the CUDA build for the local GPU. Everything else (CI, Docker) gets the CPU build.
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cuda", marker = "sys_platform == 'win32'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "postgres: needs a PostgreSQL server (REBOOKLAB_TEST_DATABASE_URL)",
+    "slow: takes more than a few seconds",
+]
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF012"] # pydantic copies mutable defaults
+
+[tool.ruff.lint.per-file-ignores]
+"src/rebooklab/baselines/rules.py" = ["E501"] # cue tables read better with one idea per line
+
+[tool.mypy]
+packages = ["rebooklab"]
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+disallow_untyped_defs = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["sklearn.*", "joblib.*", "scipy.*", "transformers.*", "safetensors.*"]
+ignore_missing_imports = true

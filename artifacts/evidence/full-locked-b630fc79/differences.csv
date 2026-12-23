@@ -1,0 +1,607 @@
+both_wrong,cases,ci_high,ci_low,difference,groups,metric,model_a,model_b,only_a,only_b,policy,slice,small_sample,split
+14,652,-0.08471730537712575,-0.14605345837771894,-0.11503067484662578,571,valid_booking_rate,neural,rules,59,202,mandatory,all,False,test_challenge
+2,206,-0.0063780744210817,-0.08810896258801222,-0.046925566343042076,197,valid_booking_rate,neural,rules,9,29,mandatory,family:dictated_memo,False,test_challenge
+10,268,-0.035018701944500234,-0.13818532451987267,-0.0883084577114428,244,valid_booking_rate,neural,rules,26,76,mandatory,strict_deadline,False,test_challenge
+6,218,-0.05746619701385501,-0.1580478049814701,-0.1070336391437309,189,valid_booking_rate,neural,rules,20,67,mandatory,typo,False,test_challenge
+3,188,-0.016024367371574144,-0.14814814925193787,-0.08333333333333334,156,valid_booking_rate,neural,rules,23,54,mandatory,counterfactual,False,test_challenge
+5,312,-0.08191126585006714,-0.1751982256770134,-0.13034188034188035,271,valid_booking_rate,neural,rules,28,102,mandatory,party:2,False,test_challenge
+5,344,-0.07532320227473978,-0.16324635669589044,-0.12015503875968993,302,valid_booking_rate,neural,rules,29,104,mandatory,goal_stages:1,False,test_challenge
+9,217,0.04907721551135178,-0.05234479112550616,-0.0015360983102918723,205,valid_booking_rate,neural,rules,30,51,mandatory,family:wry_night_owl,False,test_challenge
+1,26,-0.06666667759418488,-0.37037038803100586,-0.21794871794871795,25,valid_booking_rate,neural,rules,1,13,mandatory,response_lost,False,test_challenge
+6,190,-0.10613015666604045,-0.21997627839446068,-0.1649122807017544,166,valid_booking_rate,neural,rules,11,67,mandatory,indirect_confirmation,False,test_challenge
+4,192,-0.09447174295783044,-0.19880042932927608,-0.14583333333333334,171,valid_booking_rate,neural,rules,11,56,mandatory,per_person_budget,False,test_challenge
+4,185,-0.046114941965788636,-0.16582956425845624,-0.10450450450450452,164,valid_booking_rate,neural,rules,15,52,mandatory,party:3+,False,test_challenge
+9,304,-0.06447252221405511,-0.1547712691128254,-0.11184210526315792,263,valid_booking_rate,neural,rules,29,100,mandatory,revision,False,test_challenge
+2,43,0.17121881730854485,-0.14900065660476683,0.007751937984496109,36,valid_booking_rate,neural,rules,11,14,mandatory,ambiguous_reply,False,test_challenge
+8,231,-0.06469654757529497,-0.1658699419349432,-0.11544011544011545,206,valid_booking_rate,neural,rules,20,71,mandatory,goal_stages:2,False,test_challenge
+3,229,-0.22329913415014746,-0.34468830898404124,-0.2838427947598253,218,valid_booking_rate,neural,rules,20,122,mandatory,family:checklist_engineer,False,test_challenge
+12,450,-0.08682490643113853,-0.1612466759979725,-0.1251851851851852,409,valid_booking_rate,neural,rules,38,144,mandatory,negation,False,test_challenge
+1,60,-0.006278274604119421,-0.21770938895642758,-0.11666666666666668,52,valid_booking_rate,neural,rules,7,20,mandatory,conditional_consent,False,test_challenge
+1,40,-0.06288325069472199,-0.3008684515953064,-0.17500000000000002,37,valid_booking_rate,neural,rules,2,12,mandatory,price_change,False,test_challenge
+1,22,0.06249999273568392,-0.30671605467796326,-0.12121212121212123,20,valid_booking_rate,neural,rules,3,7,mandatory,seat_loss,False,test_challenge
+1,56,0.05357142174616456,-0.18080335073173046,-0.0654761904761905,49,valid_booking_rate,neural,rules,7,19,mandatory,correction,False,test_challenge
+5,155,-0.0343137270770967,-0.15493230782449247,-0.09677419354838711,136,valid_booking_rate,neural,rules,16,48,mandatory,party:1,False,test_challenge
+1,32,0.17393030002713195,-0.16091954708099365,-8.673617379884035e-18,30,valid_booking_rate,neural,rules,5,5,mandatory,expired_quote,False,test_challenge
+1,77,2.9352589692161184e-09,-0.18421520479023457,-0.09090909090909093,63,valid_booking_rate,neural,rules,10,27,mandatory,goal_stages:3,False,test_challenge
+0,43,0.05691055972129107,-0.2075668267905712,-0.07751937984496125,39,valid_booking_rate,neural,rules,4,12,mandatory,tool_timeout,False,test_challenge
+1,91,-0.0752389512956144,-0.26532028838992117,-0.1721611721611722,83,valid_booking_rate,neural,rules,10,39,mandatory,irrelevant_number,False,test_challenge
+1,23,-0.03846153989434242,-0.22729267030954362,-0.13043478260869568,21,valid_booking_rate,neural,rules,0,7,mandatory,cancelled_connection,False,test_challenge
+0,654,0.03155269538983702,-0.001055901229847222,0.015290519877675839,578,valid_booking_rate,neural,rules,23,27,mandatory,all,False,test_id
+0,74,0.02739860313013195,-0.05557229332625866,-0.013513513513513514,72,valid_booking_rate,neural,rules,1,4,mandatory,family:plain_second_language,False,test_id
+0,424,0.04414094295352697,-0.003955763531848787,0.01965408805031446,381,valid_booking_rate,neural,rules,18,19,mandatory,negation,False,test_id
+0,289,0.050911873765289765,-0.001275472607812844,0.02422145328719723,258,valid_booking_rate,neural,rules,12,10,mandatory,strict_deadline,False,test_id
+0,36,0.14145021103322486,-0.017094017937779427,0.046296296296296294,34,valid_booking_rate,neural,rules,2,1,mandatory,ambiguous_reply,False,test_id
+0,181,0.06095295744016766,0.002019897394347936,0.029465930018416204,171,valid_booking_rate,neural,rules,7,5,mandatory,per_person_budget,False,test_id
+0,191,0.07752203438431023,0.005234244395978749,0.038394415357766144,163,valid_booking_rate,neural,rules,10,7,mandatory,counterfactual,False,test_id
+0,191,0.028766836738213886,-0.015390625013969839,0.005235602094240836,171,valid_booking_rate,neural,rules,4,8,mandatory,party:3+,False,test_id
+0,319,0.039501140732318155,-0.002096435538260266,0.017763845350052244,282,valid_booking_rate,neural,rules,10,9,mandatory,goal_stages:1,False,test_id
+0,71,0.0,-0.02451434317044914,-0.009389671361502348,68,valid_booking_rate,neural,rules,0,2,mandatory,family:hurried_texter,False,test_id
+0,84,0.14169642776250824,-0.02380952425301075,0.055555555555555546,80,valid_booking_rate,neural,rules,8,5,mandatory,family:thrifty_shopper,False,test_id
+0,322,0.037911939248442605,-0.01175308262463659,0.012422360248447204,284,valid_booking_rate,neural,rules,12,17,mandatory,revision,False,test_id
+0,236,0.018592294305562973,-0.03689077403396368,-0.009887005649717517,200,valid_booking_rate,neural,rules,6,16,mandatory,typo,False,test_id
+0,299,0.054421767592430115,-0.0058479532832279805,0.023411371237458192,263,valid_booking_rate,neural,rules,15,15,mandatory,party:2,False,test_id
+0,77,0.02745915236882861,-0.03589743748307228,-0.00865800865800866,65,valid_booking_rate,neural,rules,1,5,mandatory,goal_stages:3,False,test_id
+0,73,0.09210526198148727,-0.004763630265370011,0.0365296803652968,70,valid_booking_rate,neural,rules,3,1,mandatory,family:hedging_diplomat,False,test_id
+0,175,0.07255679089576002,-0.0019450913474429396,0.03238095238095238,156,valid_booking_rate,neural,rules,9,7,mandatory,indirect_confirmation,False,test_id
+0,164,0.0404777968302369,-0.012662285286933183,0.012195121951219511,144,valid_booking_rate,neural,rules,4,4,mandatory,party:1,False,test_id
+0,258,0.0518137989565729,-0.011813367065042258,0.01937984496124031,231,valid_booking_rate,neural,rules,12,13,mandatory,goal_stages:2,False,test_id
+0,63,0.06103285774588585,-0.03825136655941606,0.01058201058201058,60,valid_booking_rate,neural,rules,2,3,mandatory,family:brisk_executive,False,test_id
+0,23,0.27272728085517883,-0.0833333358168602,0.08695652173913043,23,valid_booking_rate,neural,rules,3,1,mandatory,seat_loss,False,test_id
+0,68,0.06763284653425217,-0.01666666753590107,0.0196078431372549,66,valid_booking_rate,neural,rules,2,2,mandatory,family:worried_parent,False,test_id
+0,65,0.1228137660771608,-0.0047636307310312985,0.05128205128205128,56,valid_booking_rate,neural,rules,4,2,mandatory,correction,False,test_id
+0,69,0.05392156541347504,-0.03921568766236305,0.004830917874396132,67,valid_booking_rate,neural,rules,2,4,mandatory,family:courteous_correspondent,False,test_id
+0,33,0.07692307978868484,-0.11594203114509583,-0.020202020202020204,31,valid_booking_rate,neural,rules,1,2,mandatory,expired_quote,False,test_id
+0,76,0.08333332855254412,-0.004273504484444857,0.03508771929824561,71,valid_booking_rate,neural,rules,3,1,mandatory,family:rambling_storyteller,False,test_id
+0,49,0.10897435247898102,-0.05833333730697632,0.020408163265306117,44,valid_booking_rate,neural,rules,3,4,mandatory,conditional_consent,False,test_id
+0,31,0.10000000149011612,-0.03175883432850241,0.02150537634408602,31,valid_booking_rate,neural,rules,1,1,mandatory,response_lost,False,test_id
+0,31,0.0833333358168602,-0.07208186630159616,-3.581364595565021e-18,29,valid_booking_rate,neural,rules,1,2,mandatory,tool_timeout,False,test_id
+0,76,0.036596656311303315,-0.054798283521085976,-0.008771929824561406,72,valid_booking_rate,neural,rules,2,5,mandatory,family:british_casual,False,test_id
+0,26,0.0,0.0,0.0,23,valid_booking_rate,neural,rules,0,0,mandatory,price_change,False,test_id
+0,94,0.0036231849808245897,-0.09757292792201042,-0.04609929078014185,84,valid_booking_rate,neural,rules,3,13,mandatory,irrelevant_number,False,test_id
+0,23,0.0,0.0,0.0,22,valid_booking_rate,neural,rules,0,0,mandatory,cancelled_connection,False,test_id
+0,296,0.01895365226082503,-0.035920100100338456,-0.009009009009009012,285,correct_abstention_rate,neural,rules,12,27,mandatory,all,False,test_challenge
+0,306,0.025091297272592773,-0.0011150150297908113,0.010893246187363833,296,correct_abstention_rate,neural,rules,4,1,mandatory,all,False,test_id
+45,124,-0.11299435775727033,-0.286764682084322,-0.19892473118279572,74,turn_exact,neural,rules,9,41,scripted,all,False,test_authored
+451,3307,0.03345991615206003,0.00293149946955964,0.01814333232537042,782,turn_exact,neural,rules,519,498,scripted,all,False,test_challenge
+14,3292,0.07150380536913871,0.046573806926608084,0.05872823005265289,776,turn_exact,neural,rules,316,190,scripted,all,False,test_id
+12,124,-0.0875671420246363,-0.260629390925169,-0.17473118279569894,74,state_accuracy,neural,rules,12,47,scripted,all,False,test_authored
+366,3307,-0.02703705444000662,-0.05353869702666998,-0.04021771998790445,782,state_accuracy,neural,rules,319,514,scripted,all,False,test_challenge
+11,3292,0.04519939143210649,0.022853011963889003,0.034123126771972455,776,state_accuracy,neural,rules,228,179,scripted,all,False,test_id
+35,652,0.04554562233388424,-0.026471173344179987,0.009202453987730048,571,valid_booking_rate,neural,linear,119,147,mandatory,all,False,test_challenge
+3,206,0.08252231031656249,-0.03139903172850609,0.025889967637540447,197,valid_booking_rate,neural,linear,23,28,mandatory,family:dictated_memo,False,test_challenge
+19,268,0.06375764477998001,-0.046021888963878155,0.00870646766169153,244,valid_booking_rate,neural,linear,43,61,mandatory,strict_deadline,False,test_challenge
+11,218,0.07156528737396001,-0.050726369488984346,0.012232415902140657,189,valid_booking_rate,neural,linear,41,54,mandatory,typo,False,test_challenge
+10,188,0.028743985481560184,-0.10986965149641037,-0.04078014184397165,156,valid_booking_rate,neural,linear,24,49,mandatory,counterfactual,False,test_challenge
+18,312,0.041794429626315834,-0.05839983075857162,-0.008547008547008562,271,valid_booking_rate,neural,linear,53,77,mandatory,party:2,False,test_challenge
+13,344,0.025998842390254136,-0.06998418699949979,-0.021317829457364355,302,valid_booking_rate,neural,linear,55,76,mandatory,goal_stages:1,False,test_challenge
+5,217,0.11545780971646304,-0.010423832619562744,0.05376344086021504,205,valid_booking_rate,neural,linear,46,48,mandatory,family:wry_night_owl,False,test_challenge
+2,26,0.19298246502876282,-0.16001234240829945,0.012820512820512803,25,valid_booking_rate,neural,linear,6,7,mandatory,response_lost,False,test_challenge
+12,190,0.008443735353648636,-0.1198539337143302,-0.05438596491228071,166,valid_booking_rate,neural,linear,26,50,mandatory,indirect_confirmation,False,test_challenge
+11,192,0.045017133746296074,-0.07560527436435223,-0.015625000000000014,171,valid_booking_rate,neural,linear,29,42,mandatory,per_person_budget,False,test_challenge
+8,185,0.09965715426951646,-0.040294204652309415,0.030630630630630623,164,valid_booking_rate,neural,linear,36,36,mandatory,party:3+,False,test_challenge
+20,304,0.09337798431515693,-0.011463134735822677,0.0394736842105263,263,valid_booking_rate,neural,linear,64,74,mandatory,revision,False,test_challenge
+4,43,0.28683508783578865,7.646648564341174e-10,0.14728682170542634,36,valid_booking_rate,neural,linear,15,8,mandatory,ambiguous_reply,False,test_challenge
+19,231,0.09119032379239793,-0.0333333314396441,0.027417027417027406,206,valid_booking_rate,neural,linear,42,55,mandatory,goal_stages:2,False,test_challenge
+27,229,0.014188984036445593,-0.11285951416939496,-0.04803493449781661,218,valid_booking_rate,neural,linear,50,71,mandatory,family:checklist_engineer,False,test_challenge
+26,450,0.07017641179263591,-0.016964484192430972,0.02592592592592591,409,valid_booking_rate,neural,linear,92,100,mandatory,negation,False,test_challenge
+2,60,0.11565914209932082,-0.17742831036448478,-0.03333333333333335,52,valid_booking_rate,neural,linear,11,19,mandatory,conditional_consent,False,test_challenge
+2,40,0.14036061018705362,-0.1825396865606308,-0.025000000000000012,37,valid_booking_rate,neural,linear,7,11,mandatory,price_change,False,test_challenge
+2,22,0.25,-0.11120690461248159,0.060606060606060594,20,valid_booking_rate,neural,linear,6,4,mandatory,seat_loss,False,test_challenge
+2,56,0.31375270485877976,0.020194476563483478,0.16666666666666666,49,valid_booking_rate,neural,linear,19,11,mandatory,correction,False,test_challenge
+9,155,0.09143045246601103,-0.050926666241139174,0.019354838709677406,136,valid_booking_rate,neural,linear,30,34,mandatory,party:1,False,test_challenge
+2,32,0.09726079683750846,-0.15793286971747875,-0.03125000000000001,30,valid_booking_rate,neural,linear,3,4,mandatory,expired_quote,False,test_challenge
+3,77,0.20399171188473694,-0.013914803904481231,0.0909090909090909,63,valid_booking_rate,neural,linear,22,16,mandatory,goal_stages:3,False,test_challenge
+1,43,0.35606712624430653,0.04270834177732468,0.20155038759689922,39,valid_booking_rate,neural,linear,15,4,mandatory,tool_timeout,False,test_challenge
+5,91,0.13727882057428348,-0.06573060844093562,0.03663003663003661,83,valid_booking_rate,neural,linear,25,25,mandatory,irrelevant_number,False,test_challenge
+0,23,-0.035087719559669495,-0.25254544243216515,-0.13043478260869568,21,valid_booking_rate,neural,linear,1,7,mandatory,cancelled_connection,False,test_challenge
+0,654,0.027212074352428256,-0.00668828139314428,0.009174311926605503,578,valid_booking_rate,neural,linear,19,26,mandatory,all,False,test_id
+0,74,0.08718254193663595,-0.02857553386129439,0.02702702702702703,72,valid_booking_rate,neural,linear,4,3,mandatory,family:plain_second_language,False,test_id
+0,424,0.035578247997909776,-0.0084881471702829,0.012578616352201257,381,valid_booking_rate,neural,linear,15,17,mandatory,negation,False,test_id
+0,289,0.02539033940993247,-0.016448434535413982,0.003460207612456746,258,valid_booking_rate,neural,linear,6,10,mandatory,strict_deadline,False,test_id
+0,36,0.0,-0.03030303120613098,-0.00925925925925926,34,valid_booking_rate,neural,linear,0,1,mandatory,ambiguous_reply,False,test_id
+0,181,0.05905485441908236,-0.0038535650819540024,0.023941068139963165,171,valid_booking_rate,neural,linear,6,5,mandatory,per_person_budget,False,test_id
+0,191,0.05922453803941606,-0.008255524979904293,0.02268760907504363,163,valid_booking_rate,neural,linear,7,8,mandatory,counterfactual,False,test_id
+0,191,0.06285884417593478,-0.006874641682952642,0.02617801047120419,171,valid_booking_rate,neural,linear,8,7,mandatory,party:3+,False,test_id
+0,319,0.048310704808682194,-0.003226330521283671,0.020898641588296758,282,valid_booking_rate,neural,linear,11,8,mandatory,goal_stages:1,False,test_id
+0,71,0.04054328538477419,-0.019607843831181526,0.004694835680751173,68,valid_booking_rate,neural,linear,1,2,mandatory,family:hurried_texter,False,test_id
+0,84,0.015330124343745387,-0.07042253781110049,-0.02777777777777778,80,valid_booking_rate,neural,linear,1,5,mandatory,family:thrifty_shopper,False,test_id
+0,322,0.018622262822464108,-0.023180735344067217,-0.0031055900621118028,284,valid_booking_rate,neural,linear,7,17,mandatory,revision,False,test_id
+0,236,0.05150567200034855,-0.025158554967492818,0.011299435028248586,200,valid_booking_rate,neural,linear,11,14,mandatory,typo,False,test_id
+0,299,0.02125395569019019,-0.031099248211830854,-0.006688963210702343,263,valid_booking_rate,neural,linear,6,16,mandatory,party:2,False,test_id
+0,77,0.02880658400245011,-0.03703703731298447,-0.00865800865800866,65,valid_booking_rate,neural,linear,1,5,mandatory,goal_stages:3,False,test_id
+0,73,0.06481781974434851,-0.008549783960916102,0.0228310502283105,70,valid_booking_rate,neural,linear,2,1,mandatory,family:hedging_diplomat,False,test_id
+0,175,0.04494522521272301,-0.020450757816433907,0.009523809523809521,156,valid_booking_rate,neural,linear,5,8,mandatory,indirect_confirmation,False,test_id
+0,164,0.04710703687742349,-0.005787353171035647,0.018292682926829267,144,valid_booking_rate,neural,linear,5,3,mandatory,party:1,False,test_id
+0,258,0.026822500862181173,-0.025335591891780494,-1.7212760071707853e-18,231,valid_booking_rate,neural,linear,7,13,mandatory,goal_stages:2,False,test_id
+0,63,0.0781326591968536,-0.015879417164251206,0.026455026455026454,60,valid_booking_rate,neural,linear,3,2,mandatory,family:brisk_executive,False,test_id
+0,23,0.0,-0.15000000596046448,-0.043478260869565216,23,valid_booking_rate,neural,linear,0,1,mandatory,seat_loss,False,test_id
+0,68,0.0416666679084301,-0.02116683670319617,0.0049019607843137246,66,valid_booking_rate,neural,linear,1,2,mandatory,family:worried_parent,False,test_id
+0,65,0.2872222058475015,0.06451141107827425,0.17435897435897438,56,valid_booking_rate,neural,linear,12,1,mandatory,correction,False,test_id
+0,69,0.05643229195848095,-0.036472803261131045,0.004830917874396132,67,valid_booking_rate,neural,linear,2,4,mandatory,family:courteous_correspondent,False,test_id
+0,33,0.1026041680946944,-0.072122123837471,0.0101010101010101,31,valid_booking_rate,neural,linear,2,1,mandatory,expired_quote,False,test_id
+0,76,0.12345679104328156,-0.009262519632466137,0.04824561403508772,71,valid_booking_rate,neural,linear,4,1,mandatory,family:rambling_storyteller,False,test_id
+0,49,-0.006535947788506746,-0.08339285962283612,-0.04081632653061224,44,valid_booking_rate,neural,linear,0,4,mandatory,conditional_consent,False,test_id
+0,31,0.0,-0.03703703731298447,-0.010752688172043012,31,valid_booking_rate,neural,linear,0,1,mandatory,response_lost,False,test_id
+0,31,0.08825163617730132,-0.07247509546577931,-3.581364595565021e-18,29,valid_booking_rate,neural,linear,1,2,mandatory,tool_timeout,False,test_id
+0,76,0.019613677682355016,-0.06495488174259663,-0.02192982456140351,72,valid_booking_rate,neural,linear,1,6,mandatory,family:british_casual,False,test_id
+0,26,0.20000000298023224,0.0,0.07692307692307693,23,valid_booking_rate,neural,linear,2,0,mandatory,price_change,False,test_id
+0,94,0.05558333368971929,-0.07865672297775746,-0.014184397163120574,84,valid_booking_rate,neural,linear,6,12,mandatory,irrelevant_number,False,test_id
+0,23,0.0,0.0,0.0,22,valid_booking_rate,neural,linear,0,0,mandatory,cancelled_connection,False,test_id
+2,296,0.069400729984045,0.007909604324959218,0.038288288288288286,285,correct_abstention_rate,neural,linear,24,17,mandatory,all,False,test_challenge
+0,306,0.018349864194169632,0.0,0.007625272331154684,296,correct_abstention_rate,neural,linear,3,0,mandatory,all,False,test_id
+63,124,0.03906249636784196,-0.0805555509403348,-0.021505376344086027,74,turn_exact,neural,linear,13,18,scripted,all,False,test_authored
+514,3307,0.024614499183371656,-0.0007256159151438623,0.011793166011490771,782,turn_exact,neural,linear,435,433,scripted,all,False,test_challenge
+31,3292,0.010973604698665436,-0.0037873555324040354,0.003746456055083027,776,turn_exact,neural,linear,118,159,scripted,all,False,test_id
+20,124,0.07258063573390246,-0.0820436580106616,-0.005376344086021517,74,state_accuracy,neural,linear,25,30,scripted,all,False,test_authored
+472,3307,0.010621799039654432,-0.01220623345579952,-0.0009071666162685276,782,state_accuracy,neural,linear,343,386,scripted,all,False,test_challenge
+28,3292,0.00819757308345288,-0.006161619967315346,0.0010125556905629788,776,state_accuracy,neural,linear,102,149,scripted,all,False,test_id
+31,652,-0.08580015040934087,-0.1616375334560871,-0.12423312883435583,571,valid_booking_rate,linear,rules,42,123,mandatory,all,False,test_challenge
+1,206,-0.017970793787390252,-0.13208241052925587,-0.07281553398058252,197,valid_booking_rate,linear,rules,10,25,mandatory,family:dictated_memo,False,test_challenge
+16,268,-0.037306521646678484,-0.15651406794786454,-0.09701492537313433,244,valid_booking_rate,linear,rules,20,46,mandatory,strict_deadline,False,test_challenge
+12,218,-0.050921812746673845,-0.18667391389608384,-0.11926605504587157,189,valid_booking_rate,linear,rules,14,40,mandatory,typo,False,test_challenge
+12,188,0.02210875991731877,-0.10901243183761834,-0.0425531914893617,156,valid_booking_rate,linear,rules,14,22,mandatory,counterfactual,False,test_challenge
+15,312,-0.06939828842878343,-0.17143065258860588,-0.12179487179487179,271,valid_booking_rate,linear,rules,18,56,mandatory,party:2,False,test_challenge
+11,344,-0.048149152286350964,-0.14770111739635466,-0.09883720930232558,302,valid_booking_rate,linear,rules,23,57,mandatory,goal_stages:1,False,test_challenge
+16,217,0.014782001520507017,-0.12439365480095148,-0.055299539170506916,205,valid_booking_rate,linear,rules,23,35,mandatory,family:wry_night_owl,False,test_challenge
+1,26,-0.04545454680919647,-0.4333333373069763,-0.23076923076923078,25,valid_booking_rate,linear,rules,1,7,mandatory,response_lost,False,test_challenge
+4,190,-0.037428177054971486,-0.18134835176169872,-0.11052631578947368,166,valid_booking_rate,linear,rules,13,34,mandatory,indirect_confirmation,False,test_challenge
+10,192,-0.07333245798945427,-0.1875,-0.13020833333333334,171,valid_booking_rate,linear,rules,5,30,mandatory,per_person_budget,False,test_challenge
+7,185,-0.05745853316038854,-0.2079268515110016,-0.13513513513513514,164,valid_booking_rate,linear,rules,12,37,mandatory,party:3+,False,test_challenge
+21,304,-0.09609435815364123,-0.20570329204201698,-0.1513157894736842,263,valid_booking_rate,linear,rules,17,63,mandatory,revision,False,test_challenge
+8,43,0.040859747305512194,-0.31111112236976624,-0.13953488372093023,36,valid_booking_rate,linear,rules,5,11,mandatory,ambiguous_reply,False,test_challenge
+12,231,-0.07760801035910854,-0.2085232812911272,-0.14285714285714285,206,valid_booking_rate,linear,rules,16,49,mandatory,goal_stages:2,False,test_challenge
+14,229,-0.16990061625838282,-0.3021300233900547,-0.23580786026200873,218,valid_booking_rate,linear,rules,9,63,mandatory,family:checklist_engineer,False,test_challenge
+24,450,-0.10313165374100212,-0.19594926051795483,-0.1511111111111111,409,valid_booking_rate,linear,rules,26,94,mandatory,negation,False,test_challenge
+3,60,0.0535714291036129,-0.21878972463309765,-0.08333333333333333,52,valid_booking_rate,linear,rules,5,10,mandatory,conditional_consent,False,test_challenge
+1,40,0.0,-0.31432331874966624,-0.15,37,valid_booking_rate,linear,rules,2,8,mandatory,price_change,False,test_challenge
+4,22,-0.043478261679410934,-0.375,-0.18181818181818182,20,valid_booking_rate,linear,rules,0,4,mandatory,seat_loss,False,test_challenge
+3,56,-0.05967954210937035,-0.3888888955116272,-0.23214285714285715,49,valid_booking_rate,linear,rules,5,18,mandatory,correction,False,test_challenge
+9,155,-0.03144654259085655,-0.19798484146595002,-0.11612903225806452,136,valid_booking_rate,linear,rules,12,30,mandatory,party:1,False,test_challenge
+1,32,0.2222222238779068,-0.15794736221432684,0.03125,30,valid_booking_rate,linear,rules,5,4,mandatory,expired_quote,False,test_challenge
+8,77,-0.07352941483259201,-0.29333694502711294,-0.18181818181818182,63,valid_booking_rate,linear,rules,3,17,mandatory,goal_stages:3,False,test_challenge
+2,43,-0.095238097012043,-0.4545454680919647,-0.27906976744186046,39,valid_booking_rate,linear,rules,2,14,mandatory,tool_timeout,False,test_challenge
+6,91,-0.09876543283462524,-0.31253633722662927,-0.2087912087912088,83,valid_booking_rate,linear,rules,5,24,mandatory,irrelevant_number,False,test_challenge
+0,23,0.13050724528729876,-0.1111111119389534,0.0,21,valid_booking_rate,linear,rules,1,1,mandatory,cancelled_connection,False,test_challenge
+0,654,0.027149321511387825,-0.015553312888368965,0.0061162079510703364,578,valid_booking_rate,linear,rules,23,19,mandatory,all,False,test_id
+0,74,0.014925372786819935,-0.10144927352666855,-0.04054054054054054,72,valid_booking_rate,linear,rules,1,4,mandatory,family:plain_second_language,False,test_id
+0,424,0.03537735715508461,-0.02179401908069849,0.007075471698113208,381,valid_booking_rate,linear,rules,18,15,mandatory,negation,False,test_id
+0,289,0.05103458222001783,-0.006624177715275436,0.020761245674740483,258,valid_booking_rate,linear,rules,12,6,mandatory,strict_deadline,False,test_id
+0,36,0.14708606265485272,0.0,0.05555555555555555,34,valid_booking_rate,linear,rules,2,0,mandatory,ambiguous_reply,False,test_id
+0,181,0.04635847015306353,-0.03705197162926197,0.0055248618784530384,171,valid_booking_rate,linear,rules,7,6,mandatory,per_person_budget,False,test_id
+0,191,0.06250754836946722,-0.031430409755557775,0.015706806282722512,163,valid_booking_rate,linear,rules,10,7,mandatory,counterfactual,False,test_id
+0,191,0.018092179391533028,-0.061856897361576554,-0.020942408376963352,171,valid_booking_rate,linear,rules,4,8,mandatory,party:3+,False,test_id
+0,319,0.027681661769747734,-0.037249726988375184,-0.003134796238244514,282,valid_booking_rate,linear,rules,10,11,mandatory,goal_stages:1,False,test_id
+0,71,0.0,-0.046893601212650536,-0.014084507042253521,68,valid_booking_rate,linear,rules,0,1,mandatory,family:hurried_texter,False,test_id
+0,84,0.1645606882870197,0.011761286132968963,0.08333333333333333,80,valid_booking_rate,linear,rules,8,1,mandatory,family:thrifty_shopper,False,test_id
+0,322,0.04180667921900746,-0.012540170433931052,0.015527950310559006,284,valid_booking_rate,linear,rules,12,7,mandatory,revision,False,test_id
+0,236,0.01793924057856201,-0.0645266005769372,-0.0211864406779661,200,valid_booking_rate,linear,rules,6,11,mandatory,typo,False,test_id
+0,299,0.06383178681135177,-0.0033786647603847087,0.030100334448160536,263,valid_booking_rate,linear,rules,15,6,mandatory,party:2,False,test_id
+0,77,0.03897385410964482,-0.03846153989434242,0.0,65,valid_booking_rate,linear,rules,1,1,mandatory,goal_stages:3,False,test_id
+0,73,0.07792207598686218,-0.043478261679410934,0.0136986301369863,70,valid_booking_rate,linear,rules,3,2,mandatory,family:hedging_diplomat,False,test_id
+0,175,0.06842105090618134,-0.02273380421102047,0.022857142857142857,156,valid_booking_rate,linear,rules,9,5,mandatory,indirect_confirmation,False,test_id
+0,164,0.03106566723436112,-0.044871795922517776,-0.006097560975609756,144,valid_booking_rate,linear,rules,4,5,mandatory,party:1,False,test_id
+0,258,0.05364182675257324,-0.014984100218862295,0.01937984496124031,231,valid_booking_rate,linear,rules,12,7,mandatory,goal_stages:2,False,test_id
+0,63,0.050847455859184265,-0.0926215248182416,-0.015873015873015872,60,valid_booking_rate,linear,rules,2,3,mandatory,family:brisk_executive,False,test_id
+0,23,0.2857142984867096,0.0,0.13043478260869565,23,valid_booking_rate,linear,rules,3,0,mandatory,seat_loss,False,test_id
+0,68,0.06849315017461777,-0.033898305147886276,0.014705882352941176,66,valid_booking_rate,linear,rules,2,1,mandatory,family:worried_parent,False,test_id
+0,65,0.01666666753590107,-0.2586551621556282,-0.12307692307692308,56,valid_booking_rate,linear,rules,4,12,mandatory,correction,False,test_id
+0,69,0.05716356141492713,-0.0615384615957737,0.0,67,valid_booking_rate,linear,rules,2,2,mandatory,family:courteous_correspondent,False,test_id
+0,33,0.07319331262260663,-0.1463414579629898,-0.030303030303030304,31,valid_booking_rate,linear,rules,1,2,mandatory,expired_quote,False,test_id
+0,76,0.06410256773233414,-0.10000000149011612,-0.013157894736842105,71,valid_booking_rate,linear,rules,3,4,mandatory,family:rambling_storyteller,False,test_id
+0,49,0.14000000059604645,0.0,0.061224489795918366,44,valid_booking_rate,linear,rules,3,0,mandatory,conditional_consent,False,test_id
+0,31,0.10531015116721366,0.0,0.03225806451612903,31,valid_booking_rate,linear,rules,1,0,mandatory,response_lost,False,test_id
+0,31,0.09090909361839294,-0.09098011627793312,0.0,29,valid_booking_rate,linear,rules,1,1,mandatory,tool_timeout,False,test_id
+0,76,0.05970149114727974,-0.02985074557363987,0.013157894736842105,72,valid_booking_rate,linear,rules,2,1,mandatory,family:british_casual,False,test_id
+0,26,0.0,-0.20000000298023224,-0.07692307692307693,23,valid_booking_rate,linear,rules,0,2,mandatory,price_change,False,test_id
+0,94,0.03637197548523541,-0.10448195282369852,-0.031914893617021274,84,valid_booking_rate,linear,rules,3,6,mandatory,irrelevant_number,False,test_id
+0,23,0.0,0.0,0.0,22,valid_booking_rate,linear,rules,0,0,mandatory,cancelled_connection,False,test_id
+2,296,-0.009583143005147584,-0.08561888579279184,-0.0472972972972973,285,correct_abstention_rate,linear,rules,10,24,mandatory,all,False,test_challenge
+0,306,0.020477816462516785,-0.013289036229252815,0.0032679738562091504,296,correct_abstention_rate,linear,rules,4,3,mandatory,all,False,test_id
+48,124,-0.08620689809322357,-0.27419355511665344,-0.1774193548387097,74,turn_exact,linear,rules,6,28,scripted,all,False,test_authored
+572,3307,0.023787659406661985,-0.01117743612267077,0.006350166313879649,782,turn_exact,linear,rules,398,377,scripted,all,False,test_challenge
+21,3292,0.068655002489686,0.041920702811330555,0.054981773997569865,776,turn_exact,linear,rules,309,128,scripted,all,False,test_id
+15,124,-0.07573863863945017,-0.26865673065185547,-0.1693548387096774,74,state_accuracy,linear,rules,9,30,scripted,all,False,test_authored
+431,3307,-0.02458091638982297,-0.054318298026919364,-0.03931055337163592,782,state_accuracy,linear,rules,254,384,scripted,all,False,test_challenge
+16,3292,0.04479026086628437,0.021489016013219953,0.033110571081409475,776,state_accuracy,linear,rules,223,114,scripted,all,False,test_id
+32,652,-0.032564179413020644,-0.11636279765516519,-0.07515337423312882,571,valid_booking_rate,pretrained,neural,142,165,mandatory,all,False,test_challenge
+3,206,-0.01744897677563137,-0.13756026700139046,-0.07928802588996763,197,valid_booking_rate,pretrained,neural,24,34,mandatory,family:dictated_memo,False,test_challenge
+13,268,-0.011579688591882605,-0.14546401053667068,-0.07960199004975123,244,valid_booking_rate,pretrained,neural,61,68,mandatory,strict_deadline,False,test_challenge
+7,218,-0.03083097334019843,-0.16235519982874394,-0.09480122324159021,189,valid_booking_rate,pretrained,neural,48,63,mandatory,typo,False,test_challenge
+5,188,0.04563492173328996,-0.11893428713083268,-0.03900709219858155,156,valid_booking_rate,pretrained,neural,50,44,mandatory,counterfactual,False,test_challenge
+7,312,0.010277540772221963,-0.11002255585044622,-0.04914529914529913,271,valid_booking_rate,pretrained,neural,76,82,mandatory,party:2,False,test_challenge
+14,344,0.01528315371833741,-0.09259533621370793,-0.03972868217054262,302,valid_booking_rate,pretrained,neural,73,75,mandatory,goal_stages:1,False,test_challenge
+5,217,-0.1226297719404102,-0.26066507324576377,-0.19201228878648233,205,valid_booking_rate,pretrained,neural,38,76,mandatory,family:wry_night_owl,False,test_challenge
+2,26,0.08344298489391744,-0.35187908411026003,-0.1282051282051282,25,valid_booking_rate,pretrained,neural,6,9,mandatory,response_lost,False,test_challenge
+13,190,0.050253655854612576,-0.08772144559770823,-0.019298245614035075,166,valid_booking_rate,pretrained,neural,45,39,mandatory,indirect_confirmation,False,test_challenge
+7,192,0.03921568412333727,-0.11419335417449475,-0.03645833333333332,171,valid_booking_rate,pretrained,neural,44,43,mandatory,per_person_budget,False,test_challenge
+13,185,-0.04099366581067446,-0.19133775644004344,-0.1171171171171171,164,valid_booking_rate,pretrained,neural,36,47,mandatory,party:3+,False,test_challenge
+14,304,-0.03505551135167497,-0.15412394553422928,-0.09539473684210525,263,valid_booking_rate,pretrained,neural,73,87,mandatory,revision,False,test_challenge
+2,43,0.05927350679412476,-0.31373950764536856,-0.12403100775193796,36,valid_booking_rate,pretrained,neural,14,16,mandatory,ambiguous_reply,False,test_challenge
+14,231,-0.03896103790029883,-0.17289470992982386,-0.10533910533910533,206,valid_booking_rate,pretrained,neural,48,65,mandatory,goal_stages:2,False,test_challenge
+24,229,0.10709034465253352,-0.03453697366639972,0.039301310043668145,218,valid_booking_rate,pretrained,neural,80,55,mandatory,family:checklist_engineer,False,test_challenge
+24,450,-0.026411928841844234,-0.12464050352573394,-0.07703703703703703,409,valid_booking_rate,pretrained,neural,102,117,mandatory,negation,False,test_challenge
+4,60,0.02987371133640396,-0.26672044321894645,-0.11666666666666665,52,valid_booking_rate,pretrained,neural,16,18,mandatory,conditional_consent,False,test_challenge
+2,40,0.09168982375413166,-0.2543988488614559,-0.07499999999999998,37,valid_booking_rate,pretrained,neural,8,11,mandatory,price_change,False,test_challenge
+1,22,0.1666666716337204,-0.2083333283662796,-0.015151515151515138,20,valid_booking_rate,pretrained,neural,5,6,mandatory,seat_loss,False,test_challenge
+4,56,5.890139997965863e-09,-0.2708652302622795,-0.13095238095238093,49,valid_booking_rate,pretrained,neural,15,15,mandatory,correction,False,test_challenge
+12,155,-0.003874854953028268,-0.14884801693260669,-0.07741935483870967,136,valid_booking_rate,pretrained,neural,30,36,mandatory,party:1,False,test_challenge
+2,32,0.13981596454977974,-0.21624558381736278,-0.03124999999999999,30,valid_booking_rate,pretrained,neural,6,5,mandatory,expired_quote,False,test_challenge
+4,77,-0.020574540458619603,-0.2735042579472065,-0.14285714285714282,63,valid_booking_rate,pretrained,neural,21,25,mandatory,goal_stages:3,False,test_challenge
+1,43,0.008338691038079531,-0.32520832121372223,-0.15503875968992248,39,valid_booking_rate,pretrained,neural,8,13,mandatory,tool_timeout,False,test_challenge
+6,91,0.048802108503878,-0.15121054835617542,-0.04761904761904761,83,valid_booking_rate,pretrained,neural,23,25,mandatory,irrelevant_number,False,test_challenge
+1,23,0.19301902949810007,-0.13333332538604736,0.04347826086956524,21,valid_booking_rate,pretrained,neural,7,2,mandatory,cancelled_connection,False,test_challenge
+1,654,-0.12461397033184768,-0.18473435752093792,-0.154434250764526,578,valid_booking_rate,pretrained,neural,15,113,mandatory,all,False,test_id
+0,74,-0.010412659635767362,-0.18841056376695633,-0.0945945945945946,72,valid_booking_rate,pretrained,neural,3,9,mandatory,family:plain_second_language,False,test_id
+1,424,-0.13608526028692722,-0.21498826667666435,-0.17531446540880502,381,valid_booking_rate,pretrained,neural,11,83,mandatory,negation,False,test_id
+1,289,-0.11785021238029007,-0.2062392883002758,-0.16262975778546712,258,valid_booking_rate,pretrained,neural,4,51,mandatory,strict_deadline,False,test_id
+0,36,-0.0595238097012043,-0.3235294222831726,-0.1851851851851852,34,valid_booking_rate,pretrained,neural,1,7,mandatory,ambiguous_reply,False,test_id
+0,181,-0.10820128954946995,-0.21442128904163837,-0.16206261510128914,171,valid_booking_rate,pretrained,neural,2,31,mandatory,per_person_budget,False,test_id
+0,191,-0.10719963423907758,-0.22341797724366189,-0.16404886561954624,163,valid_booking_rate,pretrained,neural,5,34,mandatory,counterfactual,False,test_id
+0,191,-0.1111111044883728,-0.22492328025400637,-0.16753926701570682,171,valid_booking_rate,pretrained,neural,5,35,mandatory,party:3+,False,test_id
+0,319,-0.0953873857855797,-0.17248769700527192,-0.13375130616509925,282,valid_booking_rate,pretrained,neural,6,47,mandatory,goal_stages:1,False,test_id
+0,71,-0.11111111175268888,-0.30260867774486544,-0.20187793427230047,68,valid_booking_rate,pretrained,neural,2,15,mandatory,family:hurried_texter,False,test_id
+0,84,-0.04052205020561824,-0.1969750378280878,-0.11507936507936507,80,valid_booking_rate,pretrained,neural,3,13,mandatory,family:thrifty_shopper,False,test_id
+1,322,-0.1276079755276442,-0.22018615081906318,-0.17391304347826086,284,valid_booking_rate,pretrained,neural,8,63,mandatory,revision,False,test_id
+1,236,-0.13174240253865724,-0.24310803450644017,-0.1850282485875706,200,valid_booking_rate,pretrained,neural,10,51,mandatory,typo,False,test_id
+1,299,-0.09183388203382493,-0.18444587737321855,-0.14046822742474915,263,valid_booking_rate,pretrained,neural,9,49,mandatory,party:2,False,test_id
+0,77,-0.09399509262293589,-0.2624251462519169,-0.17316017316017318,65,valid_booking_rate,pretrained,neural,2,15,mandatory,goal_stages:3,False,test_id
+0,73,-0.06664474029093993,-0.2328174661844969,-0.1461187214611872,70,valid_booking_rate,pretrained,neural,0,11,mandatory,family:hedging_diplomat,False,test_id
+0,175,-0.08436092417687178,-0.19923423156142234,-0.14095238095238097,156,valid_booking_rate,pretrained,neural,6,28,mandatory,indirect_confirmation,False,test_id
+0,164,-0.10863910373300316,-0.2261129952967167,-0.16463414634146342,144,valid_booking_rate,pretrained,neural,1,29,mandatory,party:1,False,test_id
+1,258,-0.12071219496428967,-0.22947336845099925,-0.1744186046511628,231,valid_booking_rate,pretrained,neural,7,51,mandatory,goal_stages:2,False,test_id
+0,63,-0.1988304253667593,-0.45698922872543335,-0.3280423280423281,60,valid_booking_rate,pretrained,neural,2,22,mandatory,family:brisk_executive,False,test_id
+0,23,0.10000000149011612,-0.20000000298023224,-0.043478260869565216,23,valid_booking_rate,pretrained,neural,1,2,mandatory,seat_loss,False,test_id
+0,68,-0.009950248524546623,-0.127462387830019,-0.06372549019607843,66,valid_booking_rate,pretrained,neural,1,5,mandatory,family:worried_parent,False,test_id
+0,65,-0.18644067645072937,-0.4127142906188965,-0.29743589743589743,56,valid_booking_rate,pretrained,neural,1,20,mandatory,correction,False,test_id
+0,69,-0.06372549384832382,-0.24622967578470706,-0.1497584541062802,67,valid_booking_rate,pretrained,neural,2,12,mandatory,family:courteous_correspondent,False,test_id
+0,33,0.07072511278092851,-0.21569951064884663,-0.0707070707070707,31,valid_booking_rate,pretrained,neural,2,4,mandatory,expired_quote,False,test_id
+0,76,-0.05882352963089943,-0.23221591711044312,-0.14035087719298245,71,valid_booking_rate,pretrained,neural,0,11,mandatory,family:rambling_storyteller,False,test_id
+0,49,-0.046776822488755025,-0.29458111748099325,-0.16326530612244897,44,valid_booking_rate,pretrained,neural,3,10,mandatory,conditional_consent,False,test_id
+0,31,-0.0833333358168602,-0.36587399169802665,-0.21505376344086022,31,valid_booking_rate,pretrained,neural,0,7,mandatory,response_lost,False,test_id
+0,31,0.0,-0.2121422618627548,-0.0967741935483871,29,valid_booking_rate,pretrained,neural,1,4,mandatory,tool_timeout,False,test_id
+1,76,-0.08853695802390578,-0.2666872560977936,-0.1754385964912281,72,valid_booking_rate,pretrained,neural,2,15,mandatory,family:british_casual,False,test_id
+0,26,0.0,-0.25809437707066535,-0.11538461538461539,23,valid_booking_rate,pretrained,neural,0,3,mandatory,price_change,False,test_id
+0,94,-0.16311864070594312,-0.37662512212991717,-0.2730496453900709,84,valid_booking_rate,pretrained,neural,8,33,mandatory,irrelevant_number,False,test_id
+0,23,-0.05000000074505806,-0.41673386096954346,-0.21739130434782608,22,valid_booking_rate,pretrained,neural,0,5,mandatory,cancelled_connection,False,test_id
+4,296,-0.038059442769736065,-0.1054618563503027,-0.07207207207207207,285,correct_abstention_rate,pretrained,neural,15,32,mandatory,all,False,test_challenge
+0,306,-0.037649532500654476,-0.0936618024483323,-0.06318082788671024,296,correct_abstention_rate,pretrained,neural,0,20,mandatory,all,False,test_id
+65,124,0.03646495286375281,-0.08787879347801208,-0.02688172043010752,74,turn_exact,pretrained,neural,15,17,scripted,all,False,test_authored
+510,3307,-0.05201446730643513,-0.08411854729056359,-0.06803749622013909,782,turn_exact,pretrained,neural,369,625,scripted,all,False,test_challenge
+46,3292,-0.15405232161283494,-0.18062309697270393,-0.16717294451194817,776,turn_exact,pretrained,neural,57,641,scripted,all,False,test_id
+23,124,0.025651040300726836,-0.14913767203688622,-0.05913978494623655,74,state_accuracy,pretrained,neural,25,30,scripted,all,False,test_authored
+466,3307,-0.03803859222680333,-0.06724282316863536,-0.05261566374357423,782,state_accuracy,pretrained,neural,305,526,scripted,all,False,test_challenge
+41,3292,-0.1319349814206362,-0.15714582055807114,-0.14408667476711218,776,state_accuracy,pretrained,neural,55,560,scripted,all,False,test_id
+29,652,-0.14826486967504024,-0.23160341419279576,-0.1901840490797546,571,valid_booking_rate,pretrained,rules,44,168,mandatory,all,False,test_challenge
+3,206,-0.06804394870996486,-0.1869233574718237,-0.1262135922330097,197,valid_booking_rate,pretrained,rules,8,34,mandatory,family:dictated_memo,False,test_challenge
+13,268,-0.09962826892733583,-0.23438751101493835,-0.16791044776119404,244,valid_booking_rate,pretrained,rules,23,68,mandatory,strict_deadline,False,test_challenge
+14,218,-0.13180910572409635,-0.271742881834507,-0.2018348623853211,189,valid_booking_rate,pretrained,rules,12,56,mandatory,typo,False,test_challenge
+9,188,-0.04263908118009575,-0.20202150680124759,-0.12234042553191489,156,valid_booking_rate,pretrained,rules,17,40,mandatory,counterfactual,False,test_challenge
+12,312,-0.1213114783167839,-0.24094074331223964,-0.1794871794871795,271,valid_booking_rate,pretrained,rules,21,77,mandatory,party:2,False,test_challenge
+10,344,-0.10363917872309686,-0.2158071596175432,-0.15988372093023256,302,valid_booking_rate,pretrained,rules,24,79,mandatory,goal_stages:1,False,test_challenge
+20,217,-0.11391437556594615,-0.2714302010834217,-0.1935483870967742,205,valid_booking_rate,pretrained,rules,19,61,mandatory,family:wry_night_owl,False,test_challenge
+1,26,-0.125,-0.5600000023841858,-0.34615384615384615,25,valid_booking_rate,pretrained,rules,1,10,mandatory,response_lost,False,test_challenge
+9,190,-0.11873691361397512,-0.25,-0.18421052631578946,166,valid_booking_rate,pretrained,rules,8,43,mandatory,indirect_confirmation,False,test_challenge
+6,192,-0.11266527529805904,-0.2539726532995701,-0.18229166666666666,171,valid_booking_rate,pretrained,rules,9,44,mandatory,per_person_budget,False,test_challenge
+9,185,-0.1420765072107315,-0.2976371325552464,-0.22162162162162163,164,valid_booking_rate,pretrained,rules,10,51,mandatory,party:3+,False,test_challenge
+17,304,-0.14234937429428107,-0.26786173656582835,-0.20723684210526316,263,valid_booking_rate,pretrained,rules,21,84,mandatory,revision,False,test_challenge
+4,43,0.09526099078357207,-0.32499998807907104,-0.11627906976744186,36,valid_booking_rate,pretrained,rules,9,14,mandatory,ambiguous_reply,False,test_challenge
+16,231,-0.15649758316576495,-0.2877458430826664,-0.22077922077922077,206,valid_booking_rate,pretrained,rules,12,63,mandatory,goal_stages:2,False,test_challenge
+6,229,-0.1688297998160124,-0.32195531502366065,-0.2445414847161572,218,valid_booking_rate,pretrained,rules,17,73,mandatory,family:checklist_engineer,False,test_challenge
+17,450,-0.15110691823065284,-0.25374003797769545,-0.20222222222222222,409,valid_booking_rate,pretrained,rules,33,124,mandatory,negation,False,test_challenge
+4,60,-0.10144927352666855,-0.37254902720451355,-0.23333333333333334,52,valid_booking_rate,pretrained,rules,4,18,mandatory,conditional_consent,False,test_challenge
+2,40,-0.09995098188519505,-0.42105263471603394,-0.25,37,valid_booking_rate,pretrained,rules,1,11,mandatory,price_change,False,test_challenge
+2,22,0.0555555559694767,-0.3571428656578064,-0.13636363636363635,20,valid_booking_rate,pretrained,rules,2,5,mandatory,seat_loss,False,test_challenge
+2,56,-0.03916122140362888,-0.3409229516983032,-0.19642857142857142,49,valid_booking_rate,pretrained,rules,6,17,mandatory,correction,False,test_challenge
+8,155,-0.0864175332710147,-0.25807548090815546,-0.17419354838709677,136,valid_booking_rate,pretrained,rules,13,40,mandatory,party:1,False,test_challenge
+2,32,0.15388889461755728,-0.22584310211241246,-0.03125,30,valid_booking_rate,pretrained,rules,4,5,mandatory,expired_quote,False,test_challenge
+3,77,-0.0937395833432675,-0.3692465826869011,-0.23376623376623376,63,valid_booking_rate,pretrained,rules,8,26,mandatory,goal_stages:3,False,test_challenge
+1,43,-0.06666667014360428,-0.393959341943264,-0.23255813953488372,39,valid_booking_rate,pretrained,rules,3,13,mandatory,tool_timeout,False,test_challenge
+6,91,-0.1111111119389534,-0.3334183767437935,-0.21978021978021978,83,valid_booking_rate,pretrained,rules,5,25,mandatory,irrelevant_number,False,test_challenge
+1,23,0.0,-0.2222222238779068,-0.08695652173913043,21,valid_booking_rate,pretrained,rules,0,2,mandatory,cancelled_connection,False,test_challenge
+3,654,-0.1041618859395385,-0.17252158671617507,-0.13914373088685014,578,valid_booking_rate,pretrained,rules,20,111,mandatory,all,False,test_id
+0,74,-0.025632911734283014,-0.1975308656692505,-0.10810810810810811,72,valid_booking_rate,pretrained,rules,1,9,mandatory,family:plain_second_language,False,test_id
+2,424,-0.1076869169250131,-0.19953078143298625,-0.15566037735849056,381,valid_booking_rate,pretrained,rules,16,82,mandatory,negation,False,test_id
+2,289,-0.08626198023557663,-0.190476194024086,-0.1384083044982699,258,valid_booking_rate,pretrained,rules,10,50,mandatory,strict_deadline,False,test_id
+0,36,0.0,-0.30000001192092896,-0.1388888888888889,34,valid_booking_rate,pretrained,rules,2,7,mandatory,ambiguous_reply,False,test_id
+1,181,-0.06896095573902132,-0.19298743419349193,-0.13259668508287292,171,valid_booking_rate,pretrained,rules,6,30,mandatory,per_person_budget,False,test_id
+1,191,-0.05314009636640549,-0.19417820274829864,-0.1256544502617801,163,valid_booking_rate,pretrained,rules,9,33,mandatory,counterfactual,False,test_id
+1,191,-0.10270269960165024,-0.22282686978578567,-0.16230366492146597,171,valid_booking_rate,pretrained,rules,3,34,mandatory,party:3+,False,test_id
+2,319,-0.07407109737396242,-0.15839098766446114,-0.11598746081504702,282,valid_booking_rate,pretrained,rules,8,45,mandatory,goal_stages:1,False,test_id
+0,71,-0.12162162363529205,-0.31082741916179657,-0.2112676056338028,68,valid_booking_rate,pretrained,rules,0,15,mandatory,family:hurried_texter,False,test_id
+3,84,0.036596656311303315,-0.15000000596046448,-0.05952380952380952,80,valid_booking_rate,pretrained,rules,5,10,mandatory,family:thrifty_shopper,False,test_id
+1,322,-0.10808397941291345,-0.21264971978962421,-0.16149068322981366,284,valid_booking_rate,pretrained,rules,11,63,mandatory,revision,False,test_id
+1,236,-0.13732881583273415,-0.2536253325641155,-0.19491525423728814,200,valid_booking_rate,pretrained,rules,5,51,mandatory,typo,False,test_id
+2,299,-0.061854732874780896,-0.16611581854522228,-0.11705685618729098,263,valid_booking_rate,pretrained,rules,13,48,mandatory,party:2,False,test_id
+0,77,-0.09300536643713722,-0.2800000011920929,-0.18181818181818182,65,valid_booking_rate,pretrained,rules,1,15,mandatory,goal_stages:3,False,test_id
+0,73,-0.011627906933426857,-0.21540540754795073,-0.1095890410958904,70,valid_booking_rate,pretrained,rules,3,11,mandatory,family:hedging_diplomat,False,test_id
+0,175,-0.03976710895076397,-0.17801423966884614,-0.10857142857142857,156,valid_booking_rate,pretrained,rules,9,28,mandatory,indirect_confirmation,False,test_id
+0,164,-0.08903729375451805,-0.2187607020139694,-0.1524390243902439,144,valid_booking_rate,pretrained,rules,4,29,mandatory,party:1,False,test_id
+1,258,-0.09454233255237343,-0.2163225006312132,-0.15503875968992248,231,valid_booking_rate,pretrained,rules,11,51,mandatory,goal_stages:2,False,test_id
+0,63,-0.18000000715255737,-0.4576271176338196,-0.31746031746031744,60,valid_booking_rate,pretrained,rules,2,22,mandatory,family:brisk_executive,False,test_id
+0,23,0.23076923191547394,-0.15000000596046448,0.043478260869565216,23,valid_booking_rate,pretrained,rules,3,2,mandatory,seat_loss,False,test_id
+0,68,0.02985074557363987,-0.12246467936784029,-0.04411764705882353,66,valid_booking_rate,pretrained,rules,2,5,mandatory,family:worried_parent,False,test_id
+1,65,-0.10958368927240375,-0.3787878751754761,-0.24615384615384617,56,valid_booking_rate,pretrained,rules,3,19,mandatory,correction,False,test_id
+0,69,-0.04613636462017903,-0.25,-0.14492753623188406,67,valid_booking_rate,pretrained,rules,2,12,mandatory,family:courteous_correspondent,False,test_id
+0,33,0.0357142873108387,-0.22727273404598236,-0.09090909090909091,31,valid_booking_rate,pretrained,rules,1,4,mandatory,expired_quote,False,test_id
+0,76,-0.0116245655808598,-0.20987653732299805,-0.10526315789473684,71,valid_booking_rate,pretrained,rules,3,11,mandatory,family:rambling_storyteller,False,test_id
+0,49,0.0,-0.288903521001339,-0.14285714285714285,44,valid_booking_rate,pretrained,rules,3,10,mandatory,conditional_consent,False,test_id
+1,31,-0.06661290656775265,-0.3461538553237915,-0.1935483870967742,31,valid_booking_rate,pretrained,rules,0,6,mandatory,response_lost,False,test_id
+0,31,0.03846153989434242,-0.23533281832933425,-0.0967741935483871,29,valid_booking_rate,pretrained,rules,1,4,mandatory,tool_timeout,False,test_id
+0,76,-0.0845070406794548,-0.28985506296157837,-0.18421052631578946,72,valid_booking_rate,pretrained,rules,2,16,mandatory,family:british_casual,False,test_id
+0,26,0.0,-0.25809437707066535,-0.11538461538461539,23,valid_booking_rate,pretrained,rules,0,3,mandatory,price_change,False,test_id
+2,94,-0.21620854325592523,-0.4181864455342293,-0.3191489361702128,84,valid_booking_rate,pretrained,rules,1,31,mandatory,irrelevant_number,False,test_id
+0,23,-0.05000000074505806,-0.41673386096954346,-0.21739130434782608,22,valid_booking_rate,pretrained,rules,0,5,mandatory,cancelled_connection,False,test_id
+1,296,-0.03688845438882715,-0.12580698505043983,-0.08108108108108109,285,correct_abstention_rate,pretrained,rules,11,35,mandatory,all,False,test_challenge
+0,306,-0.022580645978450775,-0.08553539868444204,-0.05228758169934641,296,correct_abstention_rate,pretrained,rules,4,20,mandatory,all,False,test_id
+48,124,-0.1370784491300584,-0.3145161271095276,-0.22580645161290322,74,turn_exact,pretrained,rules,6,34,scripted,all,False,test_authored
+642,3307,-0.03185385847464207,-0.06858087722212076,-0.049894163894768674,782,turn_exact,pretrained,rules,328,493,scripted,all,False,test_challenge
+134,3292,-0.09156277254223824,-0.12430605813860893,-0.10844471445929527,776,turn_exact,pretrained,rules,196,553,scripted,all,False,test_id
+15,124,-0.13636364042758942,-0.33899062499403954,-0.23387096774193547,74,state_accuracy,pretrained,rules,9,38,scripted,all,False,test_authored
+481,3307,-0.07651436775922776,-0.10970228873193263,-0.09283338373147867,782,state_accuracy,pretrained,rules,204,511,scripted,all,False,test_challenge
+96,3292,-0.09406735487282278,-0.12541608475148677,-0.10996354799513973,776,state_accuracy,pretrained,rules,143,505,scripted,all,False,test_id
+167,652,0.0047324238228611615,0.0,0.0015337423312883436,571,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,1,0,uncertainty vs mandatory,all,False,test_challenge
+24,206,0.0,0.0,0.0,197,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,family:dictated_memo,False,test_challenge
+63,268,0.012195121496915817,0.0,0.0037313432835820895,244,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,1,0,uncertainty vs mandatory,strict_deadline,False,test_challenge
+52,218,0.014999999664723873,0.0,0.0045871559633027525,189,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,1,0,uncertainty vs mandatory,typo,False,test_challenge
+47,188,0.01764705963432789,0.0,0.005319148936170213,156,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,1,0,uncertainty vs mandatory,counterfactual,False,test_challenge
+78,312,0.01034572243224829,0.0,0.003205128205128205,271,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,1,0,uncertainty vs mandatory,party:2,False,test_challenge
+93,344,0.0,0.0,0.0,302,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,goal_stages:1,False,test_challenge
+45,217,0.0,0.0,0.0,205,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,family:wry_night_owl,False,test_challenge
+11,26,0.0,0.0,0.0,25,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,response_lost,False,test_challenge
+54,190,0.01724387076683341,0.0,0.005263157894736842,166,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,1,0,uncertainty vs mandatory,indirect_confirmation,False,test_challenge
+46,192,0.017241379246115685,0.0,0.005208333333333333,171,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,1,0,uncertainty vs mandatory,per_person_budget,False,test_challenge
+47,185,0.0,0.0,0.0,164,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,party:3+,False,test_challenge
+74,304,0.0,0.0,0.0,263,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,revision,False,test_challenge
+16,43,0.0,0.0,0.0,36,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,ambiguous_reply,False,test_challenge
+53,231,0.014150943607091904,0.0,0.004329004329004329,206,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,1,0,uncertainty vs mandatory,goal_stages:2,False,test_challenge
+98,229,0.014020336535759261,0.0,0.004366812227074236,218,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,1,0,uncertainty vs mandatory,family:checklist_engineer,False,test_challenge
+119,450,0.006960961525328455,0.0,0.0022222222222222222,409,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,1,0,uncertainty vs mandatory,negation,False,test_challenge
+18,60,0.0,0.0,0.0,52,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,conditional_consent,False,test_challenge
+11,40,0.0,0.0,0.0,37,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,price_change,False,test_challenge
+8,22,0.0,0.0,0.0,20,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,seat_loss,False,test_challenge
+17,56,0.0,0.0,0.0,49,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,correction,False,test_challenge
+42,155,0.0,0.0,0.0,136,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,party:1,False,test_challenge
+7,32,0.0,0.0,0.0,30,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,expired_quote,False,test_challenge
+21,77,0.0,0.0,0.0,63,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,goal_stages:3,False,test_challenge
+9,43,0.0,0.0,0.0,39,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,tool_timeout,False,test_challenge
+29,91,0.0,0.0,0.0,83,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,irrelevant_number,False,test_challenge
+6,23,0.0,0.0,0.0,21,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,cancelled_connection,False,test_challenge
+11,654,0.0,0.0,0.0,578,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,all,False,test_id
+3,74,0.0,0.0,0.0,72,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,family:plain_second_language,False,test_id
+10,424,0.0,0.0,0.0,381,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,negation,False,test_id
+5,289,0.0,0.0,0.0,258,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,strict_deadline,False,test_id
+0,36,0.0,0.0,0.0,34,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,ambiguous_reply,False,test_id
+2,181,0.0,0.0,0.0,171,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,per_person_budget,False,test_id
+2,191,0.0,0.0,0.0,163,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,counterfactual,False,test_id
+3,191,0.0,0.0,0.0,171,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,party:3+,False,test_id
+1,319,0.0,0.0,0.0,282,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,goal_stages:1,False,test_id
+0,71,0.0,0.0,0.0,68,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,family:hurried_texter,False,test_id
+2,84,0.0,0.0,0.0,80,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,family:thrifty_shopper,False,test_id
+9,322,0.0,0.0,0.0,284,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,revision,False,test_id
+7,236,0.0,0.0,0.0,200,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,typo,False,test_id
+8,299,0.0,0.0,0.0,263,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,party:2,False,test_id
+2,77,0.0,0.0,0.0,65,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,goal_stages:3,False,test_id
+1,73,0.0,0.0,0.0,70,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,family:hedging_diplomat,False,test_id
+4,175,0.0,0.0,0.0,156,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,indirect_confirmation,False,test_id
+0,164,0.0,0.0,0.0,144,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,party:1,False,test_id
+8,258,0.0,0.0,0.0,231,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,goal_stages:2,False,test_id
+1,63,0.0,0.0,0.0,60,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,family:brisk_executive,False,test_id
+1,23,0.0,0.0,0.0,23,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,seat_loss,False,test_id
+1,68,0.0,0.0,0.0,66,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,family:worried_parent,False,test_id
+1,65,0.0,0.0,0.0,56,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,correction,False,test_id
+2,69,0.0,0.0,0.0,67,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,family:courteous_correspondent,False,test_id
+1,33,0.0,0.0,0.0,31,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,expired_quote,False,test_id
+0,76,0.0,0.0,0.0,71,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,family:rambling_storyteller,False,test_id
+2,49,0.0,0.0,0.0,44,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,conditional_consent,False,test_id
+0,31,0.0,0.0,0.0,31,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,response_lost,False,test_id
+1,31,0.0,0.0,0.0,29,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,tool_timeout,False,test_id
+1,76,0.0,0.0,0.0,72,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,family:british_casual,False,test_id
+0,26,0.0,0.0,0.0,23,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,price_change,False,test_id
+5,94,0.0,0.0,0.0,84,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,irrelevant_number,False,test_id
+0,23,0.0,0.0,0.0,22,valid_booking_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,cancelled_connection,False,test_id
+15,296,0.0,0.0,0.0,285,correct_abstention_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,all,False,test_challenge
+0,306,0.0,0.0,0.0,296,correct_abstention_rate,neural-full-main-s29 asking when unsure,neural-full-main-s29,0,0,uncertainty vs mandatory,all,False,test_id
+68,652,0.026483426988124777,-0.043891288712620734,-0.007668711656441718,571,valid_booking_rate,neural seed 17,no_history,59,64,mandatory,all,False,test_challenge
+10,206,0.09009974114596839,0.0,0.043689320388349516,197,valid_booking_rate,neural seed 17,no_history,16,7,mandatory,family:dictated_memo,False,test_challenge
+30,268,0.05155402757227417,-0.0543496728874743,-0.0037313432835820895,244,valid_booking_rate,neural seed 17,no_history,24,25,mandatory,strict_deadline,False,test_challenge
+24,218,0.08412988428026429,-0.05858395500108599,0.013761467889908258,189,valid_booking_rate,neural seed 17,no_history,27,24,mandatory,typo,False,test_challenge
+19,188,0.06842481028288601,-0.06560108941048383,0.0,156,valid_booking_rate,neural seed 17,no_history,15,15,mandatory,counterfactual,False,test_challenge
+35,312,0.012988070538267487,-0.09689214639365673,-0.041666666666666664,271,valid_booking_rate,neural seed 17,no_history,25,38,mandatory,party:2,False,test_challenge
+33,344,0.05081413555890315,-0.04000864466652274,0.005813953488372093,302,valid_booking_rate,neural seed 17,no_history,29,27,mandatory,goal_stages:1,False,test_challenge
+19,217,0.05829596519470215,-0.04405448129400611,0.009216589861751152,205,valid_booking_rate,neural seed 17,no_history,17,15,mandatory,family:wry_night_owl,False,test_challenge
+4,26,0.25,-0.1666666716337204,0.038461538461538464,25,valid_booking_rate,neural seed 17,no_history,4,3,mandatory,response_lost,False,test_challenge
+24,190,0.005376344081014395,-0.11976125575602055,-0.05789473684210526,166,valid_booking_rate,neural seed 17,no_history,11,22,mandatory,indirect_confirmation,False,test_challenge
+23,192,0.021396155934780805,-0.09844750855118037,-0.036458333333333336,171,valid_booking_rate,neural seed 17,no_history,14,21,mandatory,per_person_budget,False,test_challenge
+21,185,0.13369061313569544,0.0,0.06486486486486487,164,valid_booking_rate,neural seed 17,no_history,23,11,mandatory,party:3+,False,test_challenge
+33,304,0.035723957233130876,-0.07855527885258198,-0.023026315789473683,263,valid_booking_rate,neural seed 17,no_history,31,38,mandatory,revision,False,test_challenge
+5,43,0.44831896722316716,0.0,0.23255813953488372,36,valid_booking_rate,neural seed 17,no_history,15,5,mandatory,ambiguous_reply,False,test_challenge
+29,231,0.00913241971284151,-0.10313990283757449,-0.047619047619047616,206,valid_booking_rate,neural seed 17,no_history,17,28,mandatory,goal_stages:2,False,test_challenge
+39,229,0.004630167991854247,-0.14406871944665908,-0.06986899563318777,218,valid_booking_rate,neural seed 17,no_history,26,42,mandatory,family:checklist_engineer,False,test_challenge
+47,450,0.03664152398705481,-0.05057762572541833,-0.006666666666666667,409,valid_booking_rate,neural seed 17,no_history,44,47,mandatory,negation,False,test_challenge
+9,60,0.140625,-0.09090909361839294,0.016666666666666666,52,valid_booking_rate,neural seed 17,no_history,5,4,mandatory,conditional_consent,False,test_challenge
+2,40,0.05413127541542011,-0.21052631735801697,-0.075,37,valid_booking_rate,neural seed 17,no_history,2,5,mandatory,price_change,False,test_challenge
+4,22,0.11999999731779099,-0.13333334028720856,0.0,20,valid_booking_rate,neural seed 17,no_history,1,1,mandatory,seat_loss,False,test_challenge
+6,56,0.3199999928474426,0.03921568766236305,0.17857142857142858,49,valid_booking_rate,neural seed 17,no_history,12,2,mandatory,correction,False,test_challenge
+12,155,0.04032802842557427,-0.0909413307905197,-0.025806451612903226,136,valid_booking_rate,neural seed 17,no_history,11,15,mandatory,party:1,False,test_challenge
+3,32,0.1785714328289032,-0.1111111119389534,0.03125,30,valid_booking_rate,neural seed 17,no_history,3,2,mandatory,expired_quote,False,test_challenge
+6,77,0.20481927692890167,-0.08860759437084198,0.05194805194805195,63,valid_booking_rate,neural seed 17,no_history,13,9,mandatory,goal_stages:3,False,test_challenge
+3,43,0.15217390656471252,-0.1481678497046232,0.0,39,valid_booking_rate,neural seed 17,no_history,5,5,mandatory,tool_timeout,False,test_challenge
+10,91,0.12797017320990528,-0.1315789520740509,0.0,83,valid_booking_rate,neural seed 17,no_history,14,14,mandatory,irrelevant_number,False,test_challenge
+0,23,0.1666666716337204,-0.1764705926179886,0.0,21,valid_booking_rate,neural seed 17,no_history,2,2,mandatory,cancelled_connection,False,test_challenge
+6,654,0.014970059506595135,-0.008917309157550336,0.0030581039755351682,578,valid_booking_rate,neural seed 17,no_history,9,7,mandatory,all,False,test_id
+0,74,0.06001515025272957,-0.03030303120613098,0.013513513513513514,72,valid_booking_rate,neural seed 17,no_history,2,1,mandatory,family:plain_second_language,False,test_id
+4,424,0.021952560823410742,-0.011961722746491432,0.0047169811320754715,381,valid_booking_rate,neural seed 17,no_history,8,6,mandatory,negation,False,test_id
+3,289,0.026217534812167285,-0.01123914720956236,0.006920415224913495,258,valid_booking_rate,neural seed 17,no_history,5,3,mandatory,strict_deadline,False,test_id
+0,36,0.0,-0.09090909361839294,-0.027777777777777776,34,valid_booking_rate,neural seed 17,no_history,0,1,mandatory,ambiguous_reply,False,test_id
+1,181,0.01149425283074379,-0.026319270581007005,-0.0055248618784530384,171,valid_booking_rate,neural seed 17,no_history,1,2,mandatory,per_person_budget,False,test_id
+0,191,0.015546065033413459,-0.01531006747391075,0.0,163,valid_booking_rate,neural seed 17,no_history,1,1,mandatory,counterfactual,False,test_id
+1,191,0.011428571306169033,-0.024755553994327783,-0.005235602094240838,171,valid_booking_rate,neural seed 17,no_history,1,2,mandatory,party:3+,False,test_id
+3,319,0.019294160045683375,-0.003676809760509059,0.006269592476489028,282,valid_booking_rate,neural seed 17,no_history,3,1,mandatory,goal_stages:1,False,test_id
+0,71,0.061562500055879224,-0.032258063554763794,0.014084507042253521,68,valid_booking_rate,neural seed 17,no_history,2,1,mandatory,family:hurried_texter,False,test_id
+2,84,0.02298850566148758,-0.07352941483259201,-0.023809523809523808,80,valid_booking_rate,neural seed 17,no_history,1,3,mandatory,family:thrifty_shopper,False,test_id
+3,322,0.02473772666417061,-0.018869412830099463,0.003105590062111801,284,valid_booking_rate,neural seed 17,no_history,7,6,mandatory,revision,False,test_id
+6,236,0.01304347813129425,-0.03196759736165404,-0.00847457627118644,200,valid_booking_rate,neural seed 17,no_history,3,5,mandatory,typo,False,test_id
+3,299,0.018052177084609856,-0.017667844891548157,0.0,263,valid_booking_rate,neural seed 17,no_history,4,4,mandatory,party:2,False,test_id
+1,77,0.03572504455223674,-0.03750000149011612,0.0,65,valid_booking_rate,neural seed 17,no_history,1,1,mandatory,goal_stages:3,False,test_id
+0,73,0.0,0.0,0.0,70,valid_booking_rate,neural seed 17,no_history,0,0,mandatory,family:hedging_diplomat,False,test_id
+1,175,0.026178009808063507,-0.01212305948138237,0.005714285714285714,156,valid_booking_rate,neural seed 17,no_history,2,1,mandatory,indirect_confirmation,False,test_id
+2,164,0.047298298403620716,-0.0062500000931322575,0.018292682926829267,144,valid_booking_rate,neural seed 17,no_history,4,1,mandatory,party:1,False,test_id
+2,258,0.023346303030848503,-0.02380952425301075,0.0,231,valid_booking_rate,neural seed 17,no_history,5,5,mandatory,goal_stages:2,False,test_id
+1,63,0.0535714291036129,0.0,0.015873015873015872,60,valid_booking_rate,neural seed 17,no_history,1,0,mandatory,family:brisk_executive,False,test_id
+0,23,0.0,-0.15000000596046448,-0.043478260869565216,23,valid_booking_rate,neural seed 17,no_history,0,1,mandatory,seat_loss,False,test_id
+0,68,0.050847455859184265,0.0,0.014705882352941176,66,valid_booking_rate,neural seed 17,no_history,1,0,mandatory,family:worried_parent,False,test_id
+1,65,0.050847455859184265,0.0,0.015384615384615385,56,valid_booking_rate,neural seed 17,no_history,1,0,mandatory,correction,False,test_id
+0,69,0.0416666679084301,-0.03999999910593033,0.0,67,valid_booking_rate,neural seed 17,no_history,1,1,mandatory,family:courteous_correspondent,False,test_id
+1,33,0.0833333358168602,-0.0810810774564743,0.0,31,valid_booking_rate,neural seed 17,no_history,1,1,mandatory,expired_quote,False,test_id
+1,76,0.0,0.0,0.0,71,valid_booking_rate,neural seed 17,no_history,0,0,mandatory,family:rambling_storyteller,False,test_id
+1,49,0.0,0.0,0.0,44,valid_booking_rate,neural seed 17,no_history,0,0,mandatory,conditional_consent,False,test_id
+0,31,0.0,0.0,0.0,31,valid_booking_rate,neural seed 17,no_history,0,0,mandatory,response_lost,False,test_id
+1,31,0.09677419066429138,-0.09527649935334921,0.0,29,valid_booking_rate,neural seed 17,no_history,1,1,mandatory,tool_timeout,False,test_id
+2,76,0.03750000149011612,-0.03752403995022178,0.0,72,valid_booking_rate,neural seed 17,no_history,1,1,mandatory,family:british_casual,False,test_id
+0,26,0.125,0.0,0.038461538461538464,23,valid_booking_rate,neural seed 17,no_history,1,0,mandatory,price_change,False,test_id
+4,94,0.061237088032066754,-0.060975611209869385,0.0,84,valid_booking_rate,neural seed 17,no_history,4,4,mandatory,irrelevant_number,False,test_id
+0,23,0.0,0.0,0.0,22,valid_booking_rate,neural seed 17,no_history,0,0,mandatory,cancelled_connection,False,test_id
+5,296,-0.011399451154284219,-0.058073384780436756,-0.033783783783783786,285,correct_abstention_rate,neural seed 17,no_history,2,12,mandatory,all,False,test_challenge
+1,306,0.0,0.0,0.0,296,correct_abstention_rate,neural seed 17,no_history,0,0,mandatory,all,False,test_id
+69,124,0.050847455859184265,-0.07500000298023224,-0.008064516129032258,74,turn_exact,neural seed 17,no_history,8,9,scripted,all,False,test_authored
+724,3307,0.0035791878006420897,-0.02115919515490532,-0.009071666162685213,782,turn_exact,neural seed 17,no_history,178,208,scripted,all,False,test_challenge
+83,3292,0.00361780883395113,-0.010717057343572377,-0.003341433778857837,776,turn_exact,neural seed 17,no_history,53,64,scripted,all,False,test_id
+34,124,0.04547202931717029,-0.1031746044754982,-0.024193548387096774,74,state_accuracy,neural seed 17,no_history,9,12,scripted,all,False,test_authored
+659,3307,0.0002941633334557989,-0.022597210202366113,-0.011188388267311764,782,state_accuracy,neural seed 17,no_history,142,179,scripted,all,False,test_challenge
+76,3292,0.004573415080085396,-0.009327099518850445,-0.00212636695018226,776,state_accuracy,neural seed 17,no_history,53,60,scripted,all,False,test_id
+84,652,0.04975959099829197,-0.01512859296053648,0.018404907975460124,571,valid_booking_rate,neural seed 17,no_counterfactual,60,48,mandatory,all,False,test_challenge
+11,206,0.0714285746216774,-0.009999999776482582,0.02912621359223301,197,valid_booking_rate,neural seed 17,no_counterfactual,12,6,mandatory,family:dictated_memo,False,test_challenge
+30,268,0.027133760368451464,-0.07287744898349047,-0.022388059701492536,244,valid_booking_rate,neural seed 17,no_counterfactual,19,25,mandatory,strict_deadline,False,test_challenge
+29,218,0.06404392849653957,-0.05485601369291544,0.0045871559633027525,189,valid_booking_rate,neural seed 17,no_counterfactual,20,19,mandatory,typo,False,test_challenge
+22,188,0.0923121405765414,-0.031258223671466114,0.031914893617021274,156,valid_booking_rate,neural seed 17,no_counterfactual,18,12,mandatory,counterfactual,False,test_challenge
+42,312,0.027956882445141638,-0.0714285746216774,-0.019230769230769232,271,valid_booking_rate,neural seed 17,no_counterfactual,25,31,mandatory,party:2,False,test_challenge
+45,344,0.09116022288799286,0.005762862856499851,0.04941860465116279,302,valid_booking_rate,neural seed 17,no_counterfactual,32,15,mandatory,goal_stages:1,False,test_challenge
+19,217,0.08225665800273416,-0.029187500104308126,0.027649769585253458,205,valid_booking_rate,neural seed 17,no_counterfactual,21,15,mandatory,family:wry_night_owl,False,test_challenge
+4,26,0.24405488371848977,-0.1599999964237213,0.038461538461538464,25,valid_booking_rate,neural seed 17,no_counterfactual,4,3,mandatory,response_lost,False,test_challenge
+28,190,0.061617480404674976,-0.06078475592657924,0.0,166,valid_booking_rate,neural seed 17,no_counterfactual,18,18,mandatory,indirect_confirmation,False,test_challenge
+26,192,0.04396008513867853,-0.07471648324280977,-0.015625,171,valid_booking_rate,neural seed 17,no_counterfactual,15,18,mandatory,per_person_budget,False,test_challenge
+24,185,0.09445300344377751,-0.010695187374949455,0.043243243243243246,164,valid_booking_rate,neural seed 17,no_counterfactual,16,8,mandatory,party:3+,False,test_challenge
+35,304,0.02174596702679988,-0.08072669338434935,-0.029605263157894735,263,valid_booking_rate,neural seed 17,no_counterfactual,27,36,mandatory,revision,False,test_challenge
+9,43,0.277810090780258,0.023229974089190364,0.13953488372093023,36,valid_booking_rate,neural seed 17,no_counterfactual,7,1,mandatory,ambiguous_reply,False,test_challenge
+28,231,0.02734508775174617,-0.09524350818246603,-0.03463203463203463,206,valid_booking_rate,neural seed 17,no_counterfactual,21,29,mandatory,goal_stages:2,False,test_challenge
+54,229,0.06307546924799674,-0.064942123927176,0.0,218,valid_booking_rate,neural seed 17,no_counterfactual,27,27,mandatory,family:checklist_engineer,False,test_challenge
+58,450,0.04321658648550507,-0.03317561876028776,0.006666666666666667,409,valid_booking_rate,neural seed 17,no_counterfactual,39,36,mandatory,negation,False,test_challenge
+10,60,0.137944296747446,-0.06252480167895555,0.03333333333333333,52,valid_booking_rate,neural seed 17,no_counterfactual,5,3,mandatory,conditional_consent,False,test_challenge
+5,40,0.20000000298023224,-0.054054055362939835,0.075,37,valid_booking_rate,neural seed 17,no_counterfactual,5,2,mandatory,price_change,False,test_challenge
+5,22,0.0,0.0,0.0,20,valid_booking_rate,neural seed 17,no_counterfactual,0,0,mandatory,seat_loss,False,test_challenge
+6,56,0.19405715502798543,-0.016949152573943138,0.08928571428571429,49,valid_booking_rate,neural seed 17,no_counterfactual,7,2,mandatory,correction,False,test_challenge
+18,155,0.1290377404540777,0.0,0.06451612903225806,136,valid_booking_rate,neural seed 17,no_counterfactual,19,9,mandatory,party:1,False,test_challenge
+3,32,0.22580644488334656,-0.09090909361839294,0.0625,30,valid_booking_rate,neural seed 17,no_counterfactual,4,2,mandatory,expired_quote,False,test_challenge
+11,77,0.13636364042758942,-0.04938271641731262,0.03896103896103896,63,valid_booking_rate,neural seed 17,no_counterfactual,7,4,mandatory,goal_stages:3,False,test_challenge
+4,43,0.1388888955116272,-0.09756097197532654,0.023255813953488372,39,valid_booking_rate,neural seed 17,no_counterfactual,5,4,mandatory,tool_timeout,False,test_challenge
+9,91,0.04878646405413743,-0.1759548604488373,-0.06593406593406594,83,valid_booking_rate,neural seed 17,no_counterfactual,9,15,mandatory,irrelevant_number,False,test_challenge
+2,23,0.20838815309107273,0.0,0.08695652173913043,21,valid_booking_rate,neural seed 17,no_counterfactual,2,0,mandatory,cancelled_connection,False,test_challenge
+8,654,0.017109986953437312,-0.006279681832529605,0.0045871559633027525,578,valid_booking_rate,neural seed 17,no_counterfactual,8,5,mandatory,all,False,test_id
+1,74,0.0,0.0,0.0,72,valid_booking_rate,neural seed 17,no_counterfactual,0,0,mandatory,family:plain_second_language,False,test_id
+6,424,0.027906976640224457,-0.00712589081376791,0.009433962264150943,381,valid_booking_rate,neural seed 17,no_counterfactual,8,4,mandatory,negation,False,test_id
+3,289,0.029127985518425693,-0.013748082821257413,0.006920415224913495,258,valid_booking_rate,neural seed 17,no_counterfactual,5,3,mandatory,strict_deadline,False,test_id
+0,36,0.07692307978868484,-0.07504807990044356,0.0,34,valid_booking_rate,neural seed 17,no_counterfactual,1,1,mandatory,ambiguous_reply,False,test_id
+1,181,0.030679580615833375,-0.018518518656492233,0.0055248618784530384,171,valid_booking_rate,neural seed 17,no_counterfactual,3,2,mandatory,per_person_budget,False,test_id
+1,191,0.0416666679084301,0.0,0.015706806282722512,163,valid_booking_rate,neural seed 17,no_counterfactual,3,0,mandatory,counterfactual,False,test_id
+2,191,0.048311125114560115,-0.00443043834529817,0.020942408376963352,171,valid_booking_rate,neural seed 17,no_counterfactual,5,1,mandatory,party:3+,False,test_id
+4,319,0.01587301678955555,0.0,0.006269592476489028,282,valid_booking_rate,neural seed 17,no_counterfactual,2,0,mandatory,goal_stages:1,False,test_id
+1,71,0.0,0.0,0.0,68,valid_booking_rate,neural seed 17,no_counterfactual,0,0,mandatory,family:hurried_texter,False,test_id
+3,84,0.025316456332802773,-0.0555555559694767,-0.011904761904761904,80,valid_booking_rate,neural seed 17,no_counterfactual,1,2,mandatory,family:thrifty_shopper,False,test_id
+4,322,0.026492266356945026,-0.017398217087611554,0.003105590062111801,284,valid_booking_rate,neural seed 17,no_counterfactual,6,5,mandatory,revision,False,test_id
+6,236,0.015631200419738856,-0.03265449032187462,-0.00847457627118644,200,valid_booking_rate,neural seed 17,no_counterfactual,3,5,mandatory,typo,False,test_id
+3,299,0.017241379246115685,-0.022902015270665287,-0.0033444816053511705,263,valid_booking_rate,neural seed 17,no_counterfactual,3,4,mandatory,party:2,False,test_id
+1,77,0.0,-0.04479307997971773,-0.012987012987012988,65,valid_booking_rate,neural seed 17,no_counterfactual,0,1,mandatory,goal_stages:3,False,test_id
+0,73,0.04545454680919647,0.0,0.0136986301369863,70,valid_booking_rate,neural seed 17,no_counterfactual,1,0,mandatory,family:hedging_diplomat,False,test_id
+1,175,0.025165243726223665,-0.011766446451656521,0.005714285714285714,156,valid_booking_rate,neural seed 17,no_counterfactual,2,1,mandatory,indirect_confirmation,False,test_id
+3,164,0.0,0.0,0.0,144,valid_booking_rate,neural seed 17,no_counterfactual,0,0,mandatory,party:1,False,test_id
+3,258,0.035211268812417984,-0.01593625545501709,0.007751937984496124,231,valid_booking_rate,neural seed 17,no_counterfactual,6,4,mandatory,goal_stages:2,False,test_id
+1,63,0.12121212482452393,0.0,0.047619047619047616,60,valid_booking_rate,neural seed 17,no_counterfactual,3,0,mandatory,family:brisk_executive,False,test_id
+1,23,0.0,0.0,0.0,23,valid_booking_rate,neural seed 17,no_counterfactual,0,0,mandatory,seat_loss,False,test_id
+0,68,0.050847455859184265,0.0,0.014705882352941176,66,valid_booking_rate,neural seed 17,no_counterfactual,1,0,mandatory,family:worried_parent,False,test_id
+0,65,0.0,-0.05264912322163582,-0.015384615384615385,56,valid_booking_rate,neural seed 17,no_counterfactual,0,1,mandatory,correction,False,test_id
+0,69,0.06557376682758331,-0.03175883432850241,0.014492753623188406,67,valid_booking_rate,neural seed 17,no_counterfactual,2,1,mandatory,family:courteous_correspondent,False,test_id
+2,33,0.0,0.0,0.0,31,valid_booking_rate,neural seed 17,no_counterfactual,0,0,mandatory,expired_quote,False,test_id
+1,76,0.0,0.0,0.0,71,valid_booking_rate,neural seed 17,no_counterfactual,0,0,mandatory,family:rambling_storyteller,False,test_id
+1,49,0.06557915955781933,0.0,0.02040816326530612,44,valid_booking_rate,neural seed 17,no_counterfactual,1,0,mandatory,conditional_consent,False,test_id
+0,31,0.1071428582072258,0.0,0.03225806451612903,31,valid_booking_rate,neural seed 17,no_counterfactual,1,0,mandatory,response_lost,False,test_id
+0,31,0.07894736528396606,-0.14708606265485286,-0.03225806451612903,29,valid_booking_rate,neural seed 17,no_counterfactual,1,2,mandatory,tool_timeout,False,test_id
+1,76,0.0,-0.06756756454706192,-0.02631578947368421,72,valid_booking_rate,neural seed 17,no_counterfactual,0,2,mandatory,family:british_casual,False,test_id
+0,26,0.0,0.0,0.0,23,valid_booking_rate,neural seed 17,no_counterfactual,0,0,mandatory,price_change,False,test_id
+6,94,0.07528583351522675,-0.029126213863492012,0.02127659574468085,84,valid_booking_rate,neural seed 17,no_counterfactual,4,2,mandatory,irrelevant_number,False,test_id
+0,23,0.0,0.0,0.0,22,valid_booking_rate,neural seed 17,no_counterfactual,0,0,mandatory,cancelled_connection,False,test_id
+4,296,0.0,-0.05298541635274887,-0.02364864864864865,285,correct_abstention_rate,neural seed 17,no_counterfactual,6,13,mandatory,all,False,test_challenge
+1,306,0.01034572243224829,0.0,0.0032679738562091504,296,correct_abstention_rate,neural seed 17,no_counterfactual,1,0,mandatory,all,False,test_id
+72,124,0.05834558848291629,-0.04617187594994902,0.008064516129032258,74,turn_exact,neural seed 17,no_counterfactual,7,6,scripted,all,False,test_authored
+737,3307,0.0,-0.022471027309075,-0.01149077713940127,782,turn_exact,neural seed 17,no_counterfactual,157,195,scripted,all,False,test_challenge
+102,3292,0.00981007399968803,-0.003961851284839213,0.0027339003645200487,776,turn_exact,neural seed 17,no_counterfactual,54,45,scripted,all,False,test_id
+36,124,0.032800544705241845,-0.0833333358168602,-0.024193548387096774,74,state_accuracy,neural seed 17,no_counterfactual,7,10,scripted,all,False,test_authored
+673,3307,0.0038032644952181675,-0.01800313633866608,-0.0075597218022376775,782,state_accuracy,neural seed 17,no_counterfactual,140,165,scripted,all,False,test_challenge
+95,3292,0.009949954622425133,-0.003350619599223137,0.003037667071688943,776,state_accuracy,neural seed 17,no_counterfactual,51,41,scripted,all,False,test_id
+105,652,-0.023584384983405475,-0.08878593947738408,-0.05521472392638037,571,valid_booking_rate,size_matched,no_counterfactual,39,75,mandatory,all,False,test_challenge
+15,206,0.02512562833726406,-0.05820234389975667,-0.014563106796116505,197,valid_booking_rate,size_matched,no_counterfactual,8,11,mandatory,family:dictated_memo,False,test_challenge
+31,268,-0.019602143857628138,-0.12245793174952269,-0.0708955223880597,244,valid_booking_rate,size_matched,no_counterfactual,18,37,mandatory,strict_deadline,False,test_challenge
+35,218,-0.028159232670441323,-0.1453051704913378,-0.0871559633027523,189,valid_booking_rate,size_matched,no_counterfactual,14,33,mandatory,typo,False,test_challenge
+25,188,0.0374348260462284,-0.09392265230417252,-0.026595744680851064,156,valid_booking_rate,size_matched,no_counterfactual,15,20,mandatory,counterfactual,False,test_challenge
+48,312,0.009406620310619462,-0.07739938050508499,-0.03205128205128205,271,valid_booking_rate,size_matched,no_counterfactual,19,29,mandatory,party:2,False,test_challenge
+59,344,0.0,-0.07736389338970184,-0.0377906976744186,302,valid_booking_rate,size_matched,no_counterfactual,18,31,mandatory,goal_stages:1,False,test_challenge
+22,217,0.03830196466296909,-0.07623498663306236,-0.018433179723502304,205,valid_booking_rate,size_matched,no_counterfactual,18,22,mandatory,family:wry_night_owl,False,test_challenge
+5,26,0.09090909361839294,-0.3888888955116272,-0.15384615384615385,25,valid_booking_rate,size_matched,no_counterfactual,3,7,mandatory,response_lost,False,test_challenge
+31,190,0.010698077967390402,-0.10651469081640244,-0.04736842105263158,166,valid_booking_rate,size_matched,no_counterfactual,15,24,mandatory,indirect_confirmation,False,test_challenge
+26,192,0.03755868598818779,-0.07979255113750697,-0.020833333333333332,171,valid_booking_rate,size_matched,no_counterfactual,15,19,mandatory,per_person_budget,False,test_challenge
+28,185,-0.005881493061315273,-0.13497009091079235,-0.07027027027027027,164,valid_booking_rate,size_matched,no_counterfactual,12,25,mandatory,party:3+,False,test_challenge
+45,304,-0.04191557876765739,-0.15108553767204286,-0.09539473684210527,263,valid_booking_rate,size_matched,no_counterfactual,17,46,mandatory,revision,False,test_challenge
+15,43,0.0,-0.27272728085517883,-0.13953488372093023,36,valid_booking_rate,size_matched,no_counterfactual,1,7,mandatory,ambiguous_reply,False,test_challenge
+34,231,-0.011663876497187019,-0.12083332985639572,-0.06493506493506493,206,valid_booking_rate,size_matched,no_counterfactual,15,30,mandatory,goal_stages:2,False,test_challenge
+68,229,-0.06072215298190717,-0.19410161562263967,-0.12663755458515283,218,valid_booking_rate,size_matched,no_counterfactual,13,42,mandatory,family:checklist_engineer,False,test_challenge
+69,450,-0.012847279268316929,-0.09207853488624096,-0.051111111111111114,409,valid_booking_rate,size_matched,no_counterfactual,28,51,mandatory,negation,False,test_challenge
+11,60,0.09376474060118191,-0.11864406615495682,-0.016666666666666666,52,valid_booking_rate,size_matched,no_counterfactual,4,5,mandatory,conditional_consent,False,test_challenge
+9,40,0.028592437133192903,-0.1875,-0.075,37,valid_booking_rate,size_matched,no_counterfactual,1,4,mandatory,price_change,False,test_challenge
+5,22,0.0,-0.21739129722118378,-0.09090909090909091,20,valid_booking_rate,size_matched,no_counterfactual,0,2,mandatory,seat_loss,False,test_challenge
+11,56,0.038480393588542834,-0.14000000059604645,-0.05357142857142857,49,valid_booking_rate,size_matched,no_counterfactual,2,5,mandatory,correction,False,test_challenge
+29,155,-0.014385920157656088,-0.15084401629865168,-0.08387096774193549,136,valid_booking_rate,size_matched,no_counterfactual,8,21,mandatory,party:1,False,test_challenge
+5,32,0.14705882966518402,-0.07407407462596893,0.03125,30,valid_booking_rate,size_matched,no_counterfactual,2,1,mandatory,expired_quote,False,test_challenge
+12,77,0.02501602601259938,-0.23076923191547394,-0.1038961038961039,63,valid_booking_rate,size_matched,no_counterfactual,6,14,mandatory,goal_stages:3,False,test_challenge
+5,43,0.05006579020991885,-0.24140542931854725,-0.09302325581395349,39,valid_booking_rate,size_matched,no_counterfactual,4,8,mandatory,tool_timeout,False,test_challenge
+13,91,-0.04938271641731262,-0.25677347779273985,-0.15384615384615385,83,valid_booking_rate,size_matched,no_counterfactual,5,19,mandatory,irrelevant_number,False,test_challenge
+1,23,0.125,-0.3078125111758709,-0.08695652173913043,21,valid_booking_rate,size_matched,no_counterfactual,3,5,mandatory,cancelled_connection,False,test_challenge
+7,654,0.0015528554329648611,-0.03191610798239708,-0.01529051987767584,578,valid_booking_rate,size_matched,no_counterfactual,9,19,mandatory,all,False,test_id
+0,74,0.0,-0.13846154510974884,-0.06756756756756757,72,valid_booking_rate,size_matched,no_counterfactual,1,6,mandatory,family:plain_second_language,False,test_id
+5,424,0.004651162773370743,-0.04568416178226471,-0.02122641509433962,381,valid_booking_rate,size_matched,no_counterfactual,9,18,mandatory,negation,False,test_id
+4,289,0.0032500438741408107,-0.05119892060756683,-0.02422145328719723,258,valid_booking_rate,size_matched,no_counterfactual,4,11,mandatory,strict_deadline,False,test_id
+1,36,0.0,0.0,0.0,34,valid_booking_rate,size_matched,no_counterfactual,0,0,mandatory,ambiguous_reply,False,test_id
+0,181,0.018292682245373726,-0.05357622941955924,-0.016574585635359115,171,valid_booking_rate,size_matched,no_counterfactual,4,7,mandatory,per_person_budget,False,test_id
+0,191,0.03721992988139385,-0.02247191034257412,0.005235602094240838,163,valid_booking_rate,size_matched,no_counterfactual,4,3,mandatory,counterfactual,False,test_id
+2,191,0.026458544097840767,-0.04519844995811582,-0.010471204188481676,171,valid_booking_rate,size_matched,no_counterfactual,5,7,mandatory,party:3+,False,test_id
+3,319,0.0,-0.04425106020644307,-0.0219435736677116,282,valid_booking_rate,size_matched,no_counterfactual,3,10,mandatory,goal_stages:1,False,test_id
+0,71,0.04651162773370743,0.0,0.014084507042253521,68,valid_booking_rate,size_matched,no_counterfactual,1,0,mandatory,family:hurried_texter,False,test_id
+4,84,0.0,-0.06025009276345372,-0.023809523809523808,80,valid_booking_rate,size_matched,no_counterfactual,0,2,mandatory,family:thrifty_shopper,False,test_id
+4,322,0.013030380010604853,-0.03821656107902527,-0.012422360248447204,284,valid_booking_rate,size_matched,no_counterfactual,6,10,mandatory,revision,False,test_id
+5,236,0.004202571068890388,-0.055820473562926055,-0.025423728813559324,200,valid_booking_rate,size_matched,no_counterfactual,4,10,mandatory,typo,False,test_id
+3,299,7.288630004001123e-05,-0.04947084104642272,-0.023411371237458192,263,valid_booking_rate,size_matched,no_counterfactual,3,10,mandatory,party:2,False,test_id
+0,77,0.02439777087420221,-0.07895780820399523,-0.025974025974025976,65,valid_booking_rate,size_matched,no_counterfactual,1,3,mandatory,goal_stages:3,False,test_id
+0,73,0.024096384644508362,-0.08571428805589676,-0.0273972602739726,70,valid_booking_rate,size_matched,no_counterfactual,1,3,mandatory,family:hedging_diplomat,False,test_id
+2,175,0.010871050320565692,-0.033337322250008586,-0.011428571428571429,156,valid_booking_rate,size_matched,no_counterfactual,1,3,mandatory,indirect_confirmation,False,test_id
+2,164,0.01351581204216926,-0.02548179035075009,-0.006097560975609756,144,valid_booking_rate,size_matched,no_counterfactual,1,2,mandatory,party:1,False,test_id
+4,258,0.025232817372307058,-0.030086667789146305,-0.003875968992248062,231,valid_booking_rate,size_matched,no_counterfactual,5,6,mandatory,goal_stages:2,False,test_id
+0,63,0.1351658418774603,-0.02899616421200335,0.047619047619047616,60,valid_booking_rate,size_matched,no_counterfactual,4,1,mandatory,family:brisk_executive,False,test_id
+1,23,0.0,0.0,0.0,23,valid_booking_rate,size_matched,no_counterfactual,0,0,mandatory,seat_loss,False,test_id
+1,68,0.0,-0.09525440484285355,-0.04411764705882353,66,valid_booking_rate,size_matched,no_counterfactual,0,3,mandatory,family:worried_parent,False,test_id
+0,65,-0.07594936341047287,-0.24001851342618466,-0.15384615384615385,56,valid_booking_rate,size_matched,no_counterfactual,0,10,mandatory,correction,False,test_id
+0,69,0.07246376574039459,0.0,0.028985507246376812,67,valid_booking_rate,size_matched,no_counterfactual,2,0,mandatory,family:courteous_correspondent,False,test_id
+0,33,0.13793103396892548,-0.07147212848067283,0.030303030303030304,31,valid_booking_rate,size_matched,no_counterfactual,2,1,mandatory,expired_quote,False,test_id
+1,76,0.0,-0.06818182021379471,-0.02631578947368421,71,valid_booking_rate,size_matched,no_counterfactual,0,2,mandatory,family:rambling_storyteller,False,test_id
+2,49,0.0,0.0,0.0,44,valid_booking_rate,size_matched,no_counterfactual,0,0,mandatory,conditional_consent,False,test_id
+1,31,0.0,0.0,0.0,31,valid_booking_rate,size_matched,no_counterfactual,0,0,mandatory,response_lost,False,test_id
+0,31,0.1081831857562061,0.0,0.03225806451612903,29,valid_booking_rate,size_matched,no_counterfactual,1,0,mandatory,tool_timeout,False,test_id
+1,76,0.0,-0.06849315017461777,-0.02631578947368421,72,valid_booking_rate,size_matched,no_counterfactual,0,2,mandatory,family:british_casual,False,test_id
+0,26,0.0,0.0,0.0,23,valid_booking_rate,size_matched,no_counterfactual,0,0,mandatory,price_change,False,test_id
+4,94,0.06666667014360428,-0.08511286713182926,-0.010638297872340425,84,valid_booking_rate,size_matched,no_counterfactual,6,7,mandatory,irrelevant_number,False,test_id
+0,23,0.0,-0.2222222238779068,-0.08695652173913043,22,valid_booking_rate,size_matched,no_counterfactual,0,2,mandatory,cancelled_connection,False,test_id
+1,296,0.024221453815698624,-0.040816325694322586,-0.006756756756756757,285,correct_abstention_rate,size_matched,no_counterfactual,9,11,mandatory,all,False,test_challenge
+1,306,0.009615384973585606,-0.009523809887468815,0.0,296,correct_abstention_rate,size_matched,no_counterfactual,1,1,mandatory,all,False,test_id
+74,124,0.03448275849223137,-0.07352941483259201,-0.016129032258064516,74,turn_exact,size_matched,no_counterfactual,5,7,scripted,all,False,test_authored
+756,3307,-0.00949740398209542,-0.034597887005656955,-0.022376776534623527,782,turn_exact,size_matched,no_counterfactual,138,212,scripted,all,False,test_challenge
+96,3292,0.002378351899096741,-0.012462028511799872,-0.005164034021871203,776,turn_exact,size_matched,no_counterfactual,60,77,scripted,all,False,test_id
+38,124,-0.01515151560306549,-0.1440718684345484,-0.08064516129032258,74,state_accuracy,size_matched,no_counterfactual,5,15,scripted,all,False,test_authored
+690,3307,-0.008260365831665704,-0.0317726269364357,-0.020260054429996975,782,state_accuracy,size_matched,no_counterfactual,123,190,scripted,all,False,test_challenge
+91,3292,0.002089163416530936,-0.012594912503845989,-0.005164034021871203,776,state_accuracy,size_matched,no_counterfactual,55,72,scripted,all,False,test_id
