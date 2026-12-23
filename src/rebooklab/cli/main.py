@@ -239,11 +239,11 @@ def _train(args: argparse.Namespace) -> Any:
     from rebooklab.experiments.orchestrate import data_directory, log
 
     root, config = _root(), _config(args.profile)
+    if args.variant != "main" and (args.variant not in ABLATIONS or args.models != "neural"):
+        raise ValueError(f"variants are {', '.join(ABLATIONS)}, for --models neural")
     data = data_directory(root, args.profile, config.data_seed)
     if not (data / "manifest.json").exists():
         raise ValueError(f"no data; run: rebooklab data build --profile {args.profile} --seed {config.data_seed}")
-    if args.variant != "main" and (args.variant not in ABLATIONS or args.models != "neural"):
-        raise ValueError(f"variants are {', '.join(ABLATIONS)}, for --models neural")
     trained = []
     for kind in args.models.split(","):
         if kind not in ("rules", "linear", "neural", "pretrained"):
