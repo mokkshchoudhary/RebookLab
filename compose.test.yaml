@@ -8,6 +8,8 @@ services:
     tmpfs:
       - /var/lib/postgresql/data
   api:
+    environment:
+      REBOOKLAB_WEB_ORIGIN: http://127.0.0.1:3290
     ports: !override
       - "127.0.0.1:8290:8200"
   web:
