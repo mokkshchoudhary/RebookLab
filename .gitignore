@@ -24,3 +24,9 @@ tmp/
 # Generated output. Small sanitised evidence is committed from artifacts/evidence.
 artifacts/*
 !artifacts/evidence/
+# The API container hides these two, so they must exist before it starts.
+!artifacts/data/
+artifacts/data/*
+!artifacts/locks/
+artifacts/locks/*
+!artifacts/*/.gitkeep

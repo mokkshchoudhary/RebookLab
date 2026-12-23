@@ -207,6 +207,7 @@ def _data_build(args: argparse.Namespace) -> Any:
     manifest = build_dataset(args.profile, args.seed, target)
     if args.out is None:
         _publish_card(target)
+        (_root() / "artifacts" / "locks").mkdir(exist_ok=True)  # the API container cannot start without the folder
     return {"data": str(target), "fingerprint": manifest["fingerprint"], "sizes": manifest["sizes"]}
 
 
