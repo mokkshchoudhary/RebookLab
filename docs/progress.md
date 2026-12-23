@@ -8,7 +8,7 @@ verdicts live in `.gaffer/` (ignored by git).
 
 - Windows 11, RTX 3060 Laptop 6 GiB, 32 GiB RAM (often under 4 GiB free), Docker 29.9.3, Node 24, uv 0.11.1, Python 3.12.13.
 - Test database: container `rebooklab-test-db` on 127.0.0.1:5645.
-- Published to a private GitHub repository on 2026-12-23 at the request of the owner.
+- Published to a public GitHub repository on 2026-12-23 at the request of the owner.
 
 ## Milestones
 
