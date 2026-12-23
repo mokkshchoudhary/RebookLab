@@ -20,7 +20,7 @@ verdicts live in `.gaffer/` (ignored by git).
 | 4 | Compact contextual model | done: 3 seeds, 3 ablations, pretrained encoder, calibration, tiny-batch check |
 | 5 | Agent and experiment | done: orchestration, selection, lock, CLI; validation and one locked run on the full profile, report, failures reproduced from the run id |
 | 6 | Interactive application | done: API, six pages, 17 browser tests on the containers, screenshots, video |
-| 7 | Reproduce and deliver | done: containers, CI file, CLI, README steps, promotion and rollback, cards, report, evidence index. The CI workflow has not run on GitHub |
+| 7 | Reproduce and deliver | done: containers, CI file, CLI, README steps, promotion and rollback, cards, report, evidence index, CI green on GitHub |
 
 ## Checks run
 
@@ -56,6 +56,7 @@ verdicts live in `.gaffer/` (ignored by git).
 | 2026-12-22 | cases `test_challenge-00117-a` and `-00257-p` replayed from the run id | identical |
 | 2026-12-22 | smoke evaluation again with the present checker, held-out part reopened with a reason | `smoke-validation-76a403fb`, `smoke-locked-aa54e8af`; `verify` 15 passed, service check skipped |
 | 2026-12-22 | whole Python suite with PostgreSQL | first 847 passed, 2 failed because they used the promoted model of this machine; tests isolated; then 849 passed |
+| 2026-12-23 | CI on GitHub, Linux and Windows, run 51219118957 | all four jobs passed, browser job 15 passed and 2 skipped; of the five runs before it four failed and one was cancelled by the next push (see the defects below) |
 
 ## Defects found by review and fixed
 
@@ -90,6 +91,9 @@ verdicts live in `.gaffer/` (ignored by git).
 - Results pages said "only second right" for cases where the average of three seeds was lower. Now "second ahead", with a
   note.
 - The replay lab called two equal readings different because it compared the turn in which a limit was set.
+- The first four finished CI runs failed, each for a reason that did not show on this machine: the type check read a Windows-only
+  call on Linux; one test needed local data; the containers did not start from a fresh clone because two mounted folders
+  were missing; and the test stack served the dashboard on port 3290 while its API only accepted port 3200.
 
 ## Notes on the specification
 
@@ -98,9 +102,9 @@ verdicts live in `.gaffer/` (ignored by git).
 
 ## Blocked or skipped
 
-- The CI workflow had not run on GitHub before the first push. Its commands passed here.
 - No human-written cases exist. The import, the check and the review page are ready.
-- Linux was not tested outside the containers.
+- On Linux only the CI jobs ran: tests, CPU smoke training, containers and browser. The full profile was trained on Windows.
+- CI skips the comparison of two runs in the browser, because it stores one run, and the walkthrough video.
 
 The full run stopped once at 06:33 together with the development API. Windows logged a GPU driver error
 (nvlddmkm, event 153) in the same second, which is the likely cause. The repeated command continued from the last epoch.
