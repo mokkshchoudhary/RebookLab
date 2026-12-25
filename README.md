@@ -10,12 +10,20 @@ the same cases. **It does not, and the project shows why.**
 Everything is fictional: airlines, airports, fares, passengers. It runs on one machine, uses no paid service and sends
 nothing anywhere.
 
+**Who made it.** The owner of this repository directed the project. AI coding agents wrote the code, the tests, the
+evaluation plan and these documents from the specification in [AGENTS.md](AGENTS.md): Claude Code planned and checked the
+work, Codex agents did much of the writing. The [progress ledger](docs/progress.md) records the checks and the defects.
+
 ![The live desk after a booking: conversation, limits, options and route timeline](artifacts/evidence/screens/desk-booked.png)
+
+[Watch the 45-second tour](artifacts/evidence/screens/walkthrough.webm) (WebM video).
 
 ## What came out
 
-Valid bookings in simulated conversations. The held-out data was opened once, after the plan, the models and the
-thresholds were fixed.
+Valid bookings in simulated conversations. The full held-out evaluation ran once, after the plan, the models and the
+thresholds were fixed. One exception: an early test build had already scored the rules and two small models on 60 cases of
+each held-out set. Only the scores for familiar wording were seen, and nothing was changed because of them. The
+[evaluation plan](docs/evaluation-plan.md) has the details.
 
 | | Rules | Linear | Network, 3 seeds | Fine-tuned encoder |
 | --- | ---: | ---: | ---: | ---: |
@@ -30,6 +38,8 @@ thresholds were fixed.
   planner or the booking.
 - The network is sure when it is wrong. It took "it is hard to tell right now" for an approval with 97 % confidence.
 - It misreads the answers to its own questions as well, so asking more does not rescue it.
+- The network chosen on validation data does not finish the project's own demonstration. It asks for the party size twice
+  and hands over. The rules and the other two training runs of the network finish it.
 
 The [engineering report](docs/reports/engineering-report.md) has the intervals, the failed cases and what helped. All text
 comes from generators and coding agents, so nothing here is a claim about real passengers.
@@ -58,9 +68,9 @@ On Linux the same commands work in a shell.
 
 ## What to look at first
 
-1. **Live desk.** Press "Use opening suggestion", send it, and watch the limits and options on the right. Then write
-   "Actually we need to be there by 5:30 pm. I can stretch to £80 total." and approve the new offer. Another customer
-   takes a seat just before the booking, so it fails cleanly and the agent has to ask again.
+1. **Live desk.** Choose **rules** as the model, press "Use opening suggestion", send it, and watch the limits and
+   options on the right. Then write "Actually we need to be there by 5:30 pm. I can stretch to £80 total." and approve the
+   new offer. Another customer takes a seat just before the booking, so it fails cleanly and the agent has to ask again.
 2. **Replay lab.** Two models get the same messages. The first difference is marked.
 3. **Failures.** Pick a failed case and see what the model read, what was meant, and what it did to the booking. One
    link puts the sentence on the live desk, where you can change a word.
