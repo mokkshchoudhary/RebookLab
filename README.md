@@ -16,7 +16,7 @@ work, Codex agents did much of the writing. The [progress ledger](docs/progress.
 
 ![The live desk after a booking: conversation, limits, options and route timeline](artifacts/evidence/screens/desk-booked.png)
 
-[Download the 45-second video tour](artifacts/evidence/screens/walkthrough.webm?raw=true) (WebM, 6 MB).
+[Download the 45-second video tour](https://github.com/mokkshchoudhary/RebookLab/raw/main/artifacts/evidence/screens/walkthrough.webm) (WebM, 6 MB).
 
 ## What came out
 
