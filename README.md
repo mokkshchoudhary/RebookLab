@@ -10,9 +10,7 @@ the same cases. **It does not, and the project shows why.**
 Everything is fictional: airlines, airports, fares, passengers. It runs on one machine, uses no paid service and sends
 nothing anywhere.
 
-**Who made it.** The owner of this repository directed the project. AI coding agents wrote the code, the tests, the
-evaluation plan and these documents from the specification in [AGENTS.md](AGENTS.md): Claude Code planned and checked the
-work, Codex agents did much of the writing. The [progress ledger](docs/progress.md) records the checks and the defects.
+The specification is in [AGENTS.md](AGENTS.md). The [progress ledger](docs/progress.md) records the checks and the defects.
 
 ![The live desk after a booking: conversation, limits, options and route timeline](artifacts/evidence/screens/desk-booked.png)
 
@@ -42,7 +40,7 @@ each held-out set. Only the scores for familiar wording were seen, and nothing w
   and hands over. The rules and the other two training runs of the network finish it.
 
 The [engineering report](docs/reports/engineering-report.md) has the intervals, the failed cases and what helped. All text
-comes from generators and coding agents, so nothing here is a claim about real passengers.
+is synthetic and no person wrote test cases, so nothing here is a claim about real passengers.
 
 ## Quick start on Windows
 
